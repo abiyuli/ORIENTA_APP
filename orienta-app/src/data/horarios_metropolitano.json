@@ -1,0 +1,1067 @@
+{
+  "sistema": "Metropolitano de Lima",
+  "fecha_actualizacion": "2026-09-22",
+  "rutas": [
+    {
+      "id": "regular_a",
+      "nombre": "Regular A",
+      "tipo": "regular",
+      "estaciones": [
+        "Naranjal",
+        "Izaguirre",
+        "Pacífico",
+        "Independencia",
+        "Los Jazmines",
+        "Tomás Valle",
+        "El Milagro",
+        "Honorio Delgado",
+        "UNI",
+        "Parque del Trabajo",
+        "Caquetá",
+        "Ramón Castilla",
+        "Tacna",
+        "Jirón de la Unión",
+        "Colmena",
+        "Estación Central"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Naranjal",
+          "destino": "Estación Central",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes",
+                "Sábado"
+              ],
+              "hora_inicio": "05:00",
+              "hora_fin": "23:00"
+            },
+            {
+              "dias": [
+                "Domingo"
+              ],
+              "hora_inicio": "05:00",
+              "hora_fin": "22:00"
+            }
+          ]
+        },
+        {
+          "direccion": "Sur a Norte",
+          "origen": "Estación Central",
+          "destino": "Naranjal",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes",
+                "Sábado"
+              ],
+              "hora_inicio": "05:35",
+              "hora_fin": "23:00"
+            },
+            {
+              "dias": [
+                "Domingo"
+              ],
+              "hora_inicio": "05:35",
+              "hora_fin": "22:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regular_b",
+      "nombre": "Regular B",
+      "tipo": "regular",
+      "estaciones": [
+        "Chimpu Ocllo",
+        "Los Incas",
+        "Andrés Belaunde",
+        "22 de Agosto",
+        "Las Vegas",
+        "Universidad",
+        "Naranjal",
+        "Izaguirre",
+        "Pacífico",
+        "Independencia",
+        "Los Jazmines",
+        "Tomás Valle",
+        "El Milagro",
+        "Honorio Delgado",
+        "UNI",
+        "Parque del Trabajo",
+        "Caquetá",
+        "Dos de Mayo",
+        "Quilca",
+        "España",
+        "Estación Central"
+      ],
+      "horarios": [
+        {
+          "direccion": "Ambos sentidos",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "10:00",
+              "hora_fin": "23:00"
+            },
+            {
+              "dias": [
+                "Sábado"
+              ],
+              "hora_inicio": "05:00",
+              "hora_fin": "23:00"
+            },
+            {
+              "dias": [
+                "Domingo"
+              ],
+              "hora_inicio": "05:00",
+              "hora_fin": "22:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regular_c",
+      "nombre": "Regular C",
+      "tipo": "regular",
+      "estaciones": [
+        "Tacna",
+        "Jirón de la Unión",
+        "Colmena",
+        "Estación Central",
+        "Estadio Nacional",
+        "México",
+        "Canadá",
+        "Javier Prado",
+        "Canaval y Moreyra",
+        "Aramburú",
+        "Domingo Orué",
+        "Angamos",
+        "Ricardo Palma",
+        "Benavides",
+        "28 de Julio",
+        "Plaza de Flores",
+        "Balta",
+        "Bulevar",
+        "Estadio Unión",
+        "Escuela Militar",
+        "Terán",
+        "Rosario de Villa",
+        "Matellini"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Ramón Castilla",
+          "destino": "Matellini",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes",
+                "Sábado"
+              ],
+              "hora_inicio": "05:00",
+              "hora_fin": "23:00"
+            },
+            {
+              "dias": [
+                "Domingo"
+              ],
+              "hora_inicio": "05:00",
+              "hora_fin": "22:00"
+            }
+          ]
+        },
+        {
+          "direccion": "Sur a Norte",
+          "origen": "Matellini",
+          "destino": "Ramón Castilla",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes",
+                "Sábado"
+              ],
+              "hora_inicio": "05:00",
+              "hora_fin": "23:00"
+            },
+            {
+              "dias": [
+                "Domingo"
+              ],
+              "hora_inicio": "05:00",
+              "hora_fin": "22:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regular_d",
+      "nombre": "Regular D",
+      "tipo": "regular",
+      "estaciones": [
+        "Naranjal",
+        "Izaguirre",
+        "Pacífico",
+        "Independencia",
+        "Los Jazmines",
+        "Tomás Valle",
+        "El Milagro",
+        "Honorio Delgado",
+        "UNI",
+        "Parque del Trabajo",
+        "Caquetá",
+        "Dos de Mayo",
+        "Quilca",
+        "España",
+        "Estación Central"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Naranjal",
+          "destino": "Estación Central",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:00",
+              "hora_fin": "10:30"
+            }
+          ]
+        },
+        {
+          "direccion": "Sur a Norte",
+          "origen": "Estación Central",
+          "destino": "Naranjal",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:35",
+              "hora_fin": "11:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expreso_1",
+      "nombre": "Expreso 1",
+      "tipo": "expreso",
+      "estaciones": [
+        "Estación Central",
+        "Estadio Nacional",
+        "Javier Prado",
+        "Canaval y Moreyra",
+        "Angamos",
+        "28 de Julio",
+        "Balta",
+        "Estadio Unión",
+        "Terán",
+        "Matellini"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Estación Central",
+          "destino": "Matellini",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:30",
+              "hora_fin": "21:00"
+            },
+            {
+              "dias": [
+                "Sábado",
+                "Domingo"
+              ],
+              "hora_inicio": "06:30",
+              "hora_fin": "21:00"
+            }
+          ]
+        },
+        {
+          "direccion": "Sur a Norte",
+          "origen": "Matellini",
+          "destino": "Estación Central",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:00",
+              "hora_fin": "21:00"
+            },
+            {
+              "dias": [
+                "Sábado",
+                "Domingo"
+              ],
+              "hora_inicio": "06:00",
+              "hora_fin": "21:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expreso_2",
+      "nombre": "Expreso 2",
+      "tipo": "expreso",
+      "estaciones": [
+        "Naranjal",
+        "Canadá",
+        "Javier Prado",
+        "Ricardo Palma",
+        "28 de Julio"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Naranjal",
+          "destino": "28 de Julio",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:00",
+              "hora_fin": "09:00"
+            },
+            {
+              "dias": [
+                "Sábado"
+              ],
+              "hora_inicio": "06:00",
+              "hora_fin": "09:00"
+            }
+          ]
+        },
+        {
+          "direccion": "Sur a Norte",
+          "origen": "Ricardo Palma",
+          "destino": "Naranjal",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "17:00",
+              "hora_fin": "21:00"
+            },
+            {
+              "dias": [
+                "Sábado"
+              ],
+              "hora_inicio": "12:30",
+              "hora_fin": "15:30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expreso_3",
+      "nombre": "Expreso 3",
+      "tipo": "expreso",
+      "estaciones": [
+        "Benavides",
+        "Angamos",
+        "Naranjal"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Benavides",
+          "destino": "Naranjal",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "17:00",
+              "hora_fin": "21:00"
+            },
+            {
+              "dias": [
+                "Sábado"
+              ],
+              "hora_inicio": "12:30",
+              "hora_fin": "15:30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expreso_5",
+      "nombre": "Expreso 5",
+      "tipo": "expreso",
+      "estaciones": [
+        "Naranjal",
+        "Izaguirre",
+        "Tomás Valle",
+        "UNI",
+        "Caquetá",
+        "España",
+        "Estación Central",
+        "Canadá",
+        "Javier Prado",
+        "Canaval y Moreyra",
+        "Angamos",
+        "Ricardo Palma",
+        "Plaza de Flores"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Naranjal",
+          "destino": "Plaza de Flores",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "09:00",
+              "hora_fin": "17:00"
+            },
+            {
+              "dias": [
+                "Sábado"
+              ],
+              "hora_inicio": "05:15",
+              "hora_fin": "20:20"
+            }
+          ]
+        },
+        {
+          "direccion": "Sur a Norte",
+          "origen": "Plaza de Flores",
+          "destino": "Naranjal",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "09:00",
+              "hora_fin": "17:00"
+            },
+            {
+              "dias": [
+                "Sábado"
+              ],
+              "hora_inicio": "05:15",
+              "hora_fin": "20:20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expreso_6",
+      "nombre": "Expreso 6",
+      "tipo": "expreso",
+      "estaciones": [
+        "Izaguirre",
+        "Independencia",
+        "Estación Central",
+        "Javier Prado",
+        "Canaval y Moreyra",
+        "Angamos",
+        "Benavides"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Izaguirre",
+          "destino": "Benavides",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:30",
+              "hora_fin": "10:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expreso_7",
+      "nombre": "Expreso 7",
+      "tipo": "expreso",
+      "estaciones": [
+        "Tomás Valle",
+        "Estación Central",
+        "Javier Prado",
+        "Canaval y Moreyra",
+        "Angamos"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Tomás Valle",
+          "destino": "Angamos",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:30",
+              "hora_fin": "09:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "superexpreso",
+      "nombre": "Superexpreso (Sur a Norte)",
+      "tipo": "superexpreso",
+      "estaciones": [
+        "Aramburú",
+        "Canaval y Moreyra",
+        "Naranjal"
+      ],
+      "horarios": [
+        {
+          "direccion": "Sur a Norte",
+          "origen": "Aramburú",
+          "destino": "Naranjal",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "17:00",
+              "hora_fin": "21:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expreso_8",
+      "nombre": "Expreso 8",
+      "tipo": "expreso",
+      "estaciones": [
+        "Izaguirre",
+        "Independencia",
+        "Tomás Valle",
+        "UNI",
+        "Estación Central",
+        "Javier Prado",
+        "Canaval y Moreyra",
+        "Angamos",
+        "Benavides",
+        "Plaza de Flores"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Izaguirre",
+          "destino": "Plaza de Flores",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "17:00",
+              "hora_fin": "20:20"
+            }
+          ]
+        },
+        {
+          "direccion": "Sur a Norte",
+          "origen": "Plaza de Flores",
+          "destino": "Izaguirre",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "17:00",
+              "hora_fin": "21:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expreso_9",
+      "nombre": "Expreso 9",
+      "tipo": "expreso",
+      "estaciones": [
+        "UNI",
+        "Caquetá",
+        "Canadá",
+        "Canaval y Moreyra",
+        "Angamos",
+        "Benavides",
+        "Plaza de Flores"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Estación UNI",
+          "destino": "Benavides",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:30",
+              "hora_fin": "09:00"
+            }
+          ]
+        },
+        {
+          "direccion": "Sur a Norte",
+          "origen": "Plaza de Flores",
+          "destino": "UNI",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:30",
+              "hora_fin": "09:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expreso_10",
+      "nombre": "Expreso 10",
+      "tipo": "expreso",
+      "estaciones": [
+        "Naranjal",
+        "Caquetá",
+        "Ramón Castilla",
+        "Tacna",
+        "Jirón de la Unión",
+        "Colmena",
+        "Estación Central"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Naranjal",
+          "destino": "Estación Central",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "06:00",
+              "hora_fin": "09:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expreso_11",
+      "nombre": "Expreso 11",
+      "tipo": "expreso",
+      "estaciones": [
+        "Los Incas",
+        "Andrés Belaunde",
+        "22 de Agosto",
+        "Las Vegas",
+        "Pacífico",
+        "Estación Central",
+        "Naranjal",
+        "Universidad"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Los Incas",
+          "destino": "Estación Central",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:00",
+              "hora_fin": "10:00"
+            }
+          ]
+        },
+        {
+          "direccion": "Sur a Norte",
+          "origen": "Estación Central",
+          "destino": "Los Incas",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:45",
+              "hora_fin": "10:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expreso_12",
+      "nombre": "Expreso 12",
+      "tipo": "expreso",
+      "estaciones": [
+        "Estación Central",
+        "Estadio Nacional",
+        "Javier Prado",
+        "Canaval y Moreyra",
+        "Angamos",
+        "Benavides"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Estación Central",
+          "destino": "Benavides",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:45",
+              "hora_fin": "10:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expreso_13",
+      "nombre": "Expreso 13",
+      "tipo": "expreso",
+      "estaciones": [
+        "Chimpu Ocllo",
+        "Andrés Belaunde",
+        "UNI",
+        "Los Incas",
+        "Estación Central"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Chimpu Ocllo",
+          "destino": "Estación Central",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes",
+                "Sábado",
+                "Domingo"
+              ],
+              "hora_inicio": "05:00",
+              "hora_fin": "10:00"
+            }
+          ]
+        },
+        {
+          "direccion": "Sur a Norte",
+          "origen": "Estación Central",
+          "destino": "Chimpu Ocllo",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:50",
+              "hora_fin": "10:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "superexpreso_norte_sur",
+      "nombre": "Superexpreso (Norte - Sur)",
+      "tipo": "superexpreso",
+      "estaciones": [
+        "Naranjal",
+        "Canaval y Moreyra",
+        "Aramburú",
+        "Angamos",
+        "Benavides",
+        "28 de Julio"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Naranjal",
+          "destino": "28 de Julio",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "05:30",
+              "hora_fin": "09:00"
+            },
+            {
+              "dias": [
+                "Sábado"
+              ],
+              "hora_inicio": "06:00",
+              "hora_fin": "09:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "superexpreso_norte_22agosto",
+      "nombre": "Superexpreso Norte",
+      "tipo": "superexpreso",
+      "estaciones": [
+        "22 de Agosto",
+        "Las Vegas",
+        "Universidad",
+        "Naranjal",
+        "Dos de Mayo",
+        "Quilca",
+        "España",
+        "Estación Central"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "hora_inicio": "06:00",
+              "hora_fin": "08:30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "superexpreso_norte",
+      "nombre": "Superexpreso Norte",
+      "tipo": "superexpreso",
+      "estaciones": [
+        "Naranjal",
+        "Dos de Mayo",
+        "Quilca",
+        "España",
+        "Estación Central"
+      ],
+      "horarios": [
+        {
+          "direccion": "Norte a Sur",
+          "origen": "Naranjal",
+          "destino": "Estación Central",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "horarios": [
+                "05:00-10:00",
+                "16:30-20:30"
+              ]
+            }
+          ]
+        },
+        {
+          "direccion": "Sur a Norte",
+          "origen": "Estación Central",
+          "destino": "Naranjal",
+          "operacion": [
+            {
+              "dias": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+              ],
+              "horarios": [
+                "05:30-10:00",
+                "17:00-21:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lechucero",
+      "nombre": "Lechucero",
+      "tipo": "nocturno",
+      "estaciones": [
+        "Naranjal",
+        "Izaguirre",
+        "Tomás Valle",
+        "Estación UNI",
+        "Ramón Castilla",
+        "Jirón de la Unión",
+        "Canadá",
+        "Angamos",
+        "Ricardo Palma",
+        "Balta",
+        "Bulevar",
+        "Matellini"
+      ],
+      "horarios": [
+        {
+          "direccion": "Ambos sentidos",
+          "operacion": [
+            {
+              "dias": [
+                "Viernes",
+                "Sábado"
+              ],
+              "hora_inicio": "23:30",
+              "hora_fin": "04:00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Manifiesto de la librería. Se fusiona automáticamente con el de la app que la
+  use: la app no tiene que repetir estos permisos ni declarar el servicio.
+  Los permisos "peligrosos" igual hay que pedirlos en tiempo de ejecución; la
+  lista está en AuraOrquestador.permisosNecesarios().
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- TYPE_STEP_DETECTOR exige este permiso: sin él, registrar el listener
+         no falla pero nunca llega ningún evento. -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+
+    <!-- GNSS: coordenada de cada estación y monitoreo de trayecto. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- El monitoreo de trayecto sigue con la pantalla apagada. Obligatorio el
+         tipo "location" desde Android 14. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Acelerómetro y giroscopio obligatorios; el resto, opcional para no
+         bloquear la instalación en equipos sin barómetro. -->
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="true" />
+    <uses-feature android:name="android.hardware.sensor.gyroscope" android:required="true" />
+    <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.barometer" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.stepdetector" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <application>
+        <service
+            android:name=".sensores.ServicioTrayecto"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+    </application>
+
+</manifest>

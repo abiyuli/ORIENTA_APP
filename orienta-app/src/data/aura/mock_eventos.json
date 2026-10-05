@@ -1,0 +1,339 @@
+[
+  {
+    "evento": "ruta_iniciada",
+    "ruta": {
+      "centroId": "ct_uni",
+      "zonaId": "zn_ingreso",
+      "origen": {
+        "id": "pt_entrada",
+        "nombre": "Entrada principal",
+        "tipo": "origen",
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "nivel": 0,
+        "virtual": false
+      },
+      "destino": {
+        "id": "pt_anden_n",
+        "nombre": "Andén dirección norte",
+        "tipo": "destino",
+        "x": 22.0,
+        "y": 40.0,
+        "z": 4.2,
+        "nivel": 1,
+        "virtual": false
+      },
+      "puntos": [
+        {
+          "id": "pt_entrada",
+          "nombre": "Entrada principal",
+          "tipo": "origen",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "nivel": 0,
+          "virtual": false
+        },
+        {
+          "id": "pt_boleteria",
+          "nombre": "Boletería",
+          "tipo": "servicio",
+          "x": 0.0,
+          "y": 12.0,
+          "z": 0.0,
+          "nivel": 0,
+          "virtual": false
+        },
+        {
+          "id": "pt_torniq",
+          "nombre": "Torniquetes",
+          "tipo": "referencia",
+          "x": 0.0,
+          "y": 20.0,
+          "z": 0.0,
+          "nivel": 0,
+          "virtual": false
+        },
+        {
+          "id": "pt_pasillo",
+          "nombre": "Pasillo central",
+          "tipo": "referencia",
+          "x": 10.0,
+          "y": 20.0,
+          "z": 0.0,
+          "nivel": 0,
+          "virtual": false
+        },
+        {
+          "id": "pt_esc_pie",
+          "nombre": "Pie de la escalera",
+          "tipo": "referencia",
+          "x": 22.0,
+          "y": 20.0,
+          "z": 0.0,
+          "nivel": 0,
+          "virtual": false
+        },
+        {
+          "id": "pt_esc_top",
+          "nombre": "Llegada de la escalera",
+          "tipo": "referencia",
+          "x": 22.0,
+          "y": 26.0,
+          "z": 4.2,
+          "nivel": 1,
+          "virtual": false
+        },
+        {
+          "id": "pt_anden_n",
+          "nombre": "Andén dirección norte",
+          "tipo": "destino",
+          "x": 22.0,
+          "y": 40.0,
+          "z": 4.2,
+          "nivel": 1,
+          "virtual": false
+        }
+      ],
+      "tramos": [
+        {
+          "desde": 0,
+          "hacia": 1,
+          "distanciaM": 12.0,
+          "rumboGrados": 0.0,
+          "deltaZ": 0.0,
+          "horizontalM": 12.0,
+          "cambioNivel": 0,
+          "inicioM": 0.0,
+          "vertical": false
+        },
+        {
+          "desde": 1,
+          "hacia": 2,
+          "distanciaM": 8.0,
+          "rumboGrados": 0.0,
+          "deltaZ": 0.0,
+          "horizontalM": 8.0,
+          "cambioNivel": 0,
+          "inicioM": 12.0,
+          "vertical": false
+        },
+        {
+          "desde": 2,
+          "hacia": 3,
+          "distanciaM": 10.0,
+          "rumboGrados": 90.0,
+          "deltaZ": 0.0,
+          "horizontalM": 10.0,
+          "cambioNivel": 0,
+          "inicioM": 20.0,
+          "vertical": false
+        },
+        {
+          "desde": 3,
+          "hacia": 4,
+          "distanciaM": 12.0,
+          "rumboGrados": 90.0,
+          "deltaZ": 0.0,
+          "horizontalM": 12.0,
+          "cambioNivel": 0,
+          "inicioM": 30.0,
+          "vertical": false
+        },
+        {
+          "desde": 4,
+          "hacia": 5,
+          "distanciaM": 7.324,
+          "rumboGrados": 0.0,
+          "deltaZ": 4.2,
+          "horizontalM": 6.0,
+          "cambioNivel": 1,
+          "inicioM": 42.0,
+          "vertical": true
+        },
+        {
+          "desde": 5,
+          "hacia": 6,
+          "distanciaM": 14.0,
+          "rumboGrados": 0.0,
+          "deltaZ": 0.0,
+          "horizontalM": 14.0,
+          "cambioNivel": 0,
+          "inicioM": 49.324,
+          "vertical": false
+        }
+      ],
+      "indicaciones": [
+        {
+          "orden": 0,
+          "tipo": "INICIO",
+          "texto": "Camina de frente 20 metros hasta Torniquetes.",
+          "distanciaM": 20.0,
+          "enM": 0.0,
+          "puntoIndice": 0,
+          "puntoId": "pt_entrada",
+          "puntoNombre": "Entrada principal",
+          "haciaNombre": "Torniquetes",
+          "rumboGrados": 0.0,
+          "cardinal": "norte",
+          "giroGrados": 0.0,
+          "reloj": 12,
+          "nivel": 0
+        },
+        {
+          "orden": 1,
+          "tipo": "GIRO_DERECHA",
+          "texto": "Gira a la derecha (a las 3) y camina 22 metros hasta Pie de la escalera.",
+          "distanciaM": 22.0,
+          "enM": 20.0,
+          "puntoIndice": 2,
+          "puntoId": "pt_torniq",
+          "puntoNombre": "Torniquetes",
+          "haciaNombre": "Pie de la escalera",
+          "rumboGrados": 90.0,
+          "cardinal": "este",
+          "giroGrados": 90.0,
+          "reloj": 3,
+          "nivel": 0
+        },
+        {
+          "orden": 2,
+          "tipo": "SUBIR",
+          "texto": "Gira a la izquierda (a las 9) y sube un piso hasta Llegada de la escalera.",
+          "distanciaM": 7.324,
+          "enM": 42.0,
+          "puntoIndice": 4,
+          "puntoId": "pt_esc_pie",
+          "puntoNombre": "Pie de la escalera",
+          "haciaNombre": "Llegada de la escalera",
+          "rumboGrados": 0.0,
+          "cardinal": "norte",
+          "giroGrados": -90.0,
+          "reloj": 9,
+          "nivel": 1
+        },
+        {
+          "orden": 3,
+          "tipo": "SEGUIR_RECTO",
+          "texto": "Sigue 14 metros hacia el norte hasta Andén dirección norte.",
+          "distanciaM": 14.0,
+          "enM": 49.324,
+          "puntoIndice": 5,
+          "puntoId": "pt_esc_top",
+          "puntoNombre": "Llegada de la escalera",
+          "haciaNombre": "Andén dirección norte",
+          "rumboGrados": 0.0,
+          "cardinal": "norte",
+          "giroGrados": 0.0,
+          "reloj": 12,
+          "nivel": 1
+        },
+        {
+          "orden": 4,
+          "tipo": "LLEGADA",
+          "texto": "Has llegado a Andén dirección norte.",
+          "distanciaM": 0.0,
+          "enM": 63.324,
+          "puntoIndice": 6,
+          "puntoId": "pt_anden_n",
+          "puntoNombre": "Andén dirección norte",
+          "haciaNombre": "Andén dirección norte",
+          "rumboGrados": 0.0,
+          "cardinal": "norte",
+          "giroGrados": 0.0,
+          "reloj": null,
+          "nivel": 1
+        }
+      ],
+      "distanciaTotalM": 63.324,
+      "tiempoEstimadoS": 94.15499999999999,
+      "pisos": [
+        0,
+        1
+      ],
+      "desdePosicionActual": false
+    },
+    "texto": "Camina de frente 20 metros hasta Torniquetes."
+  },
+  {
+    "evento": "aviso",
+    "indicacion": {
+      "orden": 1,
+      "tipo": "GIRO_DERECHA",
+      "texto": "Gira a la derecha (a las 3) y camina 22 metros hasta Pie de la escalera.",
+      "distanciaM": 22.0,
+      "enM": 20.0,
+      "puntoIndice": 2,
+      "puntoId": "pt_torniq",
+      "puntoNombre": "Torniquetes",
+      "haciaNombre": "Pie de la escalera",
+      "rumboGrados": 90.0,
+      "cardinal": "este",
+      "giroGrados": 90.0,
+      "reloj": 3,
+      "nivel": 0
+    },
+    "texto": "Gira a la derecha (a las 3) y camina 22 metros hasta Pie de la escalera."
+  },
+  {
+    "evento": "referencia",
+    "puntoNombre": "Torniquetes",
+    "factorZancada": 1.0035533905932739,
+    "texto": "Posición corregida en Torniquetes."
+  },
+  {
+    "evento": "aviso",
+    "indicacion": {
+      "orden": 2,
+      "tipo": "SUBIR",
+      "texto": "Gira a la izquierda (a las 9) y sube un piso hasta Llegada de la escalera.",
+      "distanciaM": 7.324,
+      "enM": 42.0,
+      "puntoIndice": 4,
+      "puntoId": "pt_esc_pie",
+      "puntoNombre": "Pie de la escalera",
+      "haciaNombre": "Llegada de la escalera",
+      "rumboGrados": 0.0,
+      "cardinal": "norte",
+      "giroGrados": -90.0,
+      "reloj": 9,
+      "nivel": 1
+    },
+    "texto": "Gira a la izquierda (a las 9) y sube un piso hasta Llegada de la escalera."
+  },
+  {
+    "evento": "aviso",
+    "indicacion": {
+      "orden": 3,
+      "tipo": "SEGUIR_RECTO",
+      "texto": "Sigue 14 metros hacia el norte hasta Andén dirección norte.",
+      "distanciaM": 14.0,
+      "enM": 49.324,
+      "puntoIndice": 5,
+      "puntoId": "pt_esc_top",
+      "puntoNombre": "Llegada de la escalera",
+      "haciaNombre": "Andén dirección norte",
+      "rumboGrados": 0.0,
+      "cardinal": "norte",
+      "giroGrados": 0.0,
+      "reloj": 12,
+      "nivel": 1
+    },
+    "texto": "Sigue 14 metros hacia el norte hasta Andén dirección norte."
+  },
+  {
+    "evento": "llegada",
+    "destino": {
+      "id": "pt_anden_n",
+      "nombre": "Andén dirección norte",
+      "tipo": "destino",
+      "x": 22.0,
+      "y": 40.0,
+      "z": 4.2,
+      "nivel": 1,
+      "virtual": false
+    },
+    "texto": "Has llegado a Andén dirección norte."
+  }
+]

@@ -1,0 +1,388 @@
+{
+    "generado": "2026-09-30T23:10:05.406229Z",
+    "proyecto": "AURA — geolocalización outdoor + indoor",
+    "centros": [
+        {
+            "id": "ct_7e5ac9433490",
+            "nombre": "Casa gustavo",
+            "geolocalizacion_outdoor": {
+                "lat": -12.102041666666667,
+                "lng": -77.02914000000001,
+                "accuracy_m": 66.9000015258789
+            },
+            "zonas": [
+                {
+                    "id": "zn_eda25a1fab3d",
+                    "nombre": "Entrada casa",
+                    "origen": {
+                        "lat": null,
+                        "lng": null,
+                        "accuracy_m": null
+                    },
+                    "puntos": [],
+                    "conexiones": [],
+                    "createdAt": "2026-09-17T03:50:19.399354Z"
+                },
+                {
+                    "id": "zn_28f1f6c664ec",
+                    "nombre": "baño",
+                    "origen": {
+                        "lat": null,
+                        "lng": null,
+                        "accuracy_m": null
+                    },
+                    "puntos": [],
+                    "conexiones": [],
+                    "createdAt": "2026-09-17T03:51:42.550508Z"
+                },
+                {
+                    "id": "zn_4c5e6e614b7f",
+                    "nombre": "cuarto padre",
+                    "origen": {
+                        "lat": null,
+                        "lng": null,
+                        "accuracy_m": null
+                    },
+                    "puntos": [],
+                    "conexiones": [],
+                    "createdAt": "2026-09-17T03:52:30.688165Z"
+                },
+                {
+                    "id": "zn_3aabb811a2bb",
+                    "nombre": "Mi cuarto",
+                    "origen": {
+                        "lat": -12.101701666666667,
+                        "lng": -77.02930333333333,
+                        "accuracy_m": 7.400000095367432
+                    },
+                    "puntos": [
+                        {
+                            "id": "pt_1a63d2049303",
+                            "nombre": "baño",
+                            "tipo": "servicio",
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-17T03:59:03.927962Z"
+                        },
+                        {
+                            "id": "pt_18fd2459b8a8",
+                            "nombre": "entrada",
+                            "tipo": "referencia",
+                            "x": -0.22360744077179007,
+                            "y": -3.2219468817007617,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-17T03:59:40.181486Z"
+                        },
+                        {
+                            "id": "pt_d11bff657799",
+                            "nombre": "Mi cuarto",
+                            "tipo": "entrada",
+                            "x": -3.5350138162767033,
+                            "y": -4.842477672088676,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-17T04:06:24.394592Z"
+                        }
+                    ],
+                    "conexiones": [
+                        {
+                            "id": "cx_1e6cc25ffa4d",
+                            "puntoAId": "pt_1a63d2049303",
+                            "puntoBId": "pt_18fd2459b8a8",
+                            "distancia": 3.2296968891940576,
+                            "createdAt": "2026-09-17T04:02:00.635899Z"
+                        },
+                        {
+                            "id": "cx_774c6d562613",
+                            "puntoAId": "pt_18fd2459b8a8",
+                            "puntoBId": "pt_d11bff657799",
+                            "distancia": 3.6866695303932335,
+                            "createdAt": "2026-09-17T04:06:45.928039Z"
+                        }
+                    ],
+                    "createdAt": "2026-09-17T03:52:45.675134Z"
+                }
+            ],
+            "createdAt": "2026-09-17T03:48:38.891191Z"
+        },
+        {
+            "id": "ct_2ed7426876f1",
+            "nombre": "Cayetano",
+            "geolocalizacion_outdoor": {
+                "lat": -12.023683333333334,
+                "lng": -77.05621833333333,
+                "accuracy_m": 7.400000095367432
+            },
+            "zonas": [
+                {
+                    "id": "zn_09651eab1a40",
+                    "nombre": "Mesistas",
+                    "origen": {
+                        "lat": -12.023788333333334,
+                        "lng": -77.05617833333334,
+                        "accuracy_m": 7.599999904632568
+                    },
+                    "puntos": [
+                        {
+                            "id": "pt_4b3e5d35d748",
+                            "nombre": "punto de partida",
+                            "tipo": "referencia",
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-19T18:16:39.202212Z"
+                        },
+                        {
+                            "id": "pt_850d98a86360",
+                            "nombre": "máquina de cafe",
+                            "tipo": "referencia",
+                            "x": 4.595361143021131,
+                            "y": 4.241589712034015,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-19T18:17:08.817206Z"
+                        },
+                        {
+                            "id": "pt_471b0562e634",
+                            "nombre": "Puerta",
+                            "tipo": "referencia",
+                            "x": 8.450350290617743,
+                            "y": 0.28134846810089886,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-19T18:18:31.384443Z"
+                        }
+                    ],
+                    "conexiones": [
+                        {
+                            "id": "cx_7036395ae099",
+                            "puntoAId": "pt_4b3e5d35d748",
+                            "puntoBId": "pt_850d98a86360",
+                            "distancia": 6.253673106264931,
+                            "createdAt": "2026-09-19T18:21:00.023085Z"
+                        },
+                        {
+                            "id": "cx_085640756f1e",
+                            "puntoAId": "pt_850d98a86360",
+                            "puntoBId": "pt_471b0562e634",
+                            "distancia": 5.526703541735939,
+                            "createdAt": "2026-09-19T18:21:10.883260Z"
+                        }
+                    ],
+                    "createdAt": "2026-09-19T18:12:41.371290Z"
+                }
+            ],
+            "createdAt": "2026-09-19T18:00:31.875322Z"
+        },
+        {
+            "id": "ct_c3b9d35e877a",
+            "nombre": "ESTACIÓN PARQUE DEL TRABAJO",
+            "geolocalizacion_outdoor": {
+                "lat": -12.029625,
+                "lng": -77.04428666666666,
+                "accuracy_m": 4.699999809265137
+            },
+            "zonas": [],
+            "createdAt": "2026-09-19T20:15:27.391933Z"
+        },
+        {
+            "id": "ct_44f55aff38da",
+            "nombre": "ESTACIÓN CAQUETÁ",
+            "geolocalizacion_outdoor": {
+                "lat": -12.035271666666665,
+                "lng": -77.04383666666666,
+                "accuracy_m": 5.900000095367432
+            },
+            "zonas": [],
+            "createdAt": "2026-09-19T20:16:59.923435Z"
+        },
+        {
+            "id": "ct_3ce16f646e86",
+            "nombre": "ESTACIÓN 2 DE MAYO",
+            "geolocalizacion_outdoor": {
+                "lat": -12.101647897836903,
+                "lng": -77.02928555817627,
+                "accuracy_m": 3.950000047683716
+            },
+            "zonas": [],
+            "createdAt": "2026-09-19T20:19:41.573448Z"
+        },
+        {
+            "id": "ct_0a0b3bb1e1d5",
+            "nombre": "estación españa",
+            "geolocalizacion_outdoor": {
+                "lat": -12.056185000000001,
+                "lng": -77.04234333333333,
+                "accuracy_m": 8.5
+            },
+            "zonas": [],
+            "createdAt": "2026-09-19T20:23:29.003140Z"
+        },
+        {
+            "id": "ct_de62856626b3",
+            "nombre": "Estación central",
+            "geolocalizacion_outdoor": {
+                "lat": -12.057938333333334,
+                "lng": -77.04017666666667,
+                "accuracy_m": 11.5
+            },
+            "zonas": [],
+            "createdAt": "2026-09-19T20:25:03.933957Z"
+        },
+        {
+            "id": "ct_7eb06fe7e794",
+            "nombre": "Casa con satélite",
+            "geolocalizacion_outdoor": {
+                "lat": -12.101651127929872,
+                "lng": -77.02923999996531,
+                "accuracy_m": 2.5
+            },
+            "zonas": [],
+            "createdAt": "2026-09-19T21:18:32.172902Z"
+        },
+        {
+            "id": "ct_698998b504e2",
+            "nombre": "Plaza San Miguel",
+            "geolocalizacion_outdoor": {
+                "lat": -12.0757774,
+                "lng": -77.0802916,
+                "accuracy_m": 10.333499908447266
+            },
+            "zonas": [
+                {
+                    "id": "zn_8ad2e7be208a",
+                    "nombre": "Primer piso",
+                    "origen": {
+                        "lat": -12.0763688,
+                        "lng": -77.080873,
+                        "accuracy_m": 14.675000190734863
+                    },
+                    "puntos": [
+                        {
+                            "id": "pt_c9abb90277fd",
+                            "nombre": "Origen",
+                            "tipo": "origen",
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-20T23:41:45.628830Z"
+                        },
+                        {
+                            "id": "pt_64eba891f52f",
+                            "nombre": "Entrada 1",
+                            "tipo": "referencia",
+                            "x": 17.320582761483493,
+                            "y": 14.190526802523825,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-20T23:42:05.820495Z"
+                        }
+                    ],
+                    "conexiones": [],
+                    "createdAt": "2026-09-20T23:41:30.766727Z"
+                }
+            ],
+            "createdAt": "2026-09-20T23:41:00.258893Z"
+        },
+        {
+            "id": "ct_2e327e2c5709",
+            "nombre": "Estación uni metropolitano",
+            "geolocalizacion_outdoor": {
+                "lat": -12.023762322550954,
+                "lng": -77.049559566381,
+                "accuracy_m": 2.8375752134422134
+            },
+            "zonas": [
+                {
+                    "id": "zn_be9ad4334aac",
+                    "nombre": "inicio de la estación",
+                    "origen": {
+                        "lat": -12.023733333333332,
+                        "lng": -77.04937,
+                        "accuracy_m": 4.900000095367432
+                    },
+                    "puntos": [
+                        {
+                            "id": "pt_2cd999b7a8bd",
+                            "nombre": "Origen",
+                            "tipo": "origen",
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:54:05.662420Z"
+                        },
+                        {
+                            "id": "pt_6f301ea0a1cb",
+                            "nombre": "Embarque norte 3 (línea 5 y 8)",
+                            "tipo": "referencia",
+                            "x": 9.674643412078861,
+                            "y": 5.202021758523396,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:54:55.819405Z"
+                        },
+                        {
+                            "id": "pt_4231dc5af819",
+                            "nombre": "Embarque sur 1 (Línea A)",
+                            "tipo": "referencia",
+                            "x": 15.528114957747366,
+                            "y": -8.761184099641383,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:55:41.022845Z"
+                        },
+                        {
+                            "id": "pt_92f1d1372220",
+                            "nombre": "Embarque Norte 2 (Línea B)",
+                            "tipo": "referencia",
+                            "x": 23.378466370850962,
+                            "y": -24.79020061927033,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:56:20.657985Z"
+                        },
+                        {
+                            "id": "pt_9afae4612f3c",
+                            "nombre": "Embarque Sur 2(Línea B)",
+                            "tipo": "referencia",
+                            "x": 23.838409377604982,
+                            "y": -38.15097921621389,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:57:04.413361Z"
+                        },
+                        {
+                            "id": "pt_64ba9932fc92",
+                            "nombre": "Embarque Norte 1 (Línea A)",
+                            "tipo": "referencia",
+                            "x": 37.614689362289354,
+                            "y": -42.66868473161572,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:57:43.452187Z"
+                        },
+                        {
+                            "id": "pt_d6ecdd16c3d7",
+                            "nombre": "Embarque sur 3 (5 8 9)",
+                            "tipo": "referencia",
+                            "x": 35.881923618837774,
+                            "y": -46.74815317750168,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:58:24.031336Z"
+                        }
+                    ],
+                    "conexiones": [],
+                    "createdAt": "2026-09-30T22:53:36.541798Z"
+                }
+            ],
+            "createdAt": "2026-09-30T22:53:05.736492Z"
+        }
+    ]
+}

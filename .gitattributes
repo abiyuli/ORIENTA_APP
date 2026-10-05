@@ -1,0 +1,22 @@
+# Finales de línea consistentes entre Windows, Mac y Linux
+* text=auto
+
+# Scripts de Unix: siempre LF (si no, ./gradlew falla en Mac/Linux/EAS)
+gradlew text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+
+# Scripts de Windows: siempre CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binarios: no tocar
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ttf binary
+*.jar binary
+*.keystore binary
+*.tflite binary
+*.onnx binary

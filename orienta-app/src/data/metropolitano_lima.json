@@ -1,0 +1,1181 @@
+{
+  "coordenadas": {
+    "referencia": "Estaciones medidas con la app de mapeo AURA (GNSS promediado). El resto se ajustó interpolando el error entre estaciones medidas, según el orden norte-sur; fuera del tramo medido se usa el error de la medida más cercana.",
+    "verificadas": [
+      "parada_uni"
+    ]
+  },
+  "paraderos": [
+    {
+      "id": "parada_chimpu_ocllo",
+      "nombre": "Chimpu Ocllo",
+      "lat": -11.926962,
+      "lng": -77.05086,
+      "lat_lineal": -11.9215,
+      "lng_lineal": -77.0502,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_los_incas",
+      "nombre": "Los Incas",
+      "lat": -11.936662,
+      "lng": -77.05346,
+      "lat_lineal": -11.9312,
+      "lng_lineal": -77.0528,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_andres_belaunde",
+      "nombre": "Andrés Belaunde",
+      "lat": -11.944362,
+      "lng": -77.05576,
+      "lat_lineal": -11.9389,
+      "lng_lineal": -77.0551,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_22_de_agosto",
+      "nombre": "22 de Agosto",
+      "lat": -11.949662,
+      "lng": -77.05756,
+      "lat_lineal": -11.9442,
+      "lng_lineal": -77.0569,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_las_vegas",
+      "nombre": "Las Vegas",
+      "lat": -11.953962,
+      "lng": -77.05896,
+      "lat_lineal": -11.9485,
+      "lng_lineal": -77.0583,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_universidad",
+      "nombre": "Universidad",
+      "lat": -11.958262,
+      "lng": -77.06086,
+      "lat_lineal": -11.9528,
+      "lng_lineal": -77.0602,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_naranjal",
+      "nombre": "Naranjal",
+      "lat": -11.963762,
+      "lng": -77.06436,
+      "lat_lineal": -11.9583,
+      "lng_lineal": -77.0637,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_izaguirre",
+      "nombre": "Izaguirre",
+      "lat": -11.974262,
+      "lng": -77.06176,
+      "lat_lineal": -11.9688,
+      "lng_lineal": -77.0611,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_pacifico",
+      "nombre": "Pacífico",
+      "lat": -11.980862,
+      "lng": -77.06006,
+      "lat_lineal": -11.9754,
+      "lng_lineal": -77.0594,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_independencia",
+      "nombre": "Independencia",
+      "lat": -11.987562,
+      "lng": -77.05846,
+      "lat_lineal": -11.9821,
+      "lng_lineal": -77.0578,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_los_jazmines",
+      "nombre": "Los Jazmines",
+      "lat": -11.994662,
+      "lng": -77.05666,
+      "lat_lineal": -11.9892,
+      "lng_lineal": -77.056,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_tomas_valle",
+      "nombre": "Tomás Valle",
+      "lat": -12.002162,
+      "lng": -77.05476,
+      "lat_lineal": -11.9967,
+      "lng_lineal": -77.0541,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_el_milagro",
+      "nombre": "El Milagro",
+      "lat": -12.009962,
+      "lng": -77.05276,
+      "lat_lineal": -12.0045,
+      "lng_lineal": -77.0521,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_honorio_delgado",
+      "nombre": "Honorio Delgado",
+      "lat": -12.016662,
+      "lng": -77.05096,
+      "lat_lineal": -12.0112,
+      "lng_lineal": -77.0503,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_uni",
+      "verificado": false
+    },
+    {
+      "id": "parada_uni",
+      "nombre": "Estación UNI",
+      "lat": -12.023762,
+      "lng": -77.04956,
+      "lat_lineal": -12.0183,
+      "lng_lineal": -77.0489,
+      "fuente": "medido",
+      "precision_m": 2.8,
+      "medido_el": "2026-09-30",
+      "verificado": true
+    },
+    {
+      "id": "parada_parque_trabajo",
+      "nombre": "Parque del Trabajo",
+      "lat": -12.029625,
+      "lng": -77.044287,
+      "lat_lineal": -12.0256,
+      "lng_lineal": -77.0456,
+      "fuente": "medido",
+      "precision_m": 4.7,
+      "medido_el": "2026-09-19",
+      "verificado": false
+    },
+    {
+      "id": "parada_caqueta",
+      "nombre": "Caquetá",
+      "lat": -12.035272,
+      "lng": -77.043837,
+      "lat_lineal": -12.0333,
+      "lng_lineal": -77.0425,
+      "fuente": "medido",
+      "precision_m": 5.9,
+      "medido_el": "2026-09-19",
+      "verificado": false
+    },
+    {
+      "id": "parada_castilla",
+      "nombre": "Ramón Castilla",
+      "lat": -12.042137,
+      "lng": -77.04136,
+      "lat_lineal": -12.0398,
+      "lng_lineal": -77.0392,
+      "fuente": "ajustado_interpolado",
+      "referencia": "parada_caqueta~parada_espana",
+      "verificado": false
+    },
+    {
+      "id": "parada_tacna",
+      "nombre": "Tacna",
+      "lat": -12.045306,
+      "lng": -77.040039,
+      "lat_lineal": -12.0428,
+      "lng_lineal": -77.0375,
+      "fuente": "ajustado_interpolado",
+      "referencia": "parada_caqueta~parada_espana",
+      "verificado": false
+    },
+    {
+      "id": "parada_jiron_union",
+      "nombre": "Jirón de la Unión",
+      "lat": -12.048475,
+      "lng": -77.036519,
+      "lat_lineal": -12.0458,
+      "lng_lineal": -77.0336,
+      "fuente": "ajustado_interpolado",
+      "referencia": "parada_caqueta~parada_espana",
+      "verificado": false
+    },
+    {
+      "id": "parada_colmena",
+      "nombre": "Colmena",
+      "lat": -12.052066,
+      "lng": -77.03865,
+      "lat_lineal": -12.0492,
+      "lng_lineal": -77.0353,
+      "fuente": "ajustado_interpolado",
+      "referencia": "parada_caqueta~parada_espana",
+      "verificado": false
+    },
+    {
+      "id": "parada_dos_de_mayo",
+      "nombre": "Dos de Mayo",
+      "lat": -12.048791,
+      "lng": -77.045057,
+      "lat_lineal": -12.0461,
+      "lng_lineal": -77.0421,
+      "fuente": "ajustado_interpolado",
+      "referencia": "parada_caqueta~parada_espana",
+      "verificado": false,
+      "nota": "La medición de la app de mapeo para esta estación cae a ~6 km (en la casa de prueba); no se usó. Volver a medir."
+    },
+    {
+      "id": "parada_quilca",
+      "nombre": "Quilca",
+      "lat": -12.053122,
+      "lng": -77.043576,
+      "lat_lineal": -12.0502,
+      "lng_lineal": -77.0401,
+      "fuente": "ajustado_interpolado",
+      "referencia": "parada_caqueta~parada_espana",
+      "verificado": false
+    },
+    {
+      "id": "parada_espana",
+      "nombre": "España",
+      "lat": -12.056185,
+      "lng": -77.042343,
+      "lat_lineal": -12.0531,
+      "lng_lineal": -77.0385,
+      "fuente": "medido",
+      "precision_m": 8.5,
+      "medido_el": "2026-09-19",
+      "verificado": false
+    },
+    {
+      "id": "parada_central",
+      "nombre": "Estación Central",
+      "lat": -12.057938,
+      "lng": -77.040177,
+      "lat_lineal": -12.0558,
+      "lng_lineal": -77.0368,
+      "fuente": "medido",
+      "precision_m": 11.5,
+      "medido_el": "2026-09-19",
+      "verificado": false
+    },
+    {
+      "id": "parada_estadio_nacional",
+      "nombre": "Estadio Nacional",
+      "lat": -12.069038,
+      "lng": -77.036577,
+      "lat_lineal": -12.0669,
+      "lng_lineal": -77.0332,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_mexico",
+      "nombre": "México",
+      "lat": -12.076038,
+      "lng": -77.034877,
+      "lat_lineal": -12.0739,
+      "lng_lineal": -77.0315,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_canada",
+      "nombre": "Canadá",
+      "lat": -12.083938,
+      "lng": -77.033177,
+      "lat_lineal": -12.0818,
+      "lng_lineal": -77.0298,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_javier_prado",
+      "nombre": "Javier Prado",
+      "lat": -12.091538,
+      "lng": -77.026177,
+      "lat_lineal": -12.0894,
+      "lng_lineal": -77.0228,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_canaval_moreyra",
+      "nombre": "Canaval y Moreyra",
+      "lat": -12.098238,
+      "lng": -77.028277,
+      "lat_lineal": -12.0961,
+      "lng_lineal": -77.0249,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_aramburu",
+      "nombre": "Aramburú",
+      "lat": -12.106038,
+      "lng": -77.030177,
+      "lat_lineal": -12.1039,
+      "lng_lineal": -77.0268,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_domingo_orue",
+      "nombre": "Domingo Orué",
+      "lat": -12.111938,
+      "lng": -77.031277,
+      "lat_lineal": -12.1098,
+      "lng_lineal": -77.0279,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_angamos",
+      "nombre": "Angamos",
+      "lat": -12.117938,
+      "lng": -77.032277,
+      "lat_lineal": -12.1158,
+      "lng_lineal": -77.0289,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_ricardo_palma",
+      "nombre": "Ricardo Palma",
+      "lat": -12.124238,
+      "lng": -77.033177,
+      "lat_lineal": -12.1221,
+      "lng_lineal": -77.0298,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_benavides",
+      "nombre": "Benavides",
+      "lat": -12.130638,
+      "lng": -77.031877,
+      "lat_lineal": -12.1285,
+      "lng_lineal": -77.0285,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_28_julio",
+      "nombre": "28 de Julio",
+      "lat": -12.135338,
+      "lng": -77.029477,
+      "lat_lineal": -12.1332,
+      "lng_lineal": -77.0261,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_plaza_flores",
+      "nombre": "Plaza de Flores",
+      "lat": -12.140238,
+      "lng": -77.026577,
+      "lat_lineal": -12.1381,
+      "lng_lineal": -77.0232,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_balta",
+      "nombre": "Balta",
+      "lat": -12.145938,
+      "lng": -77.023877,
+      "lat_lineal": -12.1438,
+      "lng_lineal": -77.0205,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_bulevar",
+      "nombre": "Bulevar",
+      "lat": -12.150238,
+      "lng": -77.023477,
+      "lat_lineal": -12.1481,
+      "lng_lineal": -77.0201,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_estadio_union",
+      "nombre": "Estadio Unión",
+      "lat": -12.156038,
+      "lng": -77.024477,
+      "lat_lineal": -12.1539,
+      "lng_lineal": -77.0211,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_escuela_militar",
+      "nombre": "Escuela Militar",
+      "lat": -12.163238,
+      "lng": -77.025877,
+      "lat_lineal": -12.1611,
+      "lng_lineal": -77.0225,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_teran",
+      "nombre": "Terán",
+      "lat": -12.170638,
+      "lng": -77.026477,
+      "lat_lineal": -12.1685,
+      "lng_lineal": -77.0231,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_rosario_villa",
+      "nombre": "Rosario de Villa",
+      "lat": -12.176338,
+      "lng": -77.025177,
+      "lat_lineal": -12.1742,
+      "lng_lineal": -77.0218,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    },
+    {
+      "id": "parada_matellini",
+      "nombre": "Matellini",
+      "lat": -12.181938,
+      "lng": -77.021877,
+      "lat_lineal": -12.1798,
+      "lng_lineal": -77.0185,
+      "fuente": "ajustado_extrapolado",
+      "referencia": "parada_central",
+      "verificado": false
+    }
+  ],
+  "lineas": [
+    {
+      "id": "REG_A_NS",
+      "codigo": "Regular A",
+      "sentido": "Norte a Sur",
+      "origen": "Naranjal",
+      "destino": "Estación Central",
+      "horario": {
+        "lunes_sabado": "05:00 - 23:00",
+        "domingo": "05:00 - 22:00"
+      },
+      "paraderos_orden": [
+        "parada_naranjal",
+        "parada_izaguirre",
+        "parada_pacifico",
+        "parada_independencia",
+        "parada_los_jazmines",
+        "parada_tomas_valle",
+        "parada_el_milagro",
+        "parada_honorio_delgado",
+        "parada_uni",
+        "parada_parque_trabajo",
+        "parada_caqueta",
+        "parada_castilla",
+        "parada_tacna",
+        "parada_jiron_union",
+        "parada_colmena",
+        "parada_central"
+      ]
+    },
+    {
+      "id": "REG_A_SN",
+      "codigo": "Regular A",
+      "sentido": "Sur a Norte",
+      "origen": "Estación Central",
+      "destino": "Naranjal",
+      "horario": {
+        "lunes_sabado": "05:35 - 23:00",
+        "domingo": "05:35 - 22:00"
+      },
+      "paraderos_orden": [
+        "parada_central",
+        "parada_colmena",
+        "parada_jiron_union",
+        "parada_tacna",
+        "parada_castilla",
+        "parada_caqueta",
+        "parada_parque_trabajo",
+        "parada_uni",
+        "parada_honorio_delgado",
+        "parada_el_milagro",
+        "parada_tomas_valle",
+        "parada_los_jazmines",
+        "parada_independencia",
+        "parada_pacifico",
+        "parada_izaguirre",
+        "parada_naranjal"
+      ]
+    },
+    {
+      "id": "REG_B",
+      "codigo": "Regular B",
+      "sentido": "Ambos Sentidos",
+      "origen": "Chimpu Ocllo",
+      "destino": "Estación Central",
+      "horario": {
+        "lunes_viernes": "10:00 - 23:00",
+        "sabado": "05:00 - 23:00",
+        "domingo": "05:00 - 22:00"
+      },
+      "paraderos_orden": [
+        "parada_chimpu_ocllo",
+        "parada_los_incas",
+        "parada_andres_belaunde",
+        "parada_22_de_agosto",
+        "parada_las_vegas",
+        "parada_universidad",
+        "parada_naranjal",
+        "parada_izaguirre",
+        "parada_pacifico",
+        "parada_independencia",
+        "parada_los_jazmines",
+        "parada_tomas_valle",
+        "parada_el_milagro",
+        "parada_honorio_delgado",
+        "parada_uni",
+        "parada_parque_trabajo",
+        "parada_caqueta",
+        "parada_dos_de_mayo",
+        "parada_quilca",
+        "parada_espana",
+        "parada_central"
+      ]
+    },
+    {
+      "id": "REG_C_NS",
+      "codigo": "Regular C",
+      "sentido": "Norte a Sur",
+      "origen": "Ramón Castilla",
+      "destino": "Matellini",
+      "horario": {
+        "lunes_sabado": "05:00 - 23:00",
+        "domingo": "05:00 - 22:00"
+      },
+      "paraderos_orden": [
+        "parada_castilla",
+        "parada_tacna",
+        "parada_jiron_union",
+        "parada_colmena",
+        "parada_central",
+        "parada_estadio_nacional",
+        "parada_mexico",
+        "parada_canada",
+        "parada_javier_prado",
+        "parada_canaval_moreyra",
+        "parada_aramburu",
+        "parada_domingo_orue",
+        "parada_angamos",
+        "parada_ricardo_palma",
+        "parada_benavides",
+        "parada_28_julio",
+        "parada_plaza_flores",
+        "parada_balta",
+        "parada_bulevar",
+        "parada_estadio_union",
+        "parada_escuela_militar",
+        "parada_teran",
+        "parada_rosario_villa",
+        "parada_matellini"
+      ]
+    },
+    {
+      "id": "REG_C_SN",
+      "codigo": "Regular C",
+      "sentido": "Sur a Norte",
+      "origen": "Matellini",
+      "destino": "Ramón Castilla",
+      "horario": {
+        "lunes_sabado": "05:00 - 23:00",
+        "domingo": "05:00 - 22:00"
+      },
+      "paraderos_orden": [
+        "parada_matellini",
+        "parada_rosario_villa",
+        "parada_teran",
+        "parada_escuela_militar",
+        "parada_estadio_union",
+        "parada_bulevar",
+        "parada_balta",
+        "parada_plaza_flores",
+        "parada_28_julio",
+        "parada_benavides",
+        "parada_ricardo_palma",
+        "parada_angamos",
+        "parada_domingo_orue",
+        "parada_aramburu",
+        "parada_canaval_moreyra",
+        "parada_javier_prado",
+        "parada_canada",
+        "parada_mexico",
+        "parada_estadio_nacional",
+        "parada_central",
+        "parada_colmena",
+        "parada_jiron_union",
+        "parada_tacna",
+        "parada_castilla"
+      ]
+    },
+    {
+      "id": "REG_D_NS",
+      "codigo": "Regular D",
+      "sentido": "Norte a Sur",
+      "origen": "Naranjal",
+      "destino": "Estación Central",
+      "horario": {
+        "lunes_viernes": "05:00 - 10:30"
+      },
+      "paraderos_orden": [
+        "parada_naranjal",
+        "parada_izaguirre",
+        "parada_pacifico",
+        "parada_independencia",
+        "parada_los_jazmines",
+        "parada_tomas_valle",
+        "parada_el_milagro",
+        "parada_honorio_delgado",
+        "parada_uni",
+        "parada_parque_trabajo",
+        "parada_caqueta",
+        "parada_dos_de_mayo",
+        "parada_quilca",
+        "parada_espana",
+        "parada_central"
+      ]
+    },
+    {
+      "id": "REG_D_SN",
+      "codigo": "Regular D",
+      "sentido": "Sur a Norte",
+      "origen": "Estación Central",
+      "destino": "Naranjal",
+      "horario": {
+        "lunes_viernes": "05:35 - 11:00"
+      },
+      "paraderos_orden": [
+        "parada_central",
+        "parada_espana",
+        "parada_quilca",
+        "parada_dos_de_mayo",
+        "parada_caqueta",
+        "parada_parque_trabajo",
+        "parada_uni",
+        "parada_honorio_delgado",
+        "parada_el_milagro",
+        "parada_tomas_valle",
+        "parada_los_jazmines",
+        "parada_independencia",
+        "parada_pacifico",
+        "parada_izaguirre",
+        "parada_naranjal"
+      ]
+    },
+    {
+      "id": "EXP_1_NS",
+      "codigo": "Expreso 1",
+      "sentido": "Norte a Sur",
+      "origen": "Estación Central",
+      "destino": "Matellini",
+      "horario": {
+        "lunes_viernes": "05:30 - 21:00",
+        "sabado_domingo": "06:30 - 21:00"
+      },
+      "paraderos_orden": [
+        "parada_central",
+        "parada_estadio_nacional",
+        "parada_javier_prado",
+        "parada_canaval_moreyra",
+        "parada_angamos",
+        "parada_28_julio",
+        "parada_balta",
+        "parada_estadio_union",
+        "parada_teran",
+        "parada_matellini"
+      ]
+    },
+    {
+      "id": "EXP_1_SN",
+      "codigo": "Expreso 1",
+      "sentido": "Sur a Norte",
+      "origen": "Matellini",
+      "destino": "Estación Central",
+      "horario": {
+        "lunes_viernes": "05:00 - 21:00",
+        "sabado_domingo": "06:00 - 21:00"
+      },
+      "paraderos_orden": [
+        "parada_matellini",
+        "parada_teran",
+        "parada_estadio_union",
+        "parada_balta",
+        "parada_angamos",
+        "parada_canaval_moreyra",
+        "parada_javier_prado",
+        "parada_estadio_nacional",
+        "parada_central"
+      ]
+    },
+    {
+      "id": "EXP_2_NS",
+      "codigo": "Expreso 2",
+      "sentido": "Norte a Sur",
+      "origen": "Naranjal",
+      "destino": "28 de Julio",
+      "horario": {
+        "lunes_viernes": "05:00 - 09:00",
+        "sabado": "06:00 - 09:00"
+      },
+      "paraderos_orden": [
+        "parada_naranjal",
+        "parada_canada",
+        "parada_javier_prado",
+        "parada_ricardo_palma",
+        "parada_28_julio"
+      ]
+    },
+    {
+      "id": "EXP_2_SN",
+      "codigo": "Expreso 2",
+      "sentido": "Sur a Norte",
+      "origen": "Ricardo Palma",
+      "destino": "Naranjal",
+      "horario": {
+        "lunes_viernes": "17:00 - 21:00",
+        "sabado": "12:30 - 15:30"
+      },
+      "paraderos_orden": [
+        "parada_ricardo_palma",
+        "parada_javier_prado",
+        "parada_canada",
+        "parada_naranjal"
+      ]
+    },
+    {
+      "id": "EXP_3",
+      "codigo": "Expreso 3",
+      "sentido": "Sur a Norte",
+      "origen": "Benavides",
+      "destino": "Naranjal",
+      "horario": {
+        "lunes_viernes": "17:00 - 21:00",
+        "sabado": "12:30 - 15:30"
+      },
+      "paraderos_orden": [
+        "parada_benavides",
+        "parada_angamos",
+        "parada_naranjal"
+      ]
+    },
+    {
+      "id": "EXP_5",
+      "codigo": "Expreso 5",
+      "sentido": "Ambos Sentidos",
+      "origen": "Naranjal",
+      "destino": "Plaza de Flores",
+      "horario": {
+        "lunes_viernes": "09:00 - 17:00",
+        "sabado": "05:15 - 20:20"
+      },
+      "paraderos_orden": [
+        "parada_naranjal",
+        "parada_izaguirre",
+        "parada_tomas_valle",
+        "parada_uni",
+        "parada_caqueta",
+        "parada_espana",
+        "parada_central",
+        "parada_canada",
+        "parada_javier_prado",
+        "parada_canaval_moreyra",
+        "parada_angamos",
+        "parada_ricardo_palma",
+        "parada_plaza_flores"
+      ]
+    },
+    {
+      "id": "EXP_6",
+      "codigo": "Expreso 6",
+      "sentido": "Norte a Sur",
+      "origen": "Izaguirre",
+      "destino": "Benavides",
+      "horario": {
+        "lunes_viernes": "05:30 - 10:00"
+      },
+      "paraderos_orden": [
+        "parada_izaguirre",
+        "parada_independencia",
+        "parada_central",
+        "parada_javier_prado",
+        "parada_canaval_moreyra",
+        "parada_angamos",
+        "parada_benavides"
+      ]
+    },
+    {
+      "id": "EXP_7",
+      "codigo": "Expreso 7",
+      "sentido": "Norte a Sur",
+      "origen": "Tomás Valle",
+      "destino": "Angamos",
+      "horario": {
+        "lunes_viernes": "05:30 - 09:00"
+      },
+      "paraderos_orden": [
+        "parada_tomas_valle",
+        "parada_central",
+        "parada_javier_prado",
+        "parada_canaval_moreyra",
+        "parada_angamos"
+      ]
+    },
+    {
+      "id": "EXP_8_NS",
+      "codigo": "Expreso 8",
+      "sentido": "Norte a Sur",
+      "origen": "Izaguirre",
+      "destino": "Plaza de Flores",
+      "horario": {
+        "lunes_viernes": "17:00 - 20:20"
+      },
+      "paraderos_orden": [
+        "parada_izaguirre",
+        "parada_independencia",
+        "parada_tomas_valle",
+        "parada_uni",
+        "parada_central",
+        "parada_javier_prado",
+        "parada_canaval_moreyra",
+        "parada_angamos",
+        "parada_benavides",
+        "parada_plaza_flores"
+      ]
+    },
+    {
+      "id": "EXP_8_SN",
+      "codigo": "Expreso 8",
+      "sentido": "Sur a Norte",
+      "origen": "Plaza de Flores",
+      "destino": "Izaguirre",
+      "horario": {
+        "lunes_viernes": "17:00 - 21:00"
+      },
+      "paraderos_orden": [
+        "parada_plaza_flores",
+        "parada_benavides",
+        "parada_angamos",
+        "parada_canaval_moreyra",
+        "parada_javier_prado",
+        "parada_central",
+        "parada_uni",
+        "parada_tomas_valle",
+        "parada_independencia",
+        "parada_izaguirre"
+      ]
+    },
+    {
+      "id": "EXP_9_NS",
+      "codigo": "Expreso 9",
+      "sentido": "Norte a Sur",
+      "origen": "Estación UNI",
+      "destino": "Benavides",
+      "horario": {
+        "lunes_viernes": "05:30 - 09:00"
+      },
+      "paraderos_orden": [
+        "parada_uni",
+        "parada_caqueta",
+        "parada_canada",
+        "parada_canaval_moreyra",
+        "parada_angamos",
+        "parada_benavides"
+      ]
+    },
+    {
+      "id": "EXP_9_SN",
+      "codigo": "Expreso 9",
+      "sentido": "Sur a Norte",
+      "origen": "Plaza de Flores",
+      "destino": "Estación UNI",
+      "horario": {
+        "lunes_viernes": "05:30 - 09:00"
+      },
+      "paraderos_orden": [
+        "parada_plaza_flores",
+        "parada_benavides",
+        "parada_angamos",
+        "parada_canaval_moreyra",
+        "parada_javier_prado",
+        "parada_central",
+        "parada_espana",
+        "parada_caqueta",
+        "parada_uni"
+      ]
+    },
+    {
+      "id": "EXP_10",
+      "codigo": "Expreso 10",
+      "sentido": "Norte a Sur",
+      "origen": "Naranjal",
+      "destino": "Estación Central",
+      "horario": {
+        "lunes_viernes": "06:00 - 09:00"
+      },
+      "paraderos_orden": [
+        "parada_naranjal",
+        "parada_caqueta",
+        "parada_castilla",
+        "parada_tacna",
+        "parada_jiron_union",
+        "parada_colmena",
+        "parada_central"
+      ]
+    },
+    {
+      "id": "EXP_11_NS",
+      "codigo": "Expreso 11",
+      "sentido": "Norte a Sur",
+      "origen": "Los Incas",
+      "destino": "Estación Central",
+      "horario": {
+        "lunes_viernes": "05:00 - 10:00"
+      },
+      "paraderos_orden": [
+        "parada_los_incas",
+        "parada_andres_belaunde",
+        "parada_22_de_agosto",
+        "parada_las_vegas",
+        "parada_pacifico",
+        "parada_central"
+      ]
+    },
+    {
+      "id": "EXP_11_SN",
+      "codigo": "Expreso 11",
+      "sentido": "Sur a Norte",
+      "origen": "Estación Central",
+      "destino": "Los Incas",
+      "horario": {
+        "lunes_viernes": "05:45 - 10:00"
+      },
+      "paraderos_orden": [
+        "parada_central",
+        "parada_naranjal",
+        "parada_universidad",
+        "parada_las_vegas",
+        "parada_22_de_agosto",
+        "parada_andres_belaunde",
+        "parada_los_incas"
+      ]
+    },
+    {
+      "id": "EXP_12",
+      "codigo": "Expreso 12",
+      "sentido": "Norte a Sur",
+      "origen": "Estación Central",
+      "destino": "Benavides",
+      "horario": {
+        "lunes_viernes": "05:45 - 10:00"
+      },
+      "paraderos_orden": [
+        "parada_central",
+        "parada_estadio_nacional",
+        "parada_javier_prado",
+        "parada_canaval_moreyra",
+        "parada_angamos",
+        "parada_benavides"
+      ]
+    },
+    {
+      "id": "EXP_13_NS",
+      "codigo": "Expreso 13",
+      "sentido": "Norte a Sur",
+      "origen": "Chimpu Ocllo",
+      "destino": "Estación Central",
+      "horario": {
+        "lunes_viernes": "05:00 - 10:00"
+      },
+      "paraderos_orden": [
+        "parada_chimpu_ocllo",
+        "parada_andres_belaunde",
+        "parada_uni",
+        "parada_central"
+      ]
+    },
+    {
+      "id": "EXP_13_SN",
+      "codigo": "Expreso 13",
+      "sentido": "Sur a Norte",
+      "origen": "Estación Central",
+      "destino": "Chimpu Ocllo",
+      "horario": {
+        "lunes_viernes": "05:50 - 10:00"
+      },
+      "paraderos_orden": [
+        "parada_central",
+        "parada_los_incas",
+        "parada_chimpu_ocllo"
+      ]
+    },
+    {
+      "id": "SUPEREXPRESO_NS",
+      "codigo": "Superexpreso",
+      "sentido": "Norte a Sur",
+      "origen": "Naranjal",
+      "destino": "28 de Julio",
+      "horario": {
+        "lunes_viernes": "05:30 - 09:00",
+        "sabado": "06:00 - 09:00"
+      },
+      "paraderos_orden": [
+        "parada_naranjal",
+        "parada_canaval_moreyra",
+        "parada_aramburu",
+        "parada_angamos",
+        "parada_benavides",
+        "parada_28_julio"
+      ]
+    },
+    {
+      "id": "SUPEREXPRESO_SN",
+      "codigo": "Superexpreso",
+      "sentido": "Sur a Norte",
+      "origen": "Aramburú",
+      "destino": "Naranjal",
+      "horario": {
+        "lunes_viernes": "17:00 - 21:00"
+      },
+      "paraderos_orden": [
+        "parada_aramburu",
+        "parada_canaval_moreyra",
+        "parada_naranjal"
+      ]
+    },
+    {
+      "id": "SUPEREXPRESO_NORTE_22A",
+      "codigo": "Superexpreso Norte",
+      "sentido": "Norte a Sur",
+      "origen": "22 de Agosto",
+      "destino": "Estación Central",
+      "horario": {
+        "lunes_viernes": "06:00 - 08:30"
+      },
+      "paraderos_orden": [
+        "parada_22_de_agosto",
+        "parada_las_vegas",
+        "parada_universidad",
+        "parada_naranjal",
+        "parada_dos_de_mayo",
+        "parada_quilca",
+        "parada_espana",
+        "parada_central"
+      ]
+    },
+    {
+      "id": "SUPEREXPRESO_NORTE_NARANJAL_NS",
+      "codigo": "Superexpreso Norte",
+      "sentido": "Norte a Sur",
+      "origen": "Naranjal",
+      "destino": "Estación Central",
+      "horario": {
+        "lunes_viernes": "05:00 - 10:00 / 16:30 - 20:30"
+      },
+      "paraderos_orden": [
+        "parada_naranjal",
+        "parada_dos_de_mayo",
+        "parada_quilca",
+        "parada_espana",
+        "parada_central"
+      ]
+    },
+    {
+      "id": "SUPEREXPRESO_NORTE_NARANJAL_SN",
+      "codigo": "Superexpreso Norte",
+      "sentido": "Sur a Norte",
+      "origen": "Estación Central",
+      "destino": "Naranjal",
+      "horario": {
+        "lunes_viernes": "05:30 - 10:00 / 17:00 - 21:00"
+      },
+      "paraderos_orden": [
+        "parada_central",
+        "parada_espana",
+        "parada_quilca",
+        "parada_dos_de_mayo",
+        "parada_naranjal"
+      ]
+    },
+    {
+      "id": "LECHUCERO",
+      "codigo": "Lechucero",
+      "sentido": "Ambos Sentidos",
+      "origen": "Naranjal",
+      "destino": "Matellini",
+      "horario": {
+        "viernes_sabado": "23:30 - 04:00"
+      },
+      "paraderos_orden": [
+        "parada_naranjal",
+        "parada_izaguirre",
+        "parada_tomas_valle",
+        "parada_uni",
+        "parada_castilla",
+        "parada_jiron_union",
+        "parada_canada",
+        "parada_angamos",
+        "parada_ricardo_palma",
+        "parada_balta",
+        "parada_bulevar",
+        "parada_matellini"
+      ]
+    }
+  ]
+}

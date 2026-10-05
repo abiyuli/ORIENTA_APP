@@ -1,0 +1,22 @@
+{
+  "home": {
+    "title": "ORIENTA",
+    "welcome": "Bienvenido",
+    "selectRoute": "SELECCIONAR RUTA",
+    "changeStation": "Cambiar estación",
+    "searching": "Buscando estación más cercana...",
+    "offlineBanner": "Sin conexión — usando datos guardados",
+    "gpsError": "No se puede acceder a ubicación. Ingresa manualmente.",
+    "permissionDenied": "Permiso de ubicación denegado. Ingresa la estación manualmente.",
+    "manualPlaceholder": "Nombre de la estación...",
+    "distance": "A {{distance}}m de tu ubicación",
+    "lines": "Líneas: {{lines}}",
+    "a11y": {
+      "stationHint": "A {{distance}} metros de tu ubicación. Líneas: {{lines}}. Toca para ver rutas",
+      "selectRouteHint": "Muestra líneas disponibles desde esta estación",
+      "changeStationHint": "Ingresa manualmente una estación diferente",
+      "loadingLabel": "Buscando estación más cercana",
+      "offlineAlert": "Advertencia: Sin conexión. Usando datos guardados"
+    }
+  }
+}

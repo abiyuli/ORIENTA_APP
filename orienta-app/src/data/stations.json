@@ -1,0 +1,6680 @@
+[
+  {
+    "id": "1OBE_PPE",
+    "name": "Av Oscar Benavides-Puente Peat",
+    "latitude": -12.049631,
+    "longitude": -77.074233,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1OBE_ARR",
+    "name": "Av Oscar Benavides-Av. Arrieta",
+    "latitude": -12.04947,
+    "longitude": -77.072136,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1OBE_LBR",
+    "name": "Av Oscar Benavides-Luis Braile",
+    "latitude": -12.04892,
+    "longitude": -77.067361,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1OBE_NDU",
+    "name": "Av Oscar Benavides-Av. Nicolas",
+    "latitude": -12.048702,
+    "longitude": -77.065027,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1OBE_NUN",
+    "name": "Av Oscar Benavides-Naciones Un",
+    "latitude": -12.048137,
+    "longitude": -77.059484,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1OBE_TMA",
+    "name": "Av Oscar Benavides-Tingo Maria",
+    "latitude": -12.047608,
+    "longitude": -77.054044,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1OBE_CAR",
+    "name": "Av Oscar Benavides-Carcamo",
+    "latitude": -12.047241,
+    "longitude": -77.050727,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1OBE_PAC",
+    "name": "Av Oscar Benavides-Pascamayo",
+    "latitude": -12.046833,
+    "longitude": -77.046805,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1OBE_HUA",
+    "name": "Av Oscar Benavides-Huarochiri",
+    "latitude": -12.04659,
+    "longitude": -77.044178,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1OBE_P2M",
+    "name": "Plaza 2 De Mayo",
+    "latitude": -12.046501,
+    "longitude": -77.043275,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1NPI_CAÑ",
+    "name": "Nicolas De Pierola-Cañete",
+    "latitude": -12.047559,
+    "longitude": -77.041019,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1NPI_TAC",
+    "name": "Nicolas De Pierola-Tacna",
+    "latitude": -12.048805,
+    "longitude": -77.039093,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1NPI_CAM",
+    "name": "Nicola De Pierola-Camana",
+    "latitude": -12.050774,
+    "longitude": -77.036107,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1NPI_PSM",
+    "name": "Nicolas De Pierola - Plaza San",
+    "latitude": -12.051295,
+    "longitude": -77.03526,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1NPI_LAM",
+    "name": "Nicolas De Pierola-Lampa",
+    "latitude": -12.052729,
+    "longitude": -77.033047,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1NPI_ABA",
+    "name": "Nicolas De Pierola-Abancay",
+    "latitude": -12.054472,
+    "longitude": -77.030406,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1NPI_AND",
+    "name": "Nicolas De Pierola-Andahuaylas",
+    "latitude": -12.056777,
+    "longitude": -77.026839,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1NPI_GRA",
+    "name": "Nicolas De Pierola-Av Grau",
+    "latitude": -12.058194,
+    "longitude": -77.024667,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "R-9605_S20",
+    "name": "Av. Grau/Hospital",
+    "latitude": -12.05827,
+    "longitude": -77.0222,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "R-9605_S21",
+    "name": "Av. Grau-Lucanas",
+    "latitude": -12.057919,
+    "longitude": -77.019603,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "R-9605_S22",
+    "name": "Lucanas-28 De Julio",
+    "latitude": -12.061769,
+    "longitude": -77.018976,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "R-9605_S23",
+    "name": "Lucanas-Bauzate Y Meza",
+    "latitude": -12.06323,
+    "longitude": -77.01872,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "1BME_PAR",
+    "name": "Bausate Y Meza-Parinacochas",
+    "latitude": -12.063099,
+    "longitude": -77.017836,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "R-9605_S25",
+    "name": "Bauzate Y Meza-Luis Girivaldi",
+    "latitude": -12.062961,
+    "longitude": -77.016856,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "R-9605_S26",
+    "name": "Bauzate Y Meza-Huanuco",
+    "latitude": -12.062777,
+    "longitude": -77.015469,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "R-9605_S27",
+    "name": "Prolongacion Huanuco-28 De Julio",
+    "latitude": -12.061425,
+    "longitude": -77.015515,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "R-9605_S27-2",
+    "name": "Prolongacion Huanuco-28 De Julio",
+    "latitude": -12.060947,
+    "longitude": -77.015694,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2PHU_GNA",
+    "name": "Prolongacion Huanuco-Jr. Garci",
+    "latitude": -12.060119,
+    "longitude": -77.016004,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2PHU_GRA",
+    "name": "Prolongacion Huanuco-Av Grau",
+    "latitude": -12.057664,
+    "longitude": -77.017345,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2GRA_ABT",
+    "name": "Av Grau-Jiron Aptao",
+    "latitude": -12.058036,
+    "longitude": -77.023177,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2NPI_AND",
+    "name": "Nicolas De Pierola-Jr Andahuai",
+    "latitude": -12.056693,
+    "longitude": -77.026773,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2NPI_ABA",
+    "name": "Nicolas De Pierola-Av. Abancay",
+    "latitude": -12.054677,
+    "longitude": -77.029848,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2NPI_LAM",
+    "name": "Nicolas De Pierola-Jr Lampa",
+    "latitude": -12.052694,
+    "longitude": -77.032901,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2NPI_PSM",
+    "name": "Nicolas De Pierola-Plaza San M",
+    "latitude": -12.051988,
+    "longitude": -77.033906,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2NPI_TAC",
+    "name": "Nicolas De Pierola-Tacna",
+    "latitude": -12.048817,
+    "longitude": -77.038814,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2NPI_CAÑ",
+    "name": "Nicolas De Pierola-Jr Cañete",
+    "latitude": -12.047499,
+    "longitude": -77.040887,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2OBE_P2M",
+    "name": "Plaza Dos De Mayo",
+    "latitude": -12.046648,
+    "longitude": -77.04222,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2OBE_HUA",
+    "name": "Av Oscar Benavides-Huarochiri",
+    "latitude": -12.046393,
+    "longitude": -77.044013,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2OBE_PAC",
+    "name": "Av Oscar Benavides-Pascamayo",
+    "latitude": -12.046678,
+    "longitude": -77.04672,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2OBE_CAR",
+    "name": "Av Oscar Benavides-Carcamo",
+    "latitude": -12.047086,
+    "longitude": -77.050562,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2OBE_TMA",
+    "name": "Av Oscar Benavides-Tingo Maria",
+    "latitude": -12.047398,
+    "longitude": -77.053618,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2OBE_NUN",
+    "name": "Av Oscar Benavides-Naciones Un",
+    "latitude": -12.04798,
+    "longitude": -77.059263,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2OBE_NDU",
+    "name": "Av Oscar Benavides-Av. Nicolas",
+    "latitude": -12.048534,
+    "longitude": -77.064794,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2OBE_LBR",
+    "name": "Av Oscar Benavides-Luis Braile",
+    "latitude": -12.048667,
+    "longitude": -77.067158,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2OBE_ARR",
+    "name": "Av Oscar Benavides-Av. Arrieta",
+    "latitude": -12.049271,
+    "longitude": -77.071964,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2OBE_PPE",
+    "name": "Av Oscar Benavides-Puente Peat",
+    "latitude": -12.049531,
+    "longitude": -77.074575,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "2OBE_UNI",
+    "name": "Av Oscar Benavides-Av. Univers",
+    "latitude": -12.049846,
+    "longitude": -77.077893,
+    "lines": [
+      "R-9605"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S2",
+    "name": "Cuatro De Motupe(Central)",
+    "latitude": -11.940978,
+    "longitude": -76.974438,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S3",
+    "name": "Siete De Mariscal",
+    "latitude": -11.946043,
+    "longitude": -76.97788,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S4",
+    "name": "Cinco De Mariscal",
+    "latitude": -11.949948,
+    "longitude": -76.980661,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S5",
+    "name": "Curva De La Central",
+    "latitude": -11.953573,
+    "longitude": -76.983196,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S6",
+    "name": "Canteras",
+    "latitude": -11.958002,
+    "longitude": -76.983659,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S7",
+    "name": "Mercado De 1 De Setiembre",
+    "latitude": -11.960392,
+    "longitude": -76.984029,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S8",
+    "name": "14 La Central",
+    "latitude": -11.966358,
+    "longitude": -76.988248,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S9",
+    "name": "Sociologos",
+    "latitude": -11.969358,
+    "longitude": -76.990466,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S10",
+    "name": "Santa Rosa De Lima",
+    "latitude": -11.970911,
+    "longitude": -76.992157,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S11",
+    "name": "San Martin",
+    "latitude": -11.97859,
+    "longitude": -76.991877,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S12",
+    "name": "Los Cocalenos",
+    "latitude": -11.981659,
+    "longitude": -76.992611,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S13",
+    "name": "El Bosque",
+    "latitude": -11.987724,
+    "longitude": -76.996112,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S14",
+    "name": "Penal",
+    "latitude": -11.988989,
+    "longitude": -76.998667,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S15",
+    "name": "Los Postes",
+    "latitude": -11.995882,
+    "longitude": -77.000737,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S16",
+    "name": "Los Jardines",
+    "latitude": -12.00237,
+    "longitude": -76.999285,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S17",
+    "name": "Los Tusilagos",
+    "latitude": -12.010593,
+    "longitude": -76.997097,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S18",
+    "name": "13 De Enero",
+    "latitude": -12.011652,
+    "longitude": -76.9985,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S19",
+    "name": "Lurigancho",
+    "latitude": -12.01653,
+    "longitude": -76.997275,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S20",
+    "name": "Piramide Del Sol",
+    "latitude": -12.017795,
+    "longitude": -77.001602,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S21",
+    "name": "Chimú",
+    "latitude": -12.025022,
+    "longitude": -77.002052,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S22",
+    "name": "Puente Nuevo",
+    "latitude": -12.029441,
+    "longitude": -77.000377,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S23",
+    "name": "Los Alhelies",
+    "latitude": -12.032212,
+    "longitude": -76.998981,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S24",
+    "name": "Tottus",
+    "latitude": -12.040819,
+    "longitude": -77.000619,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S25",
+    "name": "Cementerio Presbitero Maestro",
+    "latitude": -12.042341,
+    "longitude": -77.006933,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S26",
+    "name": "Estacion Grau",
+    "latitude": -12.05396,
+    "longitude": -77.013108,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S27",
+    "name": "Huanuco",
+    "latitude": -12.057399,
+    "longitude": -77.017182,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S28",
+    "name": "Andahuaylas",
+    "latitude": -12.058568,
+    "longitude": -77.026447,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S29",
+    "name": "Abancay",
+    "latitude": -12.059096,
+    "longitude": -77.030332,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S30",
+    "name": "Colon Wilson",
+    "latitude": -12.059749,
+    "longitude": -77.03743,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S31",
+    "name": "Alfonso Ugarte(Uruguay)",
+    "latitude": -12.054419,
+    "longitude": -77.041765,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S32",
+    "name": "Mantaro",
+    "latitude": -12.055522,
+    "longitude": -77.055943,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S33",
+    "name": "Tingo Maria",
+    "latitude": -12.055557,
+    "longitude": -77.057345,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S34",
+    "name": "Donofrio",
+    "latitude": -12.057645,
+    "longitude": -77.068248,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S35",
+    "name": "Universitaria",
+    "latitude": -12.05915,
+    "longitude": -77.075301,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S36",
+    "name": "San Marcos",
+    "latitude": -12.061287,
+    "longitude": -77.085796,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S37",
+    "name": "Faucett",
+    "latitude": -12.062268,
+    "longitude": -77.096707,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S38",
+    "name": "Aztete",
+    "latitude": -12.063032,
+    "longitude": -77.103809,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S39",
+    "name": "Boya",
+    "latitude": -12.063173,
+    "longitude": -77.10805,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S40",
+    "name": "Ovalo La Perla",
+    "latitude": -12.065072,
+    "longitude": -77.118053,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S41",
+    "name": "Sabogal",
+    "latitude": -12.065271,
+    "longitude": -77.122115,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S42",
+    "name": "Bellavista",
+    "latitude": -12.061908,
+    "longitude": -77.128815,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S43",
+    "name": "Salom",
+    "latitude": -12.061563,
+    "longitude": -77.139488,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S44",
+    "name": "Jr Colon",
+    "latitude": -12.062078,
+    "longitude": -77.142704,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S45",
+    "name": "Obelisco",
+    "latitude": -12.051764,
+    "longitude": -77.134723,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S46",
+    "name": "Centenario",
+    "latitude": -12.051031,
+    "longitude": -77.126648,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_IDA_S47",
+    "name": "Minka",
+    "latitude": -12.049684,
+    "longitude": -77.111802,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S1",
+    "name": "Minka",
+    "latitude": -12.049584,
+    "longitude": -77.11184,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S2",
+    "name": "Universidad Cesar Vallejo",
+    "latitude": -12.050689,
+    "longitude": -77.124064,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S3",
+    "name": "Ovalo Centenario",
+    "latitude": -12.050888,
+    "longitude": -77.127744,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S4",
+    "name": "Obelisco",
+    "latitude": -12.05158,
+    "longitude": -77.135197,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S5",
+    "name": "Saenz Peña",
+    "latitude": -12.060879,
+    "longitude": -77.143119,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S6",
+    "name": "Salom",
+    "latitude": -12.062727,
+    "longitude": -77.139418,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S7",
+    "name": "Villar",
+    "latitude": -12.062088,
+    "longitude": -77.136967,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S8",
+    "name": "Bellavista(Panaderia)",
+    "latitude": -12.062742,
+    "longitude": -77.129368,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S9",
+    "name": "Sabogal",
+    "latitude": -12.065223,
+    "longitude": -77.122599,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S10",
+    "name": "Ovalo La Perla",
+    "latitude": -12.065234,
+    "longitude": -77.118013,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S11",
+    "name": "Techi",
+    "latitude": -12.064039,
+    "longitude": -77.111132,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S12",
+    "name": "Poste Blanco",
+    "latitude": -12.063339,
+    "longitude": -77.103822,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S13",
+    "name": "Faucett",
+    "latitude": -12.062427,
+    "longitude": -77.096242,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S14",
+    "name": "San Marcos",
+    "latitude": -12.061383,
+    "longitude": -77.085824,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S15",
+    "name": "Universitaria",
+    "latitude": -12.060541,
+    "longitude": -77.079734,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S16",
+    "name": "Donofrio",
+    "latitude": -12.057912,
+    "longitude": -77.068295,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S17",
+    "name": "Tingo Maria",
+    "latitude": -12.055852,
+    "longitude": -77.057782,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S18",
+    "name": "Napo",
+    "latitude": -12.057055,
+    "longitude": -77.052426,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S19",
+    "name": "Alfonso Ugarte",
+    "latitude": -12.056277,
+    "longitude": -77.042106,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S20",
+    "name": "Bolognesi",
+    "latitude": -12.059674,
+    "longitude": -77.041699,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S21",
+    "name": "Colon Wilson",
+    "latitude": -12.060019,
+    "longitude": -77.036765,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S22",
+    "name": "Abancay",
+    "latitude": -12.059169,
+    "longitude": -77.030053,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S23",
+    "name": "Andahuaylas",
+    "latitude": -12.058696,
+    "longitude": -77.026501,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S24",
+    "name": "Aviacion",
+    "latitude": -12.056827,
+    "longitude": -77.014972,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S25",
+    "name": "Estación Grau",
+    "latitude": -12.055446,
+    "longitude": -77.01365,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S26",
+    "name": "Desaguadero",
+    "latitude": -12.05005,
+    "longitude": -77.012842,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S27",
+    "name": "Ancash",
+    "latitude": -12.045242,
+    "longitude": -77.012337,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S28",
+    "name": "Cementerio El Angel",
+    "latitude": -12.041976,
+    "longitude": -77.00538,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S29",
+    "name": "Ovalo La Paz",
+    "latitude": -12.04052,
+    "longitude": -76.998361,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S30",
+    "name": "1Ero De Mayo",
+    "latitude": -12.031108,
+    "longitude": -76.999236,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S31",
+    "name": "Cajamarquilla",
+    "latitude": -12.023095,
+    "longitude": -77.000822,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S32",
+    "name": "Las Aguilas",
+    "latitude": -12.014951,
+    "longitude": -76.996988,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S33",
+    "name": "Las Platas Rojas",
+    "latitude": -12.007375,
+    "longitude": -76.997221,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S34",
+    "name": "Jardines",
+    "latitude": -12.002955,
+    "longitude": -76.998832,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S35",
+    "name": "Mercado Vencedores",
+    "latitude": -11.99856,
+    "longitude": -77.000396,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S36",
+    "name": "Penal",
+    "latitude": -11.989861,
+    "longitude": -76.999197,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S37",
+    "name": "Sunat",
+    "latitude": -11.982592,
+    "longitude": -76.992938,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S38",
+    "name": "San Martin",
+    "latitude": -11.979331,
+    "longitude": -76.991843,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S39",
+    "name": "Central",
+    "latitude": -11.971291,
+    "longitude": -76.992213,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S40",
+    "name": "Bayobar",
+    "latitude": -11.960922,
+    "longitude": -76.984163,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S41",
+    "name": "Mercado 1 De Setiembre",
+    "latitude": -11.960485,
+    "longitude": -76.983815,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S42",
+    "name": "Canteras",
+    "latitude": -11.95836,
+    "longitude": -76.983648,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S43",
+    "name": "Curva De La Central",
+    "latitude": -11.955983,
+    "longitude": -76.9822,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S44",
+    "name": "5 De Mariscal",
+    "latitude": -11.950655,
+    "longitude": -76.98084,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S45",
+    "name": "7 De Mariscal",
+    "latitude": -11.946507,
+    "longitude": -76.977967,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S46",
+    "name": "4 De Motupe",
+    "latitude": -11.941329,
+    "longitude": -76.974356,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S47",
+    "name": "Posta De Montenegro",
+    "latitude": -11.936975,
+    "longitude": -76.971192,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "R-IO66_RETORNO_S48",
+    "name": "Jicamarca",
+    "latitude": -11.93469,
+    "longitude": -76.969623,
+    "lines": [
+      "R-IO66"
+    ]
+  },
+  {
+    "id": "MERCADO",
+    "name": "Pdro. Mercado",
+    "latitude": -11.8513,
+    "longitude": -77.002523,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "3",
+    "name": "Pdro. Parque El Rey",
+    "latitude": -11.853206,
+    "longitude": -77.003287,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "4",
+    "name": "Pdro. Entrada",
+    "latitude": -11.85433,
+    "longitude": -77.003586,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "5",
+    "name": "Pdro. Chimpum Callao",
+    "latitude": -11.85597,
+    "longitude": -77.003905,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "6",
+    "name": "Pdro. Entrada Huacoy",
+    "latitude": -11.857917,
+    "longitude": -77.004299,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "7",
+    "name": "Pdro. Gran Cambio",
+    "latitude": -11.858703,
+    "longitude": -77.004783,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "8",
+    "name": "Pdro. San Antonio",
+    "latitude": -11.860478,
+    "longitude": -77.006387,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "9",
+    "name": "Pdro. Grifo Rosbell",
+    "latitude": -11.863342,
+    "longitude": -77.007996,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "10",
+    "name": "Pdro. Huascarán",
+    "latitude": -11.864096,
+    "longitude": -77.008692,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "11",
+    "name": "Pdro. Escalera",
+    "latitude": -11.865255,
+    "longitude": -77.010567,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "12",
+    "name": "Pdro. 21",
+    "latitude": -11.870315,
+    "longitude": -77.013872,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "13",
+    "name": "Pdro. 03",
+    "latitude": -11.871607,
+    "longitude": -77.014591,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "MPRADO",
+    "name": "Pdro. Manuel Prado",
+    "latitude": -11.873293,
+    "longitude": -77.01556,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "15",
+    "name": "Pdro. José M Arguedas",
+    "latitude": -11.874475,
+    "longitude": -77.016235,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "16",
+    "name": "Pdro. Posta Médica",
+    "latitude": -11.875527,
+    "longitude": -77.016793,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "17",
+    "name": "Pdro. Pro Empresa",
+    "latitude": -11.876565,
+    "longitude": -77.017249,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "18",
+    "name": "Pdro. La Cumbre",
+    "latitude": -11.878106,
+    "longitude": -77.018215,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "19",
+    "name": "Pdro. 19",
+    "latitude": -11.880584,
+    "longitude": -77.021314,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "20",
+    "name": "Pdro. Chaperito",
+    "latitude": -11.881764,
+    "longitude": -77.023336,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "21",
+    "name": "Pdro. Cedros",
+    "latitude": -11.883052,
+    "longitude": -77.023829,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "22",
+    "name": "Pdro. Chifa",
+    "latitude": -11.887281,
+    "longitude": -77.023733,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "23",
+    "name": "Pdro. Merino Reyna",
+    "latitude": -11.890203,
+    "longitude": -77.026844,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "24",
+    "name": "Pdro. Entrada Hacienda",
+    "latitude": -11.893082,
+    "longitude": -77.028685,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "25",
+    "name": "Pdro. Pollo Machi",
+    "latitude": -11.896568,
+    "longitude": -77.029779,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "26",
+    "name": "Pdro. 1Ra Escalera La Flor",
+    "latitude": -11.897853,
+    "longitude": -77.030124,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "27",
+    "name": "Pdro. Casablanca",
+    "latitude": -11.898593,
+    "longitude": -77.030306,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "28",
+    "name": "Pdro. Juan Pablo",
+    "latitude": -11.900975,
+    "longitude": -77.030648,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "ESTABLO",
+    "name": "Pdro. Establo",
+    "latitude": -11.903618,
+    "longitude": -77.030752,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "STAISABEL",
+    "name": "Pdro. Ent. Santa Isabel",
+    "latitude": -11.905086,
+    "longitude": -77.031359,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "31",
+    "name": "Pdro. Ent. San Felipe",
+    "latitude": -11.908227,
+    "longitude": -77.034097,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "32",
+    "name": "Pdro. San Carlos",
+    "latitude": -11.910146,
+    "longitude": -77.037812,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "33",
+    "name": "Pdro. Hosp. Collique",
+    "latitude": -11.913706,
+    "longitude": -77.039753,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "34",
+    "name": "Pdro. Entrada Collique",
+    "latitude": -11.915856,
+    "longitude": -77.040882,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "35",
+    "name": "Pdro. Grifo Año Nuevo",
+    "latitude": -11.920417,
+    "longitude": -77.041981,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "36",
+    "name": "Pdro. Velasco",
+    "latitude": -11.924585,
+    "longitude": -77.042617,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "37",
+    "name": "Pdro. Jamaica",
+    "latitude": -11.929539,
+    "longitude": -77.043901,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "38",
+    "name": "Pdro. Metro Comas",
+    "latitude": -11.931724,
+    "longitude": -77.045157,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "PVEAPAS",
+    "name": "Pdro. Plaza Vea La Pascana",
+    "latitude": -11.932892,
+    "longitude": -77.046157,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "40",
+    "name": "Pdro. Mdo. Chacra Cerro",
+    "latitude": -11.936658,
+    "longitude": -77.048908,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "41",
+    "name": "Pdro. Belaunde",
+    "latitude": -11.94035,
+    "longitude": -77.050394,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "42",
+    "name": "Pdro. Banco De La Nacion",
+    "latitude": -11.945302,
+    "longitude": -77.050418,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "43",
+    "name": "Pdro. Reniec",
+    "latitude": -11.947747,
+    "longitude": -77.049796,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "44",
+    "name": "Pdro. Puno",
+    "latitude": -11.952496,
+    "longitude": -77.051398,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "45",
+    "name": "Pdro. España",
+    "latitude": -11.955751,
+    "longitude": -77.05253,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "47",
+    "name": "Pdro. Mega 80",
+    "latitude": -11.962329,
+    "longitude": -77.054732,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "48",
+    "name": "Pdro. Politecnico",
+    "latitude": -11.96584,
+    "longitude": -77.055894,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "LAMERCED",
+    "name": "Pdro. La Merced",
+    "latitude": -11.971027,
+    "longitude": -77.057623,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "LA50",
+    "name": "Pdro. La 50",
+    "latitude": -11.976164,
+    "longitude": -77.059436,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "51",
+    "name": "Pdro. Estacion",
+    "latitude": -11.980347,
+    "longitude": -77.059476,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "52",
+    "name": "Pdro. Inca Kola",
+    "latitude": -11.982942,
+    "longitude": -77.058926,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "53",
+    "name": "Pdro. Izaguirre",
+    "latitude": -11.988929,
+    "longitude": -77.057502,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "54",
+    "name": "Pdro. Plaza Vea Izaguirre",
+    "latitude": -11.989664,
+    "longitude": -77.062437,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "55",
+    "name": "Pdro. Cruce Panamericana",
+    "latitude": -11.990898,
+    "longitude": -77.064445,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "56",
+    "name": "Pdro. Megaplaza",
+    "latitude": -11.994452,
+    "longitude": -77.063755,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "57",
+    "name": "Pdro. Senati",
+    "latitude": -11.99848,
+    "longitude": -77.062881,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "ANGEGAMA",
+    "name": "Pdro. Angelica Gamarra",
+    "latitude": -12.003597,
+    "longitude": -77.06219,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "PNORTE",
+    "name": "Pdro. Plaza Norte",
+    "latitude": -12.006897,
+    "longitude": -77.061896,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "60",
+    "name": "Pdro. Britanico",
+    "latitude": -12.015497,
+    "longitude": -77.060239,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "61",
+    "name": "Pdro. 2Da Palao",
+    "latitude": -12.018421,
+    "longitude": -77.059769,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "62",
+    "name": "Pdro. Grifo Palao",
+    "latitude": -12.02201,
+    "longitude": -77.059324,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "CAYETANO",
+    "name": "Pdro. Cayetano",
+    "latitude": -12.026105,
+    "longitude": -77.058795,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "64",
+    "name": "Pdro. Concejo",
+    "latitude": -12.03093,
+    "longitude": -77.056787,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "65",
+    "name": "Pdro. Puente Control",
+    "latitude": -12.033469,
+    "longitude": -77.053511,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "HOSPLOAYZA",
+    "name": "Pdro. Hosp. Loayza",
+    "latitude": -12.050604,
+    "longitude": -77.042594,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "68",
+    "name": "Pdro. Metro Alf. Ugarte",
+    "latitude": -12.054059,
+    "longitude": -77.04228,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "69",
+    "name": "Pdro. Plaza Bolognesi",
+    "latitude": -12.05951,
+    "longitude": -77.041809,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "70",
+    "name": "Pdro. Don Bosco",
+    "latitude": -12.062582,
+    "longitude": -77.043564,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "71",
+    "name": "Pdro. Hosp. Niño",
+    "latitude": -12.065026,
+    "longitude": -77.045582,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "72",
+    "name": "Pdro. Cdra 09 Brasil",
+    "latitude": -12.068983,
+    "longitude": -77.048826,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "73",
+    "name": "Pdro. Cdra 12 Brasil",
+    "latitude": -12.071931,
+    "longitude": -77.05125,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "15BRASIL",
+    "name": "Pdro. Cdra. 15 Brasil",
+    "latitude": -12.074876,
+    "longitude": -77.053706,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "75",
+    "name": "Pdro. Cdra. 18 Brasil",
+    "latitude": -12.078426,
+    "longitude": -77.056625,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "76",
+    "name": "Pdro. Óvalo Brasil",
+    "latitude": -12.080362,
+    "longitude": -77.058217,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "77",
+    "name": "Pdro. Colegio De Jesus",
+    "latitude": -12.082366,
+    "longitude": -77.059875,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "78",
+    "name": "Pdro. Hospital De Policia",
+    "latitude": -12.084254,
+    "longitude": -77.061427,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "79",
+    "name": "Pdro. Javier Prado",
+    "latitude": -12.089539,
+    "longitude": -77.065793,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "80",
+    "name": "Pdro. Botica Venus",
+    "latitude": -12.093813,
+    "longitude": -77.069302,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "40BRASIL",
+    "name": "Pdro. Cdra. 40 Brasil",
+    "latitude": -12.096431,
+    "longitude": -77.071451,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "02EJERCITO",
+    "name": "Pdro. Cdra. 02 Av. Ejercito",
+    "latitude": -12.09765,
+    "longitude": -77.070619,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "83",
+    "name": "Pdro. D'Galia",
+    "latitude": -12.097997,
+    "longitude": -77.069576,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "84",
+    "name": "Pdro. Hosp. Larco Herrera",
+    "latitude": -12.099077,
+    "longitude": -77.066424,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "85",
+    "name": "Pdro. Bajada Marbella",
+    "latitude": -12.100419,
+    "longitude": -77.062649,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "86",
+    "name": "Pdro. Juan De Aliaga",
+    "latitude": -12.101012,
+    "longitude": -77.061055,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "87",
+    "name": "Pdro. Salaverry",
+    "latitude": -12.102681,
+    "longitude": -77.058695,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "88",
+    "name": "Pdro. Orrantia",
+    "latitude": -12.104797,
+    "longitude": -77.056742,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "89",
+    "name": "Pdro. Posta",
+    "latitude": -12.106331,
+    "longitude": -77.055317,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "90",
+    "name": "Pdro. Mercado",
+    "latitude": -12.108164,
+    "longitude": -77.053642,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "91",
+    "name": "Pdro. Toyota",
+    "latitude": -12.110914,
+    "longitude": -77.050841,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "92",
+    "name": "Pdro. Santa Natura",
+    "latitude": -12.11384,
+    "longitude": -77.047964,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "93",
+    "name": "Pdro. Cdra 06",
+    "latitude": -12.115291,
+    "longitude": -77.046513,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "94",
+    "name": "Pdro. Grifo Primax",
+    "latitude": -12.116706,
+    "longitude": -77.045125,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "95",
+    "name": "Pdro. Centro America",
+    "latitude": -12.118719,
+    "longitude": -77.043167,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "96",
+    "name": "Pdro. Ovalo Pardo",
+    "latitude": -12.119134,
+    "longitude": -77.040677,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "97",
+    "name": "Pdro. Comandante Espinar",
+    "latitude": -12.119175,
+    "longitude": -77.03725,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "98",
+    "name": "Pdro. Tropicana",
+    "latitude": -12.119189,
+    "longitude": -77.034942,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "99",
+    "name": "Pdro. Banco Interbank",
+    "latitude": -12.119215,
+    "longitude": -77.033027,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "OVMIRAFLOR",
+    "name": "Pdro. Ovalo Miraflores",
+    "latitude": -12.11925,
+    "longitude": -77.029543,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "RICPALMA",
+    "name": "Pdro. Ricardo Palma",
+    "latitude": -12.119242,
+    "longitude": -77.02628,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "102",
+    "name": "Pdro. Diez Canseco",
+    "latitude": -12.121949,
+    "longitude": -77.025291,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "103",
+    "name": "Pdro. Benavides",
+    "latitude": -12.125074,
+    "longitude": -77.024497,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "104",
+    "name": "Pdro. Citybank",
+    "latitude": -12.125876,
+    "longitude": -77.021227,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "105",
+    "name": "Pdro. Republica De Panama",
+    "latitude": -12.126338,
+    "longitude": -77.018293,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "106",
+    "name": "Pdro. Cdra. 18 Benavides",
+    "latitude": -12.127139,
+    "longitude": -77.013203,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "107",
+    "name": "Pdro. La Merced",
+    "latitude": -12.127664,
+    "longitude": -77.009799,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "108",
+    "name": "Pdro. Cdra. 24 Benavides",
+    "latitude": -12.127998,
+    "longitude": -77.007689,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "109",
+    "name": "Pdro. Rancho",
+    "latitude": -12.128334,
+    "longitude": -77.005662,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "110",
+    "name": "Pdro. Ovalo Higuereta",
+    "latitude": -12.128915,
+    "longitude": -77.001915,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "111",
+    "name": "Pdro. Puente Peatonal",
+    "latitude": -12.12881,
+    "longitude": -76.998243,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "112",
+    "name": "Pdro. Banco De La Nacion",
+    "latitude": -12.128642,
+    "longitude": -76.996215,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "113",
+    "name": "Pdro. Ayacucho",
+    "latitude": -12.128396,
+    "longitude": -76.993141,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "114",
+    "name": "Pdro. Manuel Herrera",
+    "latitude": -12.128303,
+    "longitude": -76.992045,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "115",
+    "name": "Pdro. Trigal",
+    "latitude": -12.127977,
+    "longitude": -76.987994,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "116",
+    "name": "Pdro. Wong",
+    "latitude": -12.12957,
+    "longitude": -76.982774,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "UNIRICARDO",
+    "name": "Pdro. Univ. Ricardo Palma",
+    "latitude": -12.13086,
+    "longitude": -76.979313,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "118",
+    "name": "Pdro. Pasaje",
+    "latitude": -12.135452,
+    "longitude": -76.976289,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "119",
+    "name": "Pdro. Cerro Bello",
+    "latitude": -12.138004,
+    "longitude": -76.975233,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "120",
+    "name": "Pdro. Mercado",
+    "latitude": -12.140392,
+    "longitude": -76.975053,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "121",
+    "name": "Pdro. Pebal",
+    "latitude": -12.144443,
+    "longitude": -76.973174,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "122",
+    "name": "Pdro. Caravel",
+    "latitude": -12.145396,
+    "longitude": -76.972304,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "123",
+    "name": "Pdro. Grifo",
+    "latitude": -12.146561,
+    "longitude": -76.971272,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "124",
+    "name": "Pdro. Pileta",
+    "latitude": -12.148148,
+    "longitude": -76.969856,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "125",
+    "name": "Pdro. 02",
+    "latitude": -12.147551,
+    "longitude": -76.96852,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "126",
+    "name": "Pdro. Comisaria",
+    "latitude": -12.146888,
+    "longitude": -76.967758,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "127",
+    "name": "Pdro. Parque",
+    "latitude": -12.14552,
+    "longitude": -76.966312,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "128",
+    "name": "Pdro. Capilla",
+    "latitude": -12.144946,
+    "longitude": -76.965711,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "129",
+    "name": "Pdro. 11",
+    "latitude": -12.143491,
+    "longitude": -76.964516,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "130",
+    "name": "Pdro. 12",
+    "latitude": -12.14225,
+    "longitude": -76.963972,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "131",
+    "name": "Pdro. 13",
+    "latitude": -12.141575,
+    "longitude": -76.963677,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "132",
+    "name": "Pdro. 14",
+    "latitude": -12.140448,
+    "longitude": -76.962866,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "133",
+    "name": "Pdro. 15",
+    "latitude": -12.140059,
+    "longitude": -76.962534,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "134",
+    "name": "Pdro. 16",
+    "latitude": -12.139714,
+    "longitude": -76.96227,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "135",
+    "name": "Pdro. 17 (Gruta)",
+    "latitude": -12.138983,
+    "longitude": -76.961678,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "136",
+    "name": "Pdro. 18",
+    "latitude": -12.138222,
+    "longitude": -76.961064,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "137",
+    "name": "Pdro. 19",
+    "latitude": -12.137459,
+    "longitude": -76.960446,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "138",
+    "name": "Pdro. 20",
+    "latitude": -12.136692,
+    "longitude": -76.959832,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "139",
+    "name": "Pdro. 24",
+    "latitude": -12.132856,
+    "longitude": -76.956766,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "140",
+    "name": "Pdro. Cadena",
+    "latitude": -12.131934,
+    "longitude": -76.95598,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "141",
+    "name": "Pdro. Mdo. Arguedas",
+    "latitude": -12.131446,
+    "longitude": -76.954852,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "142",
+    "name": "Pdro. Pasaje",
+    "latitude": -12.130986,
+    "longitude": -76.95427,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "143",
+    "name": "Pdro. Llanteria",
+    "latitude": -12.130449,
+    "longitude": -76.953781,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "144",
+    "name": "Pdro. 03",
+    "latitude": -12.129032,
+    "longitude": -76.952943,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "145",
+    "name": "Pdro. 04",
+    "latitude": -12.127556,
+    "longitude": -76.95204,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "PAMPLONA",
+    "name": "Terminal Plamplona",
+    "latitude": -12.125398,
+    "longitude": -76.950696,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "PIPA",
+    "name": "Prdo.Inicial Pamplona",
+    "latitude": -12.125331,
+    "longitude": -76.95076,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "148",
+    "name": "Pdro. 01",
+    "latitude": -12.126057,
+    "longitude": -76.95127,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "149",
+    "name": "Pdro. 02",
+    "latitude": -12.126917,
+    "longitude": -76.951776,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "150",
+    "name": "Pdro. 03",
+    "latitude": -12.127512,
+    "longitude": -76.952077,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "151",
+    "name": "Pdro. 04",
+    "latitude": -12.129106,
+    "longitude": -76.953107,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "152",
+    "name": "Pdro. 05",
+    "latitude": -12.130412,
+    "longitude": -76.953826,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "153",
+    "name": "Pdro. 06",
+    "latitude": -12.13089,
+    "longitude": -76.954287,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "154",
+    "name": "Pdro. Mdo. Arguedas",
+    "latitude": -12.131375,
+    "longitude": -76.954699,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "155",
+    "name": "Pdro. Cadena",
+    "latitude": -12.131816,
+    "longitude": -76.955953,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "156",
+    "name": "Pdro. 24 San Juan",
+    "latitude": -12.132722,
+    "longitude": -76.956742,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "157",
+    "name": "Pdro. 22 San Juan",
+    "latitude": -12.134776,
+    "longitude": -76.958561,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "20STJUAN",
+    "name": "Pdro. 20 San Juan",
+    "latitude": -12.136485,
+    "longitude": -76.959915,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "159",
+    "name": "Pdro. 19 San Juan",
+    "latitude": -12.137209,
+    "longitude": -76.960505,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "160",
+    "name": "Pdro. 18 San Juan",
+    "latitude": -12.137969,
+    "longitude": -76.961115,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "161",
+    "name": "Pdro. 17 San Juan",
+    "latitude": -12.138729,
+    "longitude": -76.961724,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "162",
+    "name": "Pdro. 16 San Juan",
+    "latitude": -12.139479,
+    "longitude": -76.962313,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "163",
+    "name": "Pdro. 14 San Juan",
+    "latitude": -12.140073,
+    "longitude": -76.96279,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "164",
+    "name": "Pdro. 13 San Juan",
+    "latitude": -12.141166,
+    "longitude": -76.963658,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "165",
+    "name": "Pdro. 11 San Juan",
+    "latitude": -12.143106,
+    "longitude": -76.964517,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "166",
+    "name": "Pdro. Capilla",
+    "latitude": -12.144797,
+    "longitude": -76.965808,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "167",
+    "name": "Pdro. El Parque",
+    "latitude": -12.145473,
+    "longitude": -76.966471,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "168",
+    "name": "Pdro. Comisaria",
+    "latitude": -12.146659,
+    "longitude": -76.967734,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "02STJUAN",
+    "name": "Pdro. 02 San Juan",
+    "latitude": -12.147302,
+    "longitude": -76.96847,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "PNUEVA",
+    "name": "Pdro. Pista Nueva",
+    "latitude": -12.147582,
+    "longitude": -76.969661,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "171",
+    "name": "Pdro. Av. Central",
+    "latitude": -12.146512,
+    "longitude": -76.970633,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "172",
+    "name": "Pdro. Caravel",
+    "latitude": -12.145346,
+    "longitude": -76.971679,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "173",
+    "name": "Pdro. Pebal",
+    "latitude": -12.144361,
+    "longitude": -76.972583,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "174",
+    "name": "Pdro. Cerro Bello",
+    "latitude": -12.138062,
+    "longitude": -76.975005,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "175",
+    "name": "Pdro. Pasaje",
+    "latitude": -12.13548,
+    "longitude": -76.976088,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "176",
+    "name": "Pdro. Pte. Benavides",
+    "latitude": -12.131352,
+    "longitude": -76.976598,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "CAMINCA",
+    "name": "Pdro. Caminos Del Inca",
+    "latitude": -12.129766,
+    "longitude": -76.981492,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "BATCALLAO",
+    "name": "Pdro. Batallan Callao",
+    "latitude": -12.128497,
+    "longitude": -76.984909,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "179",
+    "name": "Pdro. Velazco Astete",
+    "latitude": -12.127781,
+    "longitude": -76.98707,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "180",
+    "name": "Pdro. Grifo Primax",
+    "latitude": -12.128008,
+    "longitude": -76.991375,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "181",
+    "name": "Pdro. Banco De La Nacion",
+    "latitude": -12.128385,
+    "longitude": -76.995831,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "182",
+    "name": "Pdro. Mercado Eden",
+    "latitude": -12.12855,
+    "longitude": -76.997846,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "183",
+    "name": "Pdro. Ov. Higuereta",
+    "latitude": -12.128723,
+    "longitude": -77.00026,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "184",
+    "name": "Pdro. Colegio",
+    "latitude": -12.128425,
+    "longitude": -77.003625,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "185",
+    "name": "Pdro. La Merced",
+    "latitude": -12.127573,
+    "longitude": -77.009176,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "186",
+    "name": "Pdro. Rovegno",
+    "latitude": -12.127024,
+    "longitude": -77.012638,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "187",
+    "name": "Pdro. Rep. Panama",
+    "latitude": -12.126257,
+    "longitude": -77.01771,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "188",
+    "name": "Pdro. Juan De La Fuente",
+    "latitude": -12.125739,
+    "longitude": -77.020816,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "REPUBLICA",
+    "name": "Pdro. Paseo De La Republica",
+    "latitude": -12.125328,
+    "longitude": -77.023577,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "LAPAZ",
+    "name": "Pdro. La Paz",
+    "latitude": -12.124851,
+    "longitude": -77.026725,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "191",
+    "name": "Pdro. Shell",
+    "latitude": -12.123504,
+    "longitude": -77.026809,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "192",
+    "name": "Pdro. Diez Canseco",
+    "latitude": -12.122419,
+    "longitude": -77.026768,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "193",
+    "name": "Pdro. Cantuarinas",
+    "latitude": -12.121603,
+    "longitude": -77.026754,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "194",
+    "name": "Pdro. Esperanza",
+    "latitude": -12.120587,
+    "longitude": -77.026726,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "195",
+    "name": "Pdro. Ricardo Palma",
+    "latitude": -12.119332,
+    "longitude": -77.026685,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "196",
+    "name": "Pdro. Ovalo Miraflores",
+    "latitude": -12.11902,
+    "longitude": -77.028596,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "197",
+    "name": "Pdro. Saga Falabella",
+    "latitude": -12.119017,
+    "longitude": -77.030082,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "198",
+    "name": "Pdro. Cuadra 4",
+    "latitude": -12.118994,
+    "longitude": -77.032232,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "199",
+    "name": "Pdro. Vivanda",
+    "latitude": -12.118956,
+    "longitude": -77.035587,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "200",
+    "name": "Pdro. Ovalo Pardo",
+    "latitude": -12.118899,
+    "longitude": -77.039563,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "201",
+    "name": "Pdro. Ovalo Centroamerica",
+    "latitude": -12.118877,
+    "longitude": -77.042253,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "202",
+    "name": "Pdro. Cdra. 3",
+    "latitude": -12.116803,
+    "longitude": -77.044781,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "203",
+    "name": "Pdro. Cdra. 5",
+    "latitude": -12.115392,
+    "longitude": -77.0462,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "204",
+    "name": "Pdro. Cdra. 7",
+    "latitude": -12.113988,
+    "longitude": -77.047593,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "205",
+    "name": "Pdro. Cdra. 10",
+    "latitude": -12.111781,
+    "longitude": -77.049767,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "206",
+    "name": "Pdro. Toyota",
+    "latitude": -12.110401,
+    "longitude": -77.051115,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "207",
+    "name": "Pdro. Posta",
+    "latitude": -12.107218,
+    "longitude": -77.054207,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "208",
+    "name": "Pdro. Orrantia",
+    "latitude": -12.105408,
+    "longitude": -77.055875,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "209",
+    "name": "Pdro. Salaverry",
+    "latitude": -12.103096,
+    "longitude": -77.058033,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "210",
+    "name": "Pdro. Juan De Aliaga",
+    "latitude": -12.101037,
+    "longitude": -77.060443,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "211",
+    "name": "Pdro. Hosp. Larco Herrera",
+    "latitude": -12.09912,
+    "longitude": -77.065834,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "212",
+    "name": "Pdro. D'Gallia",
+    "latitude": -12.098315,
+    "longitude": -77.068253,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "PDROGRIFO",
+    "name": "Pdro. Grifo",
+    "latitude": -12.097286,
+    "longitude": -77.071167,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "C40BRASIL",
+    "name": "Pdro. Cdra. 40 Brasil",
+    "latitude": -12.095932,
+    "longitude": -77.070878,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "215",
+    "name": "Pdro. Botica Venus",
+    "latitude": -12.094286,
+    "longitude": -77.069519,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "216",
+    "name": "Pdro. Ricardo Rey Basadre",
+    "latitude": -12.093395,
+    "longitude": -77.068812,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "217",
+    "name": "Pdro. Javier Prado",
+    "latitude": -12.090237,
+    "longitude": -77.066199,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "218",
+    "name": "Pdro. Hosp. Policia",
+    "latitude": -12.084882,
+    "longitude": -77.06178,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "219",
+    "name": "Pdro. Colegio De Jesus",
+    "latitude": -12.082753,
+    "longitude": -77.060022,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "220",
+    "name": "Pdro. Ovalo Brasil",
+    "latitude": -12.080913,
+    "longitude": -77.058517,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "221",
+    "name": "Pdro. Cdra. 18",
+    "latitude": -12.078934,
+    "longitude": -77.056872,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "BOLIVAR",
+    "name": "Pdro. Bolivar",
+    "latitude": -12.075368,
+    "longitude": -77.053931,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "223",
+    "name": "Pdro. Cdra 12",
+    "latitude": -12.072391,
+    "longitude": -77.051474,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "224",
+    "name": "Pdro. Cdra. 09",
+    "latitude": -12.069424,
+    "longitude": -77.049028,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "225",
+    "name": "Pdro. Hosp. Del Niño",
+    "latitude": -12.065641,
+    "longitude": -77.045918,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "226",
+    "name": "Pdro. Bolognesi",
+    "latitude": -12.060931,
+    "longitude": -77.042024,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "227",
+    "name": "Pdro. España",
+    "latitude": -12.058497,
+    "longitude": -77.041491,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "228",
+    "name": "Pdro. Bolivia",
+    "latitude": -12.056474,
+    "longitude": -77.041683,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "229",
+    "name": "Pdro. Metro",
+    "latitude": -12.054737,
+    "longitude": -77.041832,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "HLOAYZA",
+    "name": "Pdro. Hosp. Loayza",
+    "latitude": -12.051127,
+    "longitude": -77.042162,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "CAQUETA",
+    "name": "Pdro. Caqueta",
+    "latitude": -12.036443,
+    "longitude": -77.04318,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "PCONTROL",
+    "name": "Pdro. Puente Control",
+    "latitude": -12.033251,
+    "longitude": -77.053372,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "HABICH",
+    "name": "Pdro. Habich",
+    "latitude": -12.03029,
+    "longitude": -77.056687,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "234",
+    "name": "Pdro. Hospital",
+    "latitude": -12.025841,
+    "longitude": -77.058311,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "235",
+    "name": "Pdro. Grifo",
+    "latitude": -12.022982,
+    "longitude": -77.058761,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "236",
+    "name": "Pdro. 2Da Palao",
+    "latitude": -12.018691,
+    "longitude": -77.059491,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "237",
+    "name": "Pdro. Britanico",
+    "latitude": -12.016591,
+    "longitude": -77.059739,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "238",
+    "name": "Pdro. Terminal Fiori",
+    "latitude": -12.009541,
+    "longitude": -77.060738,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "239",
+    "name": "Pdro. Plaza Norte",
+    "latitude": -12.006926,
+    "longitude": -77.061296,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "240",
+    "name": "Pdro. Pilas",
+    "latitude": -12.003121,
+    "longitude": -77.061767,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "241",
+    "name": "Pdro. Pilas",
+    "latitude": -12.003121,
+    "longitude": -77.061767,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "242",
+    "name": "Pdro. Megaplaza",
+    "latitude": -11.994775,
+    "longitude": -77.063243,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "243",
+    "name": "Pdro. Izaguirre",
+    "latitude": -11.99065,
+    "longitude": -77.063505,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "POJUDICIAL",
+    "name": "Pdro. Poder Judicial",
+    "latitude": -11.989547,
+    "longitude": -77.05995,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "GRTUPAC",
+    "name": "Pdro. Grifo Tupac",
+    "latitude": -11.989176,
+    "longitude": -77.057484,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "246",
+    "name": "Pdro. Los Alisos",
+    "latitude": -11.982743,
+    "longitude": -77.0582,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "247",
+    "name": "Pdro. Estacion",
+    "latitude": -11.980498,
+    "longitude": -77.058787,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "248",
+    "name": "Pdro. La 50",
+    "latitude": -11.977215,
+    "longitude": -77.059489,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "249",
+    "name": "Pdro. La Merced",
+    "latitude": -11.971941,
+    "longitude": -77.057375,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "250",
+    "name": "Pdro. Politecnico",
+    "latitude": -11.96646,
+    "longitude": -77.05601,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "251",
+    "name": "Pdro. Correo",
+    "latitude": -11.960024,
+    "longitude": -77.053764,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "252",
+    "name": "Pdro. España",
+    "latitude": -11.956036,
+    "longitude": -77.05241,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "253",
+    "name": "Pdro. Puno",
+    "latitude": -11.953833,
+    "longitude": -77.051658,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "254",
+    "name": "Pdro. Sta. Rosa",
+    "latitude": -11.948902,
+    "longitude": -77.049303,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "257",
+    "name": "Pdro. 04",
+    "latitude": -12.127546,
+    "longitude": -76.952021,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "260",
+    "name": "Pdro. Torre Blanca",
+    "latitude": -11.846733,
+    "longitude": -77.001188,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "255",
+    "name": "Pdro. Reniec",
+    "latitude": -11.947676,
+    "longitude": -77.049611,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "TF140",
+    "name": "Terminal 20A, 140",
+    "latitude": -11.84988,
+    "longitude": -77.00366,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "256",
+    "name": "Pdro. 03",
+    "latitude": -12.128987,
+    "longitude": -76.952912,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "TFTA",
+    "name": "Terminal Tupac Amaru 84",
+    "latitude": -12.12474,
+    "longitude": -76.95015,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "255-2",
+    "name": "Pdro. Llanteria",
+    "latitude": -12.130423,
+    "longitude": -76.953735,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "258",
+    "name": "Pdro. Moto Celeste",
+    "latitude": -11.851558,
+    "longitude": -77.002424,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "259",
+    "name": "Pdro. Techo Propio",
+    "latitude": -11.849385,
+    "longitude": -77.002174,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "256-2",
+    "name": "Pdro. Banco De La Nacion",
+    "latitude": -11.945463,
+    "longitude": -77.050186,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "BELAUNDE",
+    "name": "Pdro Belaunde",
+    "latitude": -11.941278,
+    "longitude": -77.05026,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "258-2",
+    "name": "Pdro. Mdo. Chacra Cerro",
+    "latitude": -11.937051,
+    "longitude": -77.048937,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "259-2",
+    "name": "Pdro. Pascana",
+    "latitude": -11.933991,
+    "longitude": -77.04681,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "260-2",
+    "name": "Pdro. Plaza Vea",
+    "latitude": -11.93319,
+    "longitude": -77.046151,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "261",
+    "name": "Pdro. Metro",
+    "latitude": -11.931974,
+    "longitude": -77.045081,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "262",
+    "name": "Pdro. Jamaica",
+    "latitude": -11.930047,
+    "longitude": -77.043914,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "263",
+    "name": "Pdro. Velasco",
+    "latitude": -11.925175,
+    "longitude": -77.04247,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "264",
+    "name": "Pdro. Grifo Año Nuevo",
+    "latitude": -11.920996,
+    "longitude": -77.041871,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "265",
+    "name": "Pdro. San Juan",
+    "latitude": -11.917534,
+    "longitude": -77.041236,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "266",
+    "name": "Pdro. Ent. Collique",
+    "latitude": -11.916433,
+    "longitude": -77.04092,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "267",
+    "name": "Pdro. Hospital",
+    "latitude": -11.914167,
+    "longitude": -77.039791,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "268",
+    "name": "Pdro. Emergencia",
+    "latitude": -11.912751,
+    "longitude": -77.039007,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "269",
+    "name": "Pdro. San Carlos",
+    "latitude": -11.91025,
+    "longitude": -77.037636,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "270",
+    "name": "Pdro. Entrada San Felipe",
+    "latitude": -11.908771,
+    "longitude": -77.034792,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "271",
+    "name": "Pdro. Sta. Isabel",
+    "latitude": -11.905521,
+    "longitude": -77.031341,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "272",
+    "name": "Pdro. Establo",
+    "latitude": -11.903754,
+    "longitude": -77.030586,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "273",
+    "name": "Pdro. Grifo Santa Rosa",
+    "latitude": -11.901584,
+    "longitude": -77.030443,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "274",
+    "name": "Pdro. Escalera La Polvora",
+    "latitude": -11.899995,
+    "longitude": -77.030368,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "275",
+    "name": "Pdro. Chimpu Ocllo",
+    "latitude": -11.899385,
+    "longitude": -77.030284,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "276",
+    "name": "Pdro. 1Ra Escalera",
+    "latitude": -11.896593,
+    "longitude": -77.029563,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "277",
+    "name": "Pdro. 2Da Escalera",
+    "latitude": -11.895444,
+    "longitude": -77.02923,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "278",
+    "name": "Pdro. Entrada Hacienda",
+    "latitude": -11.893573,
+    "longitude": -77.028647,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "MEREYNA",
+    "name": "Pdro. Merino Reyna",
+    "latitude": -11.890708,
+    "longitude": -77.026981,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "280",
+    "name": "Pdro. Entrada Del Parque",
+    "latitude": -11.889301,
+    "longitude": -77.025726,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "281",
+    "name": "Pdro. Chifa",
+    "latitude": -11.887693,
+    "longitude": -77.023821,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "282",
+    "name": "Pdro. Entrada Villa Esperanza",
+    "latitude": -11.885291,
+    "longitude": -77.023286,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "283",
+    "name": "Pdro. Los Cedros",
+    "latitude": -11.883596,
+    "longitude": -77.023588,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "284",
+    "name": "Pdro. Chaperito",
+    "latitude": -11.882066,
+    "longitude": -77.023301,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "285",
+    "name": "Pdro. Km.19",
+    "latitude": -11.880936,
+    "longitude": -77.021635,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "286",
+    "name": "Pdro. Mdo. La Cumbre",
+    "latitude": -11.878371,
+    "longitude": -77.018195,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "287",
+    "name": "Pdro. 2Da Escalera",
+    "latitude": -11.877438,
+    "longitude": -77.017456,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "288",
+    "name": "Pdro. Pro Empresa",
+    "latitude": -11.87687,
+    "longitude": -77.017168,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "289",
+    "name": "Pdro. Pollo",
+    "latitude": -11.87579,
+    "longitude": -77.016693,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "290",
+    "name": "Pdro. Comisaria",
+    "latitude": -11.874833,
+    "longitude": -77.016222,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "291",
+    "name": "Pdro. Manuel Prado",
+    "latitude": -11.873832,
+    "longitude": -77.015646,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "292",
+    "name": "Pdro. Leon",
+    "latitude": -11.870908,
+    "longitude": -77.013967,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "293",
+    "name": "Pdro. Km. 21",
+    "latitude": -11.870451,
+    "longitude": -77.013713,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "294",
+    "name": "Pdro. Los Postes",
+    "latitude": -11.867098,
+    "longitude": -77.011486,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "295",
+    "name": "Pdro. Escalera",
+    "latitude": -11.865367,
+    "longitude": -77.010573,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "296",
+    "name": "Pdro. Huascaran",
+    "latitude": -11.86428,
+    "longitude": -77.008751,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "297",
+    "name": "Pdro. Grifo",
+    "latitude": -11.862954,
+    "longitude": -77.007544,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "298",
+    "name": "Pdro. 20",
+    "latitude": -11.862136,
+    "longitude": -77.006967,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "299",
+    "name": "Pdro. Entrada San Antonio",
+    "latitude": -11.861425,
+    "longitude": -77.006658,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "300",
+    "name": "Pdro. San Antonio",
+    "latitude": -11.860552,
+    "longitude": -77.006315,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "301",
+    "name": "Pdro. Gran Cambio",
+    "latitude": -11.859643,
+    "longitude": -77.005544,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "302",
+    "name": "Pdro. Entrada Huacoy",
+    "latitude": -11.85816,
+    "longitude": -77.004268,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "303",
+    "name": "Pdro. Chimpum Callao",
+    "latitude": -11.856035,
+    "longitude": -77.003763,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "304",
+    "name": "Pdro. Entrada",
+    "latitude": -11.854526,
+    "longitude": -77.003443,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "305",
+    "name": "Pdro. Parque El Rey",
+    "latitude": -11.853372,
+    "longitude": -77.003158,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "306",
+    "name": "Pdro. Moto Roja",
+    "latitude": -11.852809,
+    "longitude": -77.002914,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "307",
+    "name": "Pdro. Moto Celeste",
+    "latitude": -11.851592,
+    "longitude": -77.002462,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "308",
+    "name": "Pdro. Techo Propio",
+    "latitude": -11.849419,
+    "longitude": -77.002194,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "TBLANCA",
+    "name": "Pdro. Torre Blanca",
+    "latitude": -11.846807,
+    "longitude": -77.001169,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "PFA3",
+    "name": "Prdo.Final O Av.03",
+    "latitude": -11.845695,
+    "longitude": -77.000757,
+    "lines": [
+      "R-1702"
+    ]
+  },
+  {
+    "id": "A0PAVES",
+    "name": "A0 Paradero V.E.S",
+    "latitude": -12.234929,
+    "longitude": -76.91263,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A5SEINDU",
+    "name": "A5 Separadora Ind.",
+    "latitude": -12.238053,
+    "longitude": -76.914656,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A7POLLESE",
+    "name": "A7 Pollería Sep",
+    "latitude": -12.235847,
+    "longitude": -76.916045,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A8CUZCO",
+    "name": "A8 Cuzco",
+    "latitude": -12.234358,
+    "longitude": -76.91693,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A9OVCHA",
+    "name": "A9 Ov. Chama",
+    "latitude": -12.233251,
+    "longitude": -76.917586,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A10PJEMESE",
+    "name": "A10 Pje.Mercado Sep",
+    "latitude": -12.231117,
+    "longitude": -76.91886,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A11CUBANOS",
+    "name": "A11 Cubanos",
+    "latitude": -12.229351,
+    "longitude": -76.919917,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A12PJESUIZO",
+    "name": "A12 Pje. Suizo",
+    "latitude": -12.227436,
+    "longitude": -76.921059,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A13200MILL",
+    "name": "A13 200 Millas",
+    "latitude": -12.225715,
+    "longitude": -76.922076,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A14ENMA",
+    "name": "A14 Enmanuel",
+    "latitude": -12.222992,
+    "longitude": -76.923716,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A1577",
+    "name": "A15 77",
+    "latitude": -12.221365,
+    "longitude": -76.924695,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A16FESEPA",
+    "name": "A16 Ferretería Sep",
+    "latitude": -12.219875,
+    "longitude": -76.925577,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A17SEMATE",
+    "name": "A17 Sep C/Mariátegui",
+    "latitude": -12.218136,
+    "longitude": -76.926611,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A18MARI",
+    "name": "A18 Mariátegui",
+    "latitude": -12.219167,
+    "longitude": -76.929639,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A19MAREUC",
+    "name": "A19 Mariátegui C/Rev",
+    "latitude": -12.220635,
+    "longitude": -76.932133,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A203OCTU",
+    "name": "A20 3 De Octubre",
+    "latitude": -12.218423,
+    "longitude": -76.933605,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A21BOL",
+    "name": "A21 Bolívar",
+    "latitude": -12.215986,
+    "longitude": -76.935072,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A22VALL",
+    "name": "A22 Vallejo",
+    "latitude": -12.213611,
+    "longitude": -76.936503,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A23MUVES",
+    "name": "A23 Muni Ves",
+    "latitude": -12.213077,
+    "longitude": -76.936809,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A2415",
+    "name": "A24 15",
+    "latitude": -12.210932,
+    "longitude": -76.938104,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A25OVMU",
+    "name": "A25 Ov. De La Mujer",
+    "latitude": -12.208509,
+    "longitude": -76.939569,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A26VELA",
+    "name": "A26 Velazco",
+    "latitude": -12.207974,
+    "longitude": -76.939882,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A27REVES",
+    "name": "A27 Reniec Ves",
+    "latitude": -12.205781,
+    "longitude": -76.941218,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A28AVSOL",
+    "name": "A28 Villa Del Mar",
+    "latitude": -12.203403,
+    "longitude": -76.942632,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A29AVSOL",
+    "name": "A29 Av. El Sol",
+    "latitude": -12.200972,
+    "longitude": -76.944111,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A30ANGELE",
+    "name": "A30 Los Ángeles",
+    "latitude": -12.198155,
+    "longitude": -76.945772,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A31PAANDINO",
+    "name": "A31 Pacto Andino",
+    "latitude": -12.195755,
+    "longitude": -76.947237,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A321MAYO",
+    "name": "A32 1Ro De Mayo",
+    "latitude": -12.193544,
+    "longitude": -76.948548,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A33PARA",
+    "name": "A33 Paradita",
+    "latitude": -12.19197,
+    "longitude": -76.946529,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A34TELE",
+    "name": "A34 Teléfonos",
+    "latitude": -12.190554,
+    "longitude": -76.9441,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A35SEDAVILLA",
+    "name": "A35 Sedapal Villa",
+    "latitude": -12.187721,
+    "longitude": -76.945197,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A36ENVES",
+    "name": "A36 Entrada Villa",
+    "latitude": -12.182296,
+    "longitude": -76.942252,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A37REPVMT",
+    "name": "A37 Real Plaza Vmt",
+    "latitude": -12.18104,
+    "longitude": -76.942973,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A38CUNVAES",
+    "name": "A38 Curva Esperanza",
+    "latitude": -12.180667,
+    "longitude": -76.94325,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A39POALIMVT",
+    "name": "A39 Posta Aliaga",
+    "latitude": -12.178148,
+    "longitude": -76.944777,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A40COCA",
+    "name": "A40 Coca Cola",
+    "latitude": -12.176713,
+    "longitude": -76.945546,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A41ICAR",
+    "name": "A41 Ícaros",
+    "latitude": -12.175605,
+    "longitude": -76.946195,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A42TREPESQ",
+    "name": "A42 30 De Pesquero",
+    "latitude": -12.174686,
+    "longitude": -76.946802,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A43TEPEVMT",
+    "name": "A43 Pesquero",
+    "latitude": -12.173358,
+    "longitude": -76.947773,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A44ESPES",
+    "name": "A44 Esq.Pesquero",
+    "latitude": -12.172568,
+    "longitude": -76.948275,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A45PAPESQ",
+    "name": "A45 Pdero Pesquero",
+    "latitude": -12.17203,
+    "longitude": -76.948567,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A46ESTAVMT",
+    "name": "A46 Estación Vmt",
+    "latitude": -12.16838,
+    "longitude": -76.950634,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A47ELEK",
+    "name": "A47 Elektra",
+    "latitude": -12.166966,
+    "longitude": -76.951608,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A48VILLAJARDIN",
+    "name": "A48 Villa Jardin",
+    "latitude": -12.164054,
+    "longitude": -76.953819,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A49PTEJARDIN",
+    "name": "A49 Pte. Jardin",
+    "latitude": -12.162497,
+    "longitude": -76.955021,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A50ESMAAUX",
+    "name": "A50 Estación Ma.Aux",
+    "latitude": -12.160107,
+    "longitude": -76.957035,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A51HOMAAUX",
+    "name": "A51 Hosp. Ma.Aux",
+    "latitude": -12.159254,
+    "longitude": -76.958516,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A52PTEBLANCO",
+    "name": "A52 Pte. Blanco",
+    "latitude": -12.1581,
+    "longitude": -76.96135,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A53ESSNJ",
+    "name": "A53 Estación Sn Juan",
+    "latitude": -12.156481,
+    "longitude": -76.9653,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A54SESNJ",
+    "name": "A54 Sedapal Sn Juan",
+    "latitude": -12.155192,
+    "longitude": -76.96851,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A55CIUD",
+    "name": "A55 Ciudad",
+    "latitude": -12.153977,
+    "longitude": -76.971443,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A56CUID2",
+    "name": "A56 Ciudad 2",
+    "latitude": -12.153779,
+    "longitude": -76.971899,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A57POZO",
+    "name": "A57 Pozo",
+    "latitude": -12.152518,
+    "longitude": -76.975121,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A58CISTAR",
+    "name": "A58 Cinestar",
+    "latitude": -12.151947,
+    "longitude": -76.976503,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A59ESTAATO",
+    "name": "A59 Est.Atocongo",
+    "latitude": -12.150867,
+    "longitude": -76.979021,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A60MEATO",
+    "name": "A60 Metro Atocongo",
+    "latitude": -12.150291,
+    "longitude": -76.980377,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A61TOTTATO",
+    "name": "A61 Tottus Atocongo",
+    "latitude": -12.14553,
+    "longitude": -76.981798,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A62RIPALMA",
+    "name": "A62 Ricardo Palma",
+    "latitude": -12.135558,
+    "longitude": -76.979741,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A63BENA",
+    "name": "A63 Benavides",
+    "latitude": -12.131358,
+    "longitude": -76.978123,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A64PROS",
+    "name": "A64 Prosegur",
+    "latitude": -12.127784,
+    "longitude": -76.97685,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A65PEDA",
+    "name": "A65 Pedagógico",
+    "latitude": -12.122656,
+    "longitude": -76.976912,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A66VIVA",
+    "name": "A66 Vivanco",
+    "latitude": -12.11942,
+    "longitude": -76.977018,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A67PRI1",
+    "name": "A67 Primavera 1",
+    "latitude": -12.111626,
+    "longitude": -76.977881,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A68PRI2",
+    "name": "A68 Primavera 2",
+    "latitude": -12.110773,
+    "longitude": -76.978014,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A69PENT",
+    "name": "A69 Pentagonito",
+    "latitude": -12.102834,
+    "longitude": -76.97912,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A70PTCEN",
+    "name": "A70 Pta. Del Centro",
+    "latitude": -12.093389,
+    "longitude": -76.980382,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "JPRADO",
+    "name": "J.Prado",
+    "latitude": -12.084084,
+    "longitude": -76.98113,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A72JAPAADE",
+    "name": "A72 J.Prado2",
+    "latitude": -12.083455,
+    "longitude": -76.98045,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A73QUECHUAS",
+    "name": "A73 Los Quechuas",
+    "latitude": -12.076018,
+    "longitude": -76.974958,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A74PALMERAS",
+    "name": "A74 Las Palmeras",
+    "latitude": -12.073805,
+    "longitude": -76.973998,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A75STAROSA",
+    "name": "A75 Sta. Rosa",
+    "latitude": -12.065116,
+    "longitude": -76.971105,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A76STROPU",
+    "name": "A76 Sta.Rosa2",
+    "latitude": -12.064231,
+    "longitude": -76.971157,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A77STAANIA",
+    "name": "A77 Sta.Anita",
+    "latitude": -12.059826,
+    "longitude": -76.972496,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A78STAPU",
+    "name": "A78 Sta.Anita2",
+    "latitude": -12.058996,
+    "longitude": -76.972873,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A79PTPIN",
+    "name": "A79 Pte. Los Pinos",
+    "latitude": -12.054097,
+    "longitude": -76.975028,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A80PTEAZUL",
+    "name": "A80 Pte. Azul",
+    "latitude": -12.050525,
+    "longitude": -76.977274,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A81PERA",
+    "name": "A81 Perales",
+    "latitude": -12.047683,
+    "longitude": -76.980475,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A82LOBA",
+    "name": "A82 Lobaton",
+    "latitude": -12.046205,
+    "longitude": -76.982151,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A83NOCH",
+    "name": "A83 Nocheto",
+    "latitude": -12.044015,
+    "longitude": -76.984634,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A84TEKN",
+    "name": "A84 Tekno",
+    "latitude": -12.041427,
+    "longitude": -76.98701,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A85ATAR",
+    "name": "A85 Atarjea",
+    "latitude": -12.033557,
+    "longitude": -76.990095,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A86PTEPRIA",
+    "name": "A86 Pte. Priale",
+    "latitude": -12.029913,
+    "longitude": -76.994151,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A87PTEN1",
+    "name": "A87 Pte. Nuevo 1",
+    "latitude": -12.0292,
+    "longitude": -76.998513,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A88PTEN2",
+    "name": "A88 Pte. Nuevo 2",
+    "latitude": -12.029472,
+    "longitude": -76.999369,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A89MDFLO",
+    "name": "A89 Mdo. Las Flores",
+    "latitude": -12.040223,
+    "longitude": -77.016784,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A90ACATRA",
+    "name": "A90 Acho Atrás",
+    "latitude": -12.042582,
+    "longitude": -77.021669,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A91ACHPU",
+    "name": "A91 Acho Punta",
+    "latitude": -12.042855,
+    "longitude": -77.022499,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A92PTETRU",
+    "name": "A92 Pte. Trujillo",
+    "latitude": -12.041368,
+    "longitude": -77.032596,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A93CAST",
+    "name": "A93 Castilla",
+    "latitude": -12.037761,
+    "longitude": -77.03908,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A94ANCAQ",
+    "name": "A94 Antes De Caquetá",
+    "latitude": -12.036882,
+    "longitude": -77.042126,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A95CAQU",
+    "name": "A95 Caquetá",
+    "latitude": -12.036352,
+    "longitude": -77.043578,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A96PTECON",
+    "name": "A96 Pte. Control",
+    "latitude": -12.03327,
+    "longitude": -77.05328,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A97HABI",
+    "name": "A97 Habich",
+    "latitude": -12.030028,
+    "longitude": -77.056889,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A98CAYHERE",
+    "name": "A98 Cayetano Heredia",
+    "latitude": -12.025927,
+    "longitude": -77.0583,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A99GRIFOPA",
+    "name": "A99 Grifo Palao",
+    "latitude": -12.023162,
+    "longitude": -77.058723,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A1001PALA",
+    "name": "A100 1Ra Palao",
+    "latitude": -12.018972,
+    "longitude": -77.05945,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A1012PALA",
+    "name": "A101 2Da Palao",
+    "latitude": -12.016784,
+    "longitude": -77.059728,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A102BRI",
+    "name": "A102 Britanico",
+    "latitude": -12.014125,
+    "longitude": -77.060217,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A103FIO",
+    "name": "A103 Fiori",
+    "latitude": -12.009222,
+    "longitude": -77.060874,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A104PLANOR",
+    "name": "A104 Plaza Norte",
+    "latitude": -12.006999,
+    "longitude": -77.061299,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A105PIL",
+    "name": "A105 Pilas",
+    "latitude": -12.003069,
+    "longitude": -77.061804,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A106SEN",
+    "name": "A106 Senati",
+    "latitude": -11.998792,
+    "longitude": -77.062622,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A107MEG",
+    "name": "A107 Megaplaza",
+    "latitude": -11.994797,
+    "longitude": -77.063089,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A108IZA",
+    "name": "A108 Izaguirre",
+    "latitude": -11.990641,
+    "longitude": -77.063695,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A109PLVEIZA",
+    "name": "A109 Plazavea Izag",
+    "latitude": -11.989471,
+    "longitude": -77.063764,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A110PUR",
+    "name": "A110 Purina",
+    "latitude": -11.982362,
+    "longitude": -77.065183,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A111CAS",
+    "name": "A111 Caseta",
+    "latitude": -11.970847,
+    "longitude": -77.066993,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A112VINFANT",
+    "name": "A112 Villa Infantas",
+    "latitude": -11.968762,
+    "longitude": -77.067231,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A1133POST",
+    "name": "A113 3 Postes",
+    "latitude": -11.966697,
+    "longitude": -77.067597,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A114VILLASOL",
+    "name": "A114 Villasol",
+    "latitude": -11.959432,
+    "longitude": -77.068787,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A115YANBAL",
+    "name": "A115 Yanbal",
+    "latitude": -11.957078,
+    "longitude": -77.06915,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A116UVALLEJO",
+    "name": "A116 U Vallejo",
+    "latitude": -11.954872,
+    "longitude": -77.069495,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A117STALUISA",
+    "name": "A117 Sta. Luisa",
+    "latitude": -11.953438,
+    "longitude": -77.069687,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A118RPLAP1",
+    "name": "A118 Realplaza Pro 1",
+    "latitude": -11.940995,
+    "longitude": -77.071323,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A119RPLAP2",
+    "name": "A119 Realplaza Pro 2",
+    "latitude": -11.940645,
+    "longitude": -77.071337,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A1201PRO",
+    "name": "A120 1Ra Pro",
+    "latitude": -11.937591,
+    "longitude": -77.072467,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A121HONE",
+    "name": "A121 Proceres C/Hone",
+    "latitude": -11.937738,
+    "longitude": -77.074181,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A122PCORRD",
+    "name": "A122 Proceres C/Cord",
+    "latitude": -11.938939,
+    "longitude": -77.077164,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A123HONRA",
+    "name": "A123 Honradez",
+    "latitude": -11.937943,
+    "longitude": -77.078724,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A124GRICHI",
+    "name": "A124 Grifo Chillón",
+    "latitude": -11.936361,
+    "longitude": -77.081583,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A125PARCHILL",
+    "name": "A125 Pque. Chillón",
+    "latitude": -11.936237,
+    "longitude": -77.083975,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A126LASPISC",
+    "name": "A126 Las Piscinas",
+    "latitude": -11.938009,
+    "longitude": -77.087472,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A127ALB",
+    "name": "A127 Alborada",
+    "latitude": -11.937212,
+    "longitude": -77.089224,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A128FABGAS",
+    "name": "A128 Fábrica Gas",
+    "latitude": -11.936556,
+    "longitude": -77.090193,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A129CUR",
+    "name": "A129 Curva Ense",
+    "latitude": -11.936016,
+    "longitude": -77.092083,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A30COEN",
+    "name": "A130 Comisaría Ense",
+    "latitude": -11.936361,
+    "longitude": -77.094083,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A131BOT",
+    "name": "A131 Botica Ense",
+    "latitude": -11.935278,
+    "longitude": -77.095444,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A132GRI70",
+    "name": "A132 Grifo 70",
+    "latitude": -11.934427,
+    "longitude": -77.0959,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "A133PAENS",
+    "name": "A133 Paradero Ensenada",
+    "latitude": -11.935126,
+    "longitude": -77.096486,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B0PAENS",
+    "name": "B0 Paradero Ensenada",
+    "latitude": -11.93488,
+    "longitude": -77.096633,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B1GRI70",
+    "name": "B1 Grifo 70",
+    "latitude": -11.934456,
+    "longitude": -77.095968,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B2BOTIC",
+    "name": "B2 Botica",
+    "latitude": -11.935126,
+    "longitude": -77.095747,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B3COEN",
+    "name": "B3 Comisaría Ense",
+    "latitude": -11.936339,
+    "longitude": -77.094311,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B4CAUTI",
+    "name": "B4 Cautivo",
+    "latitude": -11.936939,
+    "longitude": -77.093582,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B5ROSE",
+    "name": "B5 Rosedal",
+    "latitude": -11.936643,
+    "longitude": -77.093001,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B6CUR",
+    "name": "B6 Curva",
+    "latitude": -11.93649,
+    "longitude": -77.09165,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B7VIOLE",
+    "name": "B7 Violetas",
+    "latitude": -11.936729,
+    "longitude": -77.090042,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B8ALBO",
+    "name": "B8 Alborada",
+    "latitude": -11.937087,
+    "longitude": -77.089485,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B9PIS",
+    "name": "B9 Las Piscinas",
+    "latitude": -11.938083,
+    "longitude": -77.087389,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B10PACHI",
+    "name": "B10 Pque. Chillón",
+    "latitude": -11.936343,
+    "longitude": -77.083874,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B11GRCHI",
+    "name": "B11 Grifo Chillón",
+    "latitude": -11.936487,
+    "longitude": -77.081995,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B12PMER",
+    "name": "B12 Pje.Mcdo. Cord",
+    "latitude": -11.937147,
+    "longitude": -77.080239,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B13HON",
+    "name": "B13 Honradez",
+    "latitude": -11.937947,
+    "longitude": -77.079085,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B14SECOR",
+    "name": "B14 Semáforo Cord",
+    "latitude": -11.93908,
+    "longitude": -77.077626,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B15PROCO",
+    "name": "B15 Próceres C/Cord",
+    "latitude": -11.939142,
+    "longitude": -77.077046,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B161PRO",
+    "name": "B16 1Ra Pro",
+    "latitude": -11.937864,
+    "longitude": -77.073125,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B17PROSEM",
+    "name": "B17 1Ra Pro Semáforo",
+    "latitude": -11.9378,
+    "longitude": -77.07229,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B18REPRO",
+    "name": "B18 Realplaza Pro",
+    "latitude": -11.939209,
+    "longitude": -77.071769,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B19PTMAR",
+    "name": "B19 Pte. San Martín",
+    "latitude": -11.949191,
+    "longitude": -77.070629,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B20STALUI",
+    "name": "B20 Sta. Luisa",
+    "latitude": -11.952929,
+    "longitude": -77.069982,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B21UCV",
+    "name": "B21 Ucv",
+    "latitude": -11.954553,
+    "longitude": -77.069705,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B22YANBA",
+    "name": "B22 Yanbal",
+    "latitude": -11.956778,
+    "longitude": -77.069353,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B23VISOL",
+    "name": "B23 Villasol",
+    "latitude": -11.959032,
+    "longitude": -77.069006,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B243POST",
+    "name": "B24 3 Postes",
+    "latitude": -11.965514,
+    "longitude": -77.068062,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B25VIINFA",
+    "name": "B25 Villa Infantas",
+    "latitude": -11.969353,
+    "longitude": -77.067496,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B26CASE",
+    "name": "B26 Caseta",
+    "latitude": -11.970896,
+    "longitude": -77.067181,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B27PURIN",
+    "name": "B27 Purina",
+    "latitude": -11.982567,
+    "longitude": -77.06542,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B28IZAG",
+    "name": "B28 Izaguirre",
+    "latitude": -11.989211,
+    "longitude": -77.064654,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B29MEPLA",
+    "name": "B29 Megaplaza",
+    "latitude": -11.994528,
+    "longitude": -77.063694,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B30SENA",
+    "name": "B30 Senati",
+    "latitude": -11.998594,
+    "longitude": -77.062855,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B31PILAS",
+    "name": "B31 Pilas",
+    "latitude": -12.003609,
+    "longitude": -77.062217,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B32PLANOR",
+    "name": "B32 Plaza Norte",
+    "latitude": -12.006408,
+    "longitude": -77.061952,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B33TOVALL",
+    "name": "B33 Tomás Valle",
+    "latitude": -12.008054,
+    "longitude": -77.061705,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B34BRITA",
+    "name": "B34 Britanico",
+    "latitude": -12.014361,
+    "longitude": -77.060389,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B35TRECE",
+    "name": "B35 Trebol Celima",
+    "latitude": -12.015732,
+    "longitude": -77.060175,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B362PALA",
+    "name": "B36 2Da Palao",
+    "latitude": -12.018648,
+    "longitude": -77.059711,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B371PALA",
+    "name": "B37 1Ra Palao",
+    "latitude": -12.021944,
+    "longitude": -77.059306,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B38CAHE",
+    "name": "B38 Cayetano Heredia",
+    "latitude": -12.025858,
+    "longitude": -77.058825,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B39HABI",
+    "name": "B39 Habich",
+    "latitude": -12.03084,
+    "longitude": -77.05684,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B40PCONTR",
+    "name": "B40 Pte. Control",
+    "latitude": -12.033392,
+    "longitude": -77.053646,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B41PPORV",
+    "name": "B41 Pte. Porvenir",
+    "latitude": -12.034653,
+    "longitude": -77.050625,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B42PSTMA",
+    "name": "B42 Pte. Sta.María",
+    "latitude": -12.035651,
+    "longitude": -77.047658,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B43CAQUE",
+    "name": "B43 Caquetá",
+    "latitude": -12.036738,
+    "longitude": -77.043727,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B44CAPUN",
+    "name": "B44 Caquetá Pnta.",
+    "latitude": -12.036862,
+    "longitude": -77.043343,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B45CAST",
+    "name": "B45 Castilla",
+    "latitude": -12.037924,
+    "longitude": -77.039375,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B46TRUJI",
+    "name": "B46 Trujillo",
+    "latitude": -12.041024,
+    "longitude": -77.033977,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B47ACHO",
+    "name": "B47 Acho",
+    "latitude": -12.043277,
+    "longitude": -77.022808,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B48APUN",
+    "name": "B48 Acho Punta",
+    "latitude": -12.043001,
+    "longitude": -77.021939,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B49MFLOR",
+    "name": "B49 Mdo. Las Flores",
+    "latitude": -12.040559,
+    "longitude": -77.016793,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B50PNUE",
+    "name": "B50 Pte. Nuevo",
+    "latitude": -12.030239,
+    "longitude": -77.000469,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B51ATAR",
+    "name": "B51 Atarjea",
+    "latitude": -12.034313,
+    "longitude": -76.990064,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B52TEK",
+    "name": "B52 Tekno",
+    "latitude": -12.042371,
+    "longitude": -76.98683,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B53NOC",
+    "name": "B53 Nocheto",
+    "latitude": -12.044334,
+    "longitude": -76.984808,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B54LOB",
+    "name": "B54 Lobaton",
+    "latitude": -12.045873,
+    "longitude": -76.983056,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B55PER",
+    "name": "B55 Perales",
+    "latitude": -12.047835,
+    "longitude": -76.980856,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B56PAZU",
+    "name": "B56 Pte. Azul",
+    "latitude": -12.050625,
+    "longitude": -76.977671,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B57PLPI",
+    "name": "B57 Pte. Los Pinos",
+    "latitude": -12.054358,
+    "longitude": -76.975346,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B58STANIA",
+    "name": "B58 Sta.Anita Atrás",
+    "latitude": -12.056684,
+    "longitude": -76.974357,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B59STANI",
+    "name": "B59 Sta.Anita",
+    "latitude": -12.057383,
+    "longitude": -76.974081,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B60STARO",
+    "name": "B60 Sta. Rosa",
+    "latitude": -12.063908,
+    "longitude": -76.971551,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B61LPAL",
+    "name": "B61 Las Palmeras",
+    "latitude": -12.07381,
+    "longitude": -76.974402,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B62LQUEC",
+    "name": "B62 Los Quechuas",
+    "latitude": -12.076157,
+    "longitude": -76.975352,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B63JP1",
+    "name": "B63 J.Prado Ini",
+    "latitude": -12.081707,
+    "longitude": -76.979072,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B64JP2",
+    "name": "B64 J.Prado Med",
+    "latitude": -12.082283,
+    "longitude": -76.979725,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B65JPP",
+    "name": "B65 J.Prado Pnta",
+    "latitude": -12.082854,
+    "longitude": -76.980352,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B66PCEN",
+    "name": "B66 Pta. Del Centro",
+    "latitude": -12.093302,
+    "longitude": -76.980817,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B67PEN",
+    "name": "B67 Pentagonito",
+    "latitude": -12.103061,
+    "longitude": -76.979416,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B68PRI1",
+    "name": "B68 Primavera 1",
+    "latitude": -12.107905,
+    "longitude": -76.978747,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B69PRI2",
+    "name": "B69 Primavera 2",
+    "latitude": -12.108763,
+    "longitude": -76.978645,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B70VIVA",
+    "name": "B70 Vivanco",
+    "latitude": -12.119391,
+    "longitude": -76.977344,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B71PEDA",
+    "name": "B71 Pedagógico",
+    "latitude": -12.122615,
+    "longitude": -76.977247,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B72PROS",
+    "name": "B72 Prosegur",
+    "latitude": -12.127128,
+    "longitude": -76.977112,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B73BEN0",
+    "name": "B73 Benavides 0",
+    "latitude": -12.130582,
+    "longitude": -76.978162,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B74BEN",
+    "name": "B74 Benavides",
+    "latitude": -12.131407,
+    "longitude": -76.978489,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B75RIPA",
+    "name": "B75 Ricardo Palma",
+    "latitude": -12.134696,
+    "longitude": -76.979761,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B76FLOR",
+    "name": "B76 Flores",
+    "latitude": -12.140854,
+    "longitude": -76.981272,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B77TOATO",
+    "name": "B77 Tottus Atocongo",
+    "latitude": -12.145556,
+    "longitude": -76.982109,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B78PTAT",
+    "name": "B78 Pte. Atocongo",
+    "latitude": -12.149574,
+    "longitude": -76.983402,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B79ATO",
+    "name": "B79 Atocongo",
+    "latitude": -12.150519,
+    "longitude": -76.981013,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B80AATP",
+    "name": "B80 Estación Atocongo",
+    "latitude": -12.150904,
+    "longitude": -76.980152,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B81CISTA",
+    "name": "B81 Cinestar",
+    "latitude": -12.152194,
+    "longitude": -76.976747,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B82POZ",
+    "name": "B82 Pozo",
+    "latitude": -12.152748,
+    "longitude": -76.975467,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B83CIU",
+    "name": "B83 Ciudad",
+    "latitude": -12.154084,
+    "longitude": -76.972249,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B84SSNJ",
+    "name": "B84 Sedapal Sn Juan",
+    "latitude": -12.155531,
+    "longitude": -76.96864,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B85ESNJ",
+    "name": "B85 Estación Sn Juan",
+    "latitude": -12.156742,
+    "longitude": -76.965674,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B86PBLA",
+    "name": "B86 Pte.Blanco",
+    "latitude": -12.158105,
+    "longitude": -76.962292,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B87MAUXI",
+    "name": "B87 Ma. Auxiliadora",
+    "latitude": -12.159378,
+    "longitude": -76.959099,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B88EMAUX",
+    "name": "B88 Estación Ma.Aux",
+    "latitude": -12.160202,
+    "longitude": -76.95736,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B89PJAR",
+    "name": "B89 Pte. Jardin",
+    "latitude": -12.162785,
+    "longitude": -76.955228,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B90VJA",
+    "name": "B90 Villa Jardin",
+    "latitude": -12.164297,
+    "longitude": -76.954041,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B91ELEK",
+    "name": "B91 Elektra",
+    "latitude": -12.166778,
+    "longitude": -76.952139,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B92EVMT",
+    "name": "B92 Estación Vmt",
+    "latitude": -12.168569,
+    "longitude": -76.950939,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B93PESQ",
+    "name": "B93 Pesquero",
+    "latitude": -12.172541,
+    "longitude": -76.9486,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B94TPEVMT",
+    "name": "B94 Termnal Pquero",
+    "latitude": -12.173499,
+    "longitude": -76.948022,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B9530PES",
+    "name": "B95 30 De Pesquero",
+    "latitude": -12.17477,
+    "longitude": -76.947087,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B96ICA",
+    "name": "B96 Ícaros",
+    "latitude": -12.176267,
+    "longitude": -76.946151,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B97PVMT",
+    "name": "B97 Posta Vmt",
+    "latitude": -12.177973,
+    "longitude": -76.945129,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B98CNES",
+    "name": "B98 Curva Esperanza",
+    "latitude": -12.180242,
+    "longitude": -76.943823,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B99RPVMT",
+    "name": "B99 Realplaza Vmt",
+    "latitude": -12.18072,
+    "longitude": -76.943543,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B100EVES",
+    "name": "B100 Entrada V.E.S.",
+    "latitude": -12.182372,
+    "longitude": -76.942483,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B101SEVI",
+    "name": "B101 Sedapal Villa",
+    "latitude": -12.187481,
+    "longitude": -76.945625,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B102TEL",
+    "name": "B102 Teléfonos",
+    "latitude": -12.190407,
+    "longitude": -76.944499,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B1031MAY",
+    "name": "B103 1Ro. Mayo",
+    "latitude": -12.191471,
+    "longitude": -76.946305,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B104PARA",
+    "name": "B104 Paradita",
+    "latitude": -12.192028,
+    "longitude": -76.946306,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B105PARR",
+    "name": "B105 Parroquia",
+    "latitude": -12.193228,
+    "longitude": -76.945583,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B106LANG",
+    "name": "B106 Los Ángeles",
+    "latitude": -12.19649,
+    "longitude": -76.943649,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B107AVSOL",
+    "name": "B107 Av. El Sol",
+    "latitude": -12.198917,
+    "longitude": -76.942167,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B108BODI",
+    "name": "B108 Botica Diana",
+    "latitude": -12.20175,
+    "longitude": -76.940472,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B109APER",
+    "name": "B109 Arriba Perú",
+    "latitude": -12.204179,
+    "longitude": -76.938996,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B110VELA",
+    "name": "B110 Velazco",
+    "latitude": -12.206585,
+    "longitude": -76.937563,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B111CUAV",
+    "name": "B111 Cuaves",
+    "latitude": -12.207114,
+    "longitude": -76.937246,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B112QUI",
+    "name": "B112 Quince",
+    "latitude": -12.20929,
+    "longitude": -76.935935,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B113VALL",
+    "name": "B113 Vallejo",
+    "latitude": -12.211722,
+    "longitude": -76.934472,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B114MEVA",
+    "name": "B114 Mdo.Vallejo",
+    "latitude": -12.212197,
+    "longitude": -76.934178,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B115BOL",
+    "name": "B115 Bolívar",
+    "latitude": -12.214389,
+    "longitude": -76.932889,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B1163OC",
+    "name": "B116 3 De Octubre",
+    "latitude": -12.2168,
+    "longitude": -76.931439,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B117MARI",
+    "name": "B117 Mariátegui",
+    "latitude": -12.21918,
+    "longitude": -76.930012,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B118CRSE",
+    "name": "B118 Separadora Ind",
+    "latitude": -12.218427,
+    "longitude": -76.927373,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B119FESE",
+    "name": "B119 Ferretería Sep.",
+    "latitude": -12.220168,
+    "longitude": -76.9261,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B122200MI",
+    "name": "B122 200 Millas",
+    "latitude": -12.225405,
+    "longitude": -76.92298,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B12077",
+    "name": "B120 77",
+    "latitude": -12.221891,
+    "longitude": -76.925068,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B121ENMA",
+    "name": "B121 Enmanuel",
+    "latitude": -12.223244,
+    "longitude": -76.92427,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B124CUB",
+    "name": "B124 Cubanos",
+    "latitude": -12.229417,
+    "longitude": -76.920556,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B123PSUIZ",
+    "name": "B123 Pje. Suizo",
+    "latitude": -12.227634,
+    "longitude": -76.921644,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B125PMERS",
+    "name": "B125 Pje.Mercado Sep",
+    "latitude": -12.231306,
+    "longitude": -76.919389,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B126OVCHA",
+    "name": "B126 Ov. Chama",
+    "latitude": -12.232999,
+    "longitude": -76.918434,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B127CUZCO",
+    "name": "B127 Cuzco",
+    "latitude": -12.234583,
+    "longitude": -76.917472,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B128POSEP",
+    "name": "B128 Pollería Sep.",
+    "latitude": -12.236222,
+    "longitude": -76.9165,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B129BOSEP",
+    "name": "B129 Botica Sep.",
+    "latitude": -12.239054,
+    "longitude": -76.914822,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B130R29",
+    "name": "B130 R29",
+    "latitude": -12.240423,
+    "longitude": -76.913835,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B131OVCHE",
+    "name": "B131 Ov. Chepen",
+    "latitude": -12.240111,
+    "longitude": -76.912722,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B132GRICHE",
+    "name": "B132 Grifo Chepen",
+    "latitude": -12.238883,
+    "longitude": -76.912426,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B133CHIVES",
+    "name": "B133 Los Chinos",
+    "latitude": -12.235361,
+    "longitude": -76.911639,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "B134PAVES",
+    "name": "B134 Paradero V.E.S.",
+    "latitude": -12.2351,
+    "longitude": -76.912202,
+    "lines": [
+      "R-1802"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone",
+    "name": "Tupac Amaru",
+    "latitude": -11.976654,
+    "longitude": -77.060559,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-2",
+    "name": "Palmeras",
+    "latitude": -11.978341,
+    "longitude": -77.071849,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-3",
+    "name": "Universitaria",
+    "latitude": -11.978058,
+    "longitude": -77.076326,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-4",
+    "name": "Ov. Huandoy",
+    "latitude": -11.976634,
+    "longitude": -77.082632,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-5",
+    "name": "Canta Callao",
+    "latitude": -11.977572,
+    "longitude": -77.092901,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-6",
+    "name": "Los Olivos",
+    "latitude": -11.983422,
+    "longitude": -77.09943,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-7",
+    "name": "Dominicos",
+    "latitude": -11.990242,
+    "longitude": -77.107031,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-8",
+    "name": "Bertello",
+    "latitude": -11.996155,
+    "longitude": -77.112416,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-9",
+    "name": "Aduanas",
+    "latitude": -12.024508,
+    "longitude": -77.105164,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-10",
+    "name": "Monark",
+    "latitude": -12.032718,
+    "longitude": -77.100766,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-11",
+    "name": "Aeropuerto",
+    "latitude": -12.032919,
+    "longitude": -77.113787,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-12",
+    "name": "Aeropuerto - Embarque",
+    "latitude": -12.03304,
+    "longitude": -77.114861,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-13",
+    "name": "Quilca",
+    "latitude": -12.038589,
+    "longitude": -77.099036,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-14",
+    "name": "Aduanas",
+    "latitude": -12.023465,
+    "longitude": -77.105257,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-15",
+    "name": "Bertello",
+    "latitude": -11.997272,
+    "longitude": -77.112977,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-16",
+    "name": "Dominicos",
+    "latitude": -11.991311,
+    "longitude": -77.10734,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-17",
+    "name": "Los Olivos",
+    "latitude": -11.9842,
+    "longitude": -77.09938,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-18",
+    "name": "Ov. Canta Callao",
+    "latitude": -11.974469,
+    "longitude": -77.088262,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-19",
+    "name": "Ov. Huandoy",
+    "latitude": -11.976584,
+    "longitude": -77.083807,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-20",
+    "name": "Universitaria",
+    "latitude": -11.977916,
+    "longitude": -77.077999,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-21",
+    "name": "Palmeras",
+    "latitude": -11.978538,
+    "longitude": -77.071855,
+    "lines": [
+      "R-1435XS"
+    ]
+  },
+  {
+    "id": "R-1435XS_SNone-22",
+    "name": "Tupac Amaru",
+    "latitude": -11.976809,
+    "longitude": -77.060628,
+    "lines": [
+      "R-1435XS"
+    ]
+  }
+]

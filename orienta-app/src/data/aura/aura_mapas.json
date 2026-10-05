@@ -1,0 +1,199 @@
+{
+  "generado": "2026-09-30T23:10:05.406229Z",
+  "proyecto": "AURA — geolocalización outdoor + indoor",
+  "centros": [
+    {
+      "id": "ct_c3b9d35e877a",
+      "nombre": "ESTACIÓN PARQUE DEL TRABAJO",
+      "geolocalizacion_outdoor": {
+        "lat": -12.029625,
+        "lng": -77.04428666666666,
+        "accuracy_m": 4.699999809265137
+      },
+      "zonas": [],
+      "createdAt": "2026-09-19T20:15:27.391933Z"
+    },
+    {
+      "id": "ct_44f55aff38da",
+      "nombre": "ESTACIÓN CAQUETÁ",
+      "geolocalizacion_outdoor": {
+        "lat": -12.035271666666665,
+        "lng": -77.04383666666666,
+        "accuracy_m": 5.900000095367432
+      },
+      "zonas": [],
+      "createdAt": "2026-09-19T20:16:59.923435Z"
+    },
+    {
+      "id": "ct_3ce16f646e86",
+      "nombre": "ESTACIÓN 2 DE MAYO",
+      "geolocalizacion_outdoor": {
+        "lat": -12.101647897836903,
+        "lng": -77.02928555817627,
+        "accuracy_m": 3.950000047683716
+      },
+      "zonas": [],
+      "createdAt": "2026-09-19T20:19:41.573448Z"
+    },
+    {
+      "id": "ct_0a0b3bb1e1d5",
+      "nombre": "estación españa",
+      "geolocalizacion_outdoor": {
+        "lat": -12.056185000000001,
+        "lng": -77.04234333333333,
+        "accuracy_m": 8.5
+      },
+      "zonas": [],
+      "createdAt": "2026-09-19T20:23:29.003140Z"
+    },
+    {
+      "id": "ct_de62856626b3",
+      "nombre": "Estación central",
+      "geolocalizacion_outdoor": {
+        "lat": -12.057938333333334,
+        "lng": -77.04017666666667,
+        "accuracy_m": 11.5
+      },
+      "zonas": [],
+      "createdAt": "2026-09-19T20:25:03.933957Z"
+    },
+    {
+      "id": "ct_2e327e2c5709",
+      "nombre": "Estación UNI",
+      "geolocalizacion_outdoor": {
+        "lat": -12.023762322550954,
+        "lng": -77.049559566381,
+        "accuracy_m": 2.8375752134422134
+      },
+      "zonas": [
+        {
+          "id": "zn_be9ad4334aac",
+          "nombre": "inicio de la estación",
+          "origen": {
+            "lat": -12.023733333333332,
+            "lng": -77.04937,
+            "accuracy_m": 4.900000095367432
+          },
+          "puntos": [
+            {
+              "id": "pt_2cd999b7a8bd",
+              "nombre": "Entrada de la estación",
+              "tipo": "origen",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:54:05.662420Z"
+            },
+            {
+              "id": "pt_6f301ea0a1cb",
+              "nombre": "Embarque norte 3 (línea 5 y 8)",
+              "tipo": "destino",
+              "x": 9.674643412078861,
+              "y": 5.202021758523396,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:54:55.819405Z"
+            },
+            {
+              "id": "pt_4231dc5af819",
+              "nombre": "Embarque sur 1 (Línea A)",
+              "tipo": "destino",
+              "x": 15.528114957747366,
+              "y": -8.761184099641383,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:55:41.022845Z"
+            },
+            {
+              "id": "pt_92f1d1372220",
+              "nombre": "Embarque Norte 2 (Línea B)",
+              "tipo": "destino",
+              "x": 23.378466370850962,
+              "y": -24.79020061927033,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:56:20.657985Z"
+            },
+            {
+              "id": "pt_9afae4612f3c",
+              "nombre": "Embarque Sur 2(Línea B)",
+              "tipo": "destino",
+              "x": 23.838409377604982,
+              "y": -38.15097921621389,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:57:04.413361Z"
+            },
+            {
+              "id": "pt_64ba9932fc92",
+              "nombre": "Embarque Norte 1 (Línea A)",
+              "tipo": "destino",
+              "x": 37.614689362289354,
+              "y": -42.66868473161572,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:57:43.452187Z"
+            },
+            {
+              "id": "pt_d6ecdd16c3d7",
+              "nombre": "Embarque sur 3 (5 8 9)",
+              "tipo": "destino",
+              "x": 35.881923618837774,
+              "y": -46.74815317750168,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:58:24.031336Z"
+            }
+          ],
+          "conexiones": [
+            {
+              "id": "cx_inf_01",
+              "puntoAId": "pt_2cd999b7a8bd",
+              "puntoBId": "pt_6f301ea0a1cb",
+              "distancia": 10.985,
+              "createdAt": "2026-09-30T22:54:55.819405Z"
+            },
+            {
+              "id": "cx_inf_02",
+              "puntoAId": "pt_6f301ea0a1cb",
+              "puntoBId": "pt_4231dc5af819",
+              "distancia": 15.14,
+              "createdAt": "2026-09-30T22:55:41.022845Z"
+            },
+            {
+              "id": "cx_inf_03",
+              "puntoAId": "pt_4231dc5af819",
+              "puntoBId": "pt_92f1d1372220",
+              "distancia": 17.848,
+              "createdAt": "2026-09-30T22:56:20.657985Z"
+            },
+            {
+              "id": "cx_inf_04",
+              "puntoAId": "pt_92f1d1372220",
+              "puntoBId": "pt_9afae4612f3c",
+              "distancia": 13.369,
+              "createdAt": "2026-09-30T22:57:04.413361Z"
+            },
+            {
+              "id": "cx_inf_05",
+              "puntoAId": "pt_9afae4612f3c",
+              "puntoBId": "pt_64ba9932fc92",
+              "distancia": 14.498,
+              "createdAt": "2026-09-30T22:57:43.452187Z"
+            },
+            {
+              "id": "cx_inf_06",
+              "puntoAId": "pt_64ba9932fc92",
+              "puntoBId": "pt_d6ecdd16c3d7",
+              "distancia": 4.432,
+              "createdAt": "2026-09-30T22:58:24.031336Z"
+            }
+          ],
+          "createdAt": "2026-09-30T22:53:36.541798Z"
+        }
+      ],
+      "createdAt": "2026-09-30T22:53:05.736492Z"
+    }
+  ]
+}

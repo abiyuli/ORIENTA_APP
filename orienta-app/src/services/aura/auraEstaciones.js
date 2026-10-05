@@ -1,0 +1,92 @@
+// Relaciona una estación del Metropolitano con su mapa interior AURA (si ya se
+// grabó con la app de mapeo) y elige a qué andén guiar según el sentido.
+
+import { normalizar, distanciaMetros, estacionPorId } from '../routing/RoutePlanner';
+
+const RADIO_M = 300;
+const VACIAS = new Set(['estacion', 'terminal', 'metropolitano', 'ejemplo', 'de', 'del', 'la', 'el', 'y']);
+const claves = (t) => normalizar(t).split(' ').filter((p) => p && !VACIAS.has(p));
+
+/** Centro AURA de la estación: por coordenada (≤300 m) o, si no hay, por nombre. */
+export const buscarCentro = (opciones, station) => {
+  const centros = opciones?.centros ?? [];
+  if (!station || !centros.length) return null;
+  const est = estacionPorId(station.id) ?? station;
+
+  if (est.lat != null && est.lng != null) {
+    const cerca = centros
+      .filter((c) => c.lat != null && c.lng != null)
+      .map((c) => ({ c, d: distanciaMetros(est.lat, est.lng, c.lat, c.lng) }))
+      .filter((x) => x.d <= RADIO_M)
+      .sort((a, b) => a.d - b.d);
+    if (cerca.length) return cerca[0].c;
+  }
+
+  const buscadas = claves(est.name ?? station.name);
+  if (!buscadas.length) return null;
+  return centros.find((c) => {
+    const palabras = new Set(claves(c.nombre));
+    return buscadas.every((p) => palabras.has(p));
+  }) ?? null;
+};
+
+/**
+ * Líneas que atiende un punto de embarque, leídas de su nombre:
+ *   "Embarque sur 1 (Línea A)"       → ['A']
+ *   "Embarque norte 3 (línea 5 y 8)" → ['5', '8']
+ *   "Embarque sur 3 (5 8 9)"         → ['5', '8', '9']
+ * Lo que va antes del paréntesis ("sur 1") es el número del embarque, no una línea.
+ */
+export const lineasDeEmbarque = (nombre = '') => {
+  const m = /\(([^)]*)\)/.exec(nombre);
+  if (!m) return [];
+  return (m[1].match(/\b([A-D]|\d{1,2})\b/gi) ?? []).map((t) => t.toUpperCase());
+};
+
+/** "Regular A" → 'A', "Expreso 9" → '9', "Expreso 13 + Expreso 1" → '13' (primer tramo). */
+export const lineaDeRuta = (ruta) => {
+  const nombre = String(ruta?.name ?? '').split('+')[0].trim();
+  const reg = /^regular\s+([A-D])$/i.exec(nombre);
+  if (reg) return reg[1].toUpperCase();
+  const exp = /^expreso\s+(\d{1,2})$/i.exec(nombre);
+  if (exp) return exp[1];
+  return null;
+};
+
+const esEmbarque = (p) =>
+  p.tipo === 'destino' || /\b(anden|embarque)\b/.test(normalizar(p.nombre));
+
+/**
+ * Plan de guía interior: desde la entrada hasta el punto de embarque que
+ * corresponde a la LÍNEA y al SENTIDO del viaje.
+ * Prioridad: sentido + línea > solo línea > solo sentido > cualquier embarque.
+ * ("Embarque norte" = donde se toman los buses que van hacia el norte.)
+ * @param sentido 'Norte a Sur' | 'Sur a Norte'
+ * @param ruta    objeto route de la navegación (para saber la línea)
+ * @returns {{centroId, zonaId, origenId, destinoId, anden}|null}
+ */
+export const planAnden = (opciones, station, sentido, ruta = null) => {
+  const centro = buscarCentro(opciones, station);
+  if (!centro) return null;
+  const buscado = sentido === 'Sur a Norte' ? 'norte' : 'sur';
+  const linea = lineaDeRuta(ruta);
+  for (const zona of centro.zonas ?? []) {
+    const puntos = zona.puntos ?? [];
+    const entrada =
+      puntos.find((p) => p.tipo === 'origen') ??
+      puntos.find((p) => p.tipo === 'entrada') ??
+      puntos.find((p) => /entrada|ingreso/.test(normalizar(p.nombre)));
+    const andenes = puntos.filter(esEmbarque);
+    const vaAl = (p) => normalizar(p.nombre).split(' ').includes(buscado);
+    const sirve = (p) => linea != null && lineasDeEmbarque(p.nombre).includes(linea);
+    const anden =
+      andenes.find((p) => vaAl(p) && sirve(p)) ??
+      andenes.find(sirve) ??
+      andenes.find(vaAl) ??
+      andenes[0];
+    if (entrada && anden) {
+      return { centroId: centro.id, zonaId: zona.id, origenId: entrada.id, destinoId: anden.id, anden };
+    }
+  }
+  return null;
+};

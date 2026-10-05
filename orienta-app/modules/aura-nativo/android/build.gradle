@@ -1,0 +1,77 @@
+// Puente nativo de ORIENTA con la librería aura-algoritmo.
+//
+// En vez de enlazar los proyectos Gradle de aura-algoritmo (que fijan sus
+// propias versiones de AGP y Kotlin, distintas a las de Expo), se compilan sus
+// FUENTES aquí dentro, con el Kotlin de la app. Así el código del algoritmo se
+// mantiene en un solo lugar (../aura-algoritmo) y cualquier cambio del equipo
+// de backend entra solo en el siguiente build.
+
+buildscript {
+  def kv = rootProject.ext.has("kotlinVersion") ? rootProject.ext.get("kotlinVersion") : "2.1.20"
+  repositories {
+    mavenCentral()
+  }
+  dependencies {
+    // El contrato del algoritmo usa @Serializable: hace falta el plugin del
+    // compilador, en la MISMA versión de Kotlin que usa la app.
+    classpath("org.jetbrains.kotlin:kotlin-serialization:${kv}")
+  }
+}
+
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+apply plugin: 'kotlinx-serialization'
+
+group = 'pe.pucp.aura'
+version = '0.1.0'
+
+// ---- Dónde está aura-algoritmo ----
+// Se puede fijar con la propiedad Gradle `auraAlgoritmoDir`
+// (android/gradle.properties o -PauraAlgoritmoDir=...). Si no, se busca junto
+// a orienta-app, con o sin la carpeta anidada que deja el .zip.
+def auraDir = null
+if (project.hasProperty("auraAlgoritmoDir")) {
+  auraDir = file(project.property("auraAlgoritmoDir"))
+} else {
+  auraDir = [
+    file("../../../../aura-algoritmo/aura-algoritmo"),
+    file("../../../../aura-algoritmo"),
+    file("../../../aura-algoritmo/aura-algoritmo"),
+    file("../../../aura-algoritmo"),
+  ].find { new File(it, "nucleo/src/main/kotlin").exists() }
+}
+if (auraDir == null || !new File(auraDir, "nucleo/src/main/kotlin").exists()) {
+  throw new GradleException(
+    "aura-nativo: no encuentro aura-algoritmo. Ponlo junto a orienta-app " +
+    "(AURA_BIODISI/aura-algoritmo) o define auraAlgoritmoDir en android/gradle.properties."
+  )
+}
+logger.lifecycle("aura-nativo: usando aura-algoritmo en ${auraDir}")
+
+android {
+  namespace "expo.modules.auranativo"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+    // El servicio de trayecto usa NotificationChannel (API 26).
+    minSdkVersion 26
+  }
+  sourceSets {
+    main {
+      java.srcDirs += [
+        new File(auraDir, "nucleo/src/main/kotlin"),
+        new File(auraDir, "android/src/main/kotlin"),
+      ]
+    }
+  }
+}
+
+dependencies {
+  // 1.8.x es la última serie compatible con Kotlin 2.1 (el de RN 0.86 / Expo 57).
+  // aura-algoritmo pide 1.9.0 pero no usa nada nuevo de esa versión.
+  implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1"
+  // Corrutinas y androidx.core ya vienen de expo-modules-core.
+}

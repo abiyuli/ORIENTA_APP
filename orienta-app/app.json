@@ -1,0 +1,108 @@
+{
+  "expo": {
+    "name": "ORIENTA",
+    "slug": "orienta-app",
+    "version": "1.0.0",
+    "scheme": "orienta",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+
+    "icon": "./assets/icon.png",
+
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0055BB"
+    },
+
+    "assetBundlePatterns": ["**/*"],
+
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.orienta.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "ORIENTA necesita tu ubicación para sugerir la estación más cercana.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "ORIENTA necesita ubicación en segundo plano para guiarte durante todo el viaje.",
+        "NSLocationAlwaysUsageDescription": "ORIENTA necesita ubicación en segundo plano para continuar guiándote cuando la pantalla está apagada.",
+        "NSBluetoothAlwaysUsageDescription": "ORIENTA necesita Bluetooth para conectar con tu dispositivo de audio ORIENTA y reproducir las indicaciones.",
+        "NSBluetoothPeripheralUsageDescription": "ORIENTA necesita Bluetooth para conectar con tu dispositivo de audio ORIENTA.",
+        "NSMicrophoneUsageDescription": "ORIENTA puede usar el micrófono para comandos de voz durante la navegación.",
+        "UIBackgroundModes": ["bluetooth-central", "bluetooth-peripheral", "location"]
+      }
+    },
+
+    "android": {
+      "package": "com.orienta.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0055BB"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_CONNECT",
+        "BLUETOOTH_SCAN",
+        "BLUETOOTH_ADVERTISE",
+        "VIBRATE",
+        "ACTIVITY_RECOGNITION",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+
+    "web": {
+      "favicon": "./assets/icon.png",
+      "bundler": "metro"
+    },
+
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "ORIENTA necesita tu ubicación para sugerir la estación más cercana.",
+          "locationAlwaysAndWhenInUsePermission": "ORIENTA necesita ubicación en segundo plano para guiarte durante el viaje.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": true,
+          "modes": ["peripheral", "central"],
+          "bluetoothAlwaysPermission": "ORIENTA necesita acceso al Bluetooth para conectar con tu dispositivo de audio y reproducir las indicaciones de navegación."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26,
+            "targetSdkVersion": 36,
+            "compileSdkVersion": 36,
+            "newArchEnabled": true
+          },
+          "ios": {
+            "deploymentTarget": "16.4",
+            "newArchEnabled": true
+          }
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0055BB",
+          "image": "./assets/splash.png",
+          "imageWidth": 200
+        }
+      ],
+      "expo-status-bar"
+    ]
+  }
+}

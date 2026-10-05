@@ -1,0 +1,7 @@
+{
+  "name": "aura-nativo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Puente nativo (Expo Module) entre ORIENTA y la librería aura-algoritmo (geolocalización indoor/outdoor).",
+  "main": "index.js"
+}

@@ -1,0 +1,189 @@
+{
+  "generado": "2026-09-26T15:00:00Z",
+  "proyecto": "AURA — geolocalización outdoor + indoor",
+  "centros": [
+    {
+      "id": "ct_uni",
+      "nombre": "Estación Metropolitano UNI (EJEMPLO)",
+      "geolocalizacion_outdoor": {
+        "lat": -12.0246,
+        "lng": -77.0497,
+        "accuracy_m": 6.5
+      },
+      "zonas": [
+        {
+          "id": "zn_ingreso",
+          "nombre": "Ingreso y andenes",
+          "origen": {
+            "lat": -12.0246,
+            "lng": -77.0497,
+            "accuracy_m": 9.0
+          },
+          "puntos": [
+            {
+              "id": "pt_entrada",
+              "nombre": "Entrada principal",
+              "tipo": "origen",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "pt_boleteria",
+              "nombre": "Boletería",
+              "tipo": "servicio",
+              "x": 0.0,
+              "y": 12.0,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "pt_torniq",
+              "nombre": "Torniquetes",
+              "tipo": "referencia",
+              "x": 0.0,
+              "y": 20.0,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "pt_pasillo",
+              "nombre": "Pasillo central",
+              "tipo": "referencia",
+              "x": 10.0,
+              "y": 20.0,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "pt_banos",
+              "nombre": "Baños",
+              "tipo": "servicio",
+              "x": 10.0,
+              "y": 28.0,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "pt_esc_pie",
+              "nombre": "Pie de la escalera",
+              "tipo": "referencia",
+              "x": 22.0,
+              "y": 20.0,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "pt_esc_top",
+              "nombre": "Llegada de la escalera",
+              "tipo": "referencia",
+              "x": 22.0,
+              "y": 26.0,
+              "z": 4.2,
+              "nivel": 1,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "pt_anden_n",
+              "nombre": "Andén dirección norte",
+              "tipo": "destino",
+              "x": 22.0,
+              "y": 40.0,
+              "z": 4.2,
+              "nivel": 1,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "pt_anden_s",
+              "nombre": "Andén dirección sur",
+              "tipo": "destino",
+              "x": 22.0,
+              "y": 12.0,
+              "z": 4.2,
+              "nivel": 1,
+              "createdAt": "2026-09-26T15:00:00Z"
+            }
+          ],
+          "conexiones": [
+            {
+              "id": "cx_01",
+              "puntoAId": "pt_entrada",
+              "puntoBId": "pt_boleteria",
+              "distancia": 12.0,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "cx_02",
+              "puntoAId": "pt_boleteria",
+              "puntoBId": "pt_torniq",
+              "distancia": 8.0,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "cx_03",
+              "puntoAId": "pt_torniq",
+              "puntoBId": "pt_pasillo",
+              "distancia": 10.0,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "cx_04",
+              "puntoAId": "pt_pasillo",
+              "puntoBId": "pt_banos",
+              "distancia": 8.0,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "cx_05",
+              "puntoAId": "pt_pasillo",
+              "puntoBId": "pt_esc_pie",
+              "distancia": 12.0,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "cx_06",
+              "puntoAId": "pt_esc_pie",
+              "puntoBId": "pt_esc_top",
+              "distancia": 7.324,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "cx_07",
+              "puntoAId": "pt_esc_top",
+              "puntoBId": "pt_anden_n",
+              "distancia": 14.0,
+              "createdAt": "2026-09-26T15:00:00Z"
+            },
+            {
+              "id": "cx_08",
+              "puntoAId": "pt_esc_top",
+              "puntoBId": "pt_anden_s",
+              "distancia": 14.0,
+              "createdAt": "2026-09-26T15:00:00Z"
+            }
+          ],
+          "createdAt": "2026-09-26T15:00:00Z"
+        }
+      ],
+      "createdAt": "2026-09-26T15:00:00Z"
+    },
+    {
+      "id": "ct_central",
+      "nombre": "Estación Central (EJEMPLO, sólo coordenada exterior)",
+      "geolocalizacion_outdoor": {
+        "lat": -12.0621,
+        "lng": -77.0365,
+        "accuracy_m": 7.0
+      },
+      "zonas": [],
+      "createdAt": "2026-09-26T15:00:00Z"
+    }
+  ]
+}

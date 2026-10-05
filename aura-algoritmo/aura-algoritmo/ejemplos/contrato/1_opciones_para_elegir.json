@@ -1,0 +1,117 @@
+{
+  "centros": [
+    {
+      "id": "ct_uni",
+      "nombre": "Estación Metropolitano UNI (EJEMPLO)",
+      "lat": -12.0246,
+      "lng": -77.0497,
+      "precisionM": 6.5,
+      "zonas": [
+        {
+          "id": "zn_ingreso",
+          "nombre": "Ingreso y andenes",
+          "puntos": [
+            {
+              "id": "pt_entrada",
+              "nombre": "Entrada principal",
+              "tipo": "origen",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "nivel": 0,
+              "virtual": false
+            },
+            {
+              "id": "pt_boleteria",
+              "nombre": "Boletería",
+              "tipo": "servicio",
+              "x": 0.0,
+              "y": 12.0,
+              "z": 0.0,
+              "nivel": 0,
+              "virtual": false
+            },
+            {
+              "id": "pt_torniq",
+              "nombre": "Torniquetes",
+              "tipo": "referencia",
+              "x": 0.0,
+              "y": 20.0,
+              "z": 0.0,
+              "nivel": 0,
+              "virtual": false
+            },
+            {
+              "id": "pt_pasillo",
+              "nombre": "Pasillo central",
+              "tipo": "referencia",
+              "x": 10.0,
+              "y": 20.0,
+              "z": 0.0,
+              "nivel": 0,
+              "virtual": false
+            },
+            {
+              "id": "pt_banos",
+              "nombre": "Baños",
+              "tipo": "servicio",
+              "x": 10.0,
+              "y": 28.0,
+              "z": 0.0,
+              "nivel": 0,
+              "virtual": false
+            },
+            {
+              "id": "pt_esc_pie",
+              "nombre": "Pie de la escalera",
+              "tipo": "referencia",
+              "x": 22.0,
+              "y": 20.0,
+              "z": 0.0,
+              "nivel": 0,
+              "virtual": false
+            },
+            {
+              "id": "pt_esc_top",
+              "nombre": "Llegada de la escalera",
+              "tipo": "referencia",
+              "x": 22.0,
+              "y": 26.0,
+              "z": 4.2,
+              "nivel": 1,
+              "virtual": false
+            },
+            {
+              "id": "pt_anden_n",
+              "nombre": "Andén dirección norte",
+              "tipo": "destino",
+              "x": 22.0,
+              "y": 40.0,
+              "z": 4.2,
+              "nivel": 1,
+              "virtual": false
+            },
+            {
+              "id": "pt_anden_s",
+              "nombre": "Andén dirección sur",
+              "tipo": "destino",
+              "x": 22.0,
+              "y": 12.0,
+              "z": 4.2,
+              "nivel": 1,
+              "virtual": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct_central",
+      "nombre": "Estación Central (EJEMPLO, sólo coordenada exterior)",
+      "lat": -12.0621,
+      "lng": -77.0365,
+      "precisionM": 7.0,
+      "zonas": []
+    }
+  ]
+}

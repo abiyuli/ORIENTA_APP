@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copia del manifiesto de aura-algoritmo/android: como aquí se compilan sus
+  fuentes (no la librería), su manifiesto no se fusiona solo. El servicio va
+  con el nombre completo porque el namespace de este módulo es otro.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="true" />
+    <uses-feature android:name="android.hardware.sensor.gyroscope" android:required="true" />
+    <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.barometer" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.stepdetector" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <application>
+        <service
+            android:name="pe.pucp.aura.algoritmo.android.sensores.ServicioTrayecto"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+        <!-- ORIENTA: viaje en bus con la pantalla apagada (GpsContinuo). -->
+        <service
+            android:name="expo.modules.auranativo.ServicioNavegacion"
+            android:exported="false"
+            android:stopWithTask="true"
+            android:foregroundServiceType="location" />
+    </application>
+
+</manifest>

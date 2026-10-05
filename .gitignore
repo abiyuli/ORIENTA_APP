@@ -1,0 +1,64 @@
+# ── ORIENTA — qué NO se sube a GitHub ─────────────────────────────────────────
+
+# Claves y secretos (NUNCA al repositorio)
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+!orienta-app/android/app/debug.keystore
+*.p8
+*.p12
+*.pem
+*.key
+keystore.properties
+local.properties
+
+# Dependencias (se reinstalan con npm install / pip install)
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Compilaciones y cachés
+build/
+.gradle/
+.kotlin/
+.cxx/
+.expo/
+dist/
+web-build/
+*.hprof
+*.jsbundle
+
+# APKs y registros de compilación (se comparten aparte, no en el código)
+*.apk
+*.aab
+registro-*.txt
+
+# Copias de respaldo que deja Claude al editar (archivo.antes, archivo.antes-xyz)
+*.antes
+*.antes-*
+*.antes2
+
+# Repositorio aparte (copia de trufi-association/gtfs-lima, lo trabaja Leonardo)
+gtfs-lima/
+
+# OCR: modelos pesados y fotos de prueba (ver vision-ocr/README.md)
+vision-ocr/modelos/*
+!vision-ocr/modelos/README.md
+vision-ocr/fotos/*
+!vision-ocr/fotos/README.md
+
+# Editores, sistema y configuraciones personales
+.claude/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.orig.*
