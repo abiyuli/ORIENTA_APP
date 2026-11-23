@@ -18,55 +18,12 @@ import { StorageService } from '../services/storage/StorageService';
 import TripListItem from '../components/history/TripListItem';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import { COLORS, SPACING, TYPOGRAPHY, BORDER_RADIUS } from '../utils/constants';
+import { FEATURES } from '../config/appConfig';
+import { viajesSimulados } from '../data/historialSimulado';
 
 const HISTORY_KEY = '@orienta:history';
 
 const doublePulse = () => HapticsService.doublePulse();
-
-// Mock trips para desarrollo
-const MOCK_TRIPS = [
-  {
-    id: 'trip-001',
-    line: 'A',
-    lineName: 'Ruta A: Estación Central - Naranjal',
-    originStation: 'Estación Central',
-    destinationStation: 'Naranjal',
-    startTime: Date.now() - 3600_000,
-    durationMin: 38,
-    stopsCompleted: [
-      'Estación Central', 'Colmena', 'Jirón de la Unión', 'Tacna',
-      'Ramón Castilla', 'Caquetá', 'Parque del Trabajo', 'Estación UNI',
-      'Honorio Delgado', 'El Milagro', 'Tomás Valle', 'Los Jazmines',
-      'Independencia', 'Pacífico', 'Izaguirre', 'Naranjal',
-    ],
-  },
-  {
-    id: 'trip-002',
-    line: 'A',
-    lineName: 'Ruta A: Estación Central - Naranjal',
-    originStation: 'Caquetá',
-    destinationStation: 'Naranjal',
-    startTime: Date.now() - 86_400_000,
-    durationMin: 22,
-    stopsCompleted: [
-      'Caquetá', 'Parque del Trabajo', 'Estación UNI',
-      'Honorio Delgado', 'Tomás Valle', 'Independencia', 'Naranjal',
-    ],
-  },
-  {
-    id: 'trip-003',
-    line: 'A',
-    lineName: 'Ruta A: Estación Central - Naranjal',
-    originStation: 'Estación Central',
-    destinationStation: 'Estación UNI',
-    startTime: Date.now() - 172_800_000,
-    durationMin: 18,
-    stopsCompleted: [
-      'Estación Central', 'Colmena', 'Jirón de la Unión',
-      'Tacna', 'Ramón Castilla', 'Caquetá', 'Parque del Trabajo', 'Estación UNI',
-    ],
-  },
-];
 
 const EmptyState = ({ isDark }) => (
   <View
@@ -103,14 +60,14 @@ const HistoryScreen = ({ navigation }) => {
   useEffect(() => {
     const hydrate = async () => {
       const saved = await StorageService.get(HISTORY_KEY);
-      if (saved && Array.isArray(saved)) {
+      if (Array.isArray(saved) && saved.length) {
         dispatch(loadHistory(saved));
         const msg = `Historial cargado. ${saved.length} viaje${saved.length !== 1 ? 's' : ''} registrado${saved.length !== 1 ? 's' : ''}.`;
         AudioFeedbackService.anunciar(msg);
-      } else if (__DEV__) {
-        dispatch(loadHistory(MOCK_TRIPS));
-        const msg = `Historial de viajes. ${MOCK_TRIPS.length} viajes registrados.`;
-        AudioFeedbackService.anunciar(msg);
+      } else if (FEATURES.historialDemo) {
+        const sim = viajesSimulados();
+        dispatch(loadHistory(sim));
+        AudioFeedbackService.anunciar(`Historial de viajes. ${sim.length} viajes simulados, de ejemplo.`);
       } else {
         AudioFeedbackService.anunciar('Sin viajes registrados.');
       }

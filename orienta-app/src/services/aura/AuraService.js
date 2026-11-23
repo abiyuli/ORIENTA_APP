@@ -25,6 +25,7 @@
 import { PermissionsAndroid, Platform } from 'react-native';
 import AuraNativo from '../../../modules/aura-nativo';
 import { AuraServiceMock } from './AuraServiceMock';
+import { estadoConCampos } from './estadoConCampos';
 
 const parsear = (texto) => {
   if (texto == null) return null;
@@ -98,6 +99,15 @@ class AuraServiceNativo {
   async iniciarEn(puntoId) { return this._n.iniciarEn(puntoId); }
   /** "Estoy aquí": corrige la deriva sobre un punto conocido. */
   async confirmarPosicion(puntoId) { return this._n.confirmarPosicion(puntoId); }
+  /**
+   * Letrero leído por la cámara a unos `distanciaM` m: corrige solo el avance a lo largo
+   * del pasillo, sin calibrar la zancada ni recalcular. false si el módulo es viejo.
+   */
+  async confirmarPosicionPorLetrero(puntoId, distanciaM) {
+    if (typeof this._n.confirmarPosicionPorLetrero !== 'function') return false;
+    if (typeof puntoId !== 'string' || !puntoId || !Number.isFinite(distanciaM)) return false;
+    return (await this._n.confirmarPosicionPorLetrero(puntoId, distanciaM)) === true;
+  }
   /** Llegó a la estación: apaga GPS, enciende sensores y arranca en la entrada. */
   async confirmarIngreso(centroId, zonaId, puntoEntradaId) {
     return this._n.confirmarIngreso(centroId, zonaId, puntoEntradaId);
@@ -125,6 +135,36 @@ class AuraServiceNativo {
   async estado() { return parsear(await this._n.estado()); }
   async factorZancada() { return this._n.factorZancada(); }
   async restaurarFactorZancada(factor) { return this._n.restaurarFactorZancada(factor); }
+
+  // ---- registro de sensores (app de calibración; ver RegistrosScreen) ----
+
+  get tieneRegistroSensores() { return typeof this._n.iniciarRegistro === 'function'; }
+  /** @returns {Promise<string|null>} ruta del archivo .ndjson en el celular */
+  async iniciarRegistroSensores(nombre) {
+    if (!this.tieneRegistroSensores) return null;
+    return this._n.iniciarRegistro(nombre);
+  }
+  /** @returns {Promise<{ruta,lineas,descartadas,error}|null>} */
+  async detenerRegistroSensores() {
+    if (!this.tieneRegistroSensores) return null;
+    return this._n.detenerRegistro();
+  }
+  async marcarPuerta(puntoId, nota = '') {
+    if (typeof this._n.marcarPuerta !== 'function') return;
+    await this._n.marcarPuerta(puntoId, nota);
+  }
+  async registrarVozSensores(prioridad, texto, resultado) {
+    if (typeof this._n.registrarVoz !== 'function') return;
+    await this._n.registrarVoz(prioridad ?? 2, String(texto ?? ''), resultado);
+  }
+  async registrarMetaSensores({ celular = '', zona = null, destino = null, perfil = null, modoLlevar = null } = {}) {
+    if (typeof this._n.registrarMeta !== 'function') return;
+    await this._n.registrarMeta(celular, zona, destino, perfil, modoLlevar);
+  }
+  async leerRegistroSensores(ruta) {
+    if (typeof this._n.leerRegistro !== 'function') return null;
+    return this._n.leerRegistro(ruta);
+  }
 
   // ---- GPS del viaje (sigue con la pantalla apagada) ----
 
@@ -173,7 +213,7 @@ class AuraServiceNativo {
   suscribirEstado(cb) {
     const sub = this._n.addListener('onEstado', ({ json }) => {
       const e = parsear(json);
-      if (e) cb(e);
+      if (e) cb(estadoConCampos(e));
     });
     return () => sub.remove();
   }

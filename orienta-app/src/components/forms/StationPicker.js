@@ -10,11 +10,16 @@ import {
 } from 'react-native';
 import { COLORS, TYPOGRAPHY, SPACING, BORDER_RADIUS } from '../../utils/constants';
 import stationsData from '../../data/metropolitano_lima.json';
+import { useToqueDoble, fraseToque } from '../../utils/toqueDoble';
+import { AudioFeedbackService } from '../../services/audio/AudioFeedbackService';
+import { HapticsService } from '../../services/haptics/HapticsService';
 
 const ALL_STATIONS = stationsData.paraderos;
 
 const StationPicker = ({ onSelect, selectedId }) => {
   const [query, setQuery] = useState('');
+  const [tocadaId, setTocadaId] = useState(null);
+  const toque = useToqueDoble();
   const isDark = useColorScheme() === 'dark';
 
   const filtered = useMemo(() => {
@@ -59,14 +64,26 @@ const StationPicker = ({ onSelect, selectedId }) => {
         accessibilityRole="list"
         renderItem={({ item, index }) => {
           const isSelected = item.id === selectedId;
+          const tocada = item.id === tocadaId && !isSelected;
           return (
             <TouchableOpacity
               style={[
                 styles.item,
                 { borderBottomColor: borderColor },
+                tocada && { backgroundColor: isDark ? COLORS.surfaceDark : COLORS.primaryLight },
                 isSelected && [styles.itemSelected, { backgroundColor: isDark ? COLORS.surfaceDark : COLORS.primaryLight }],
               ]}
-              onPress={() => onSelect({ id: item.id, name: item.nombre })}
+              // 1 toque: dice el nombre. 2 toques: la elige (con TalkBack, como siempre).
+              onPress={() =>
+                toque(item.id, {
+                  leer: ({ primera }) => {
+                    setTocadaId(item.id);
+                    HapticsService.light?.();
+                    AudioFeedbackService.leerAhora(fraseToque(item.nombre, primera));
+                  },
+                  elegir: () => onSelect({ id: item.id, name: item.nombre }),
+                })
+              }
               accessible
               // Sin "hint" en cada fila: con 44 estaciones TalkBack repetía
               // "Toca para seleccionar…" en todas. La posición ayuda a ubicarse.

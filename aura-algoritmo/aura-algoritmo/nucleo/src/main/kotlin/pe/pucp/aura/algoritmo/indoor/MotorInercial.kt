@@ -63,6 +63,11 @@ class MotorInercial(config: Config = Config()) {
         val detectarPerturbacionMagnetica: Boolean = true,
         /** Aprender el sesgo del giroscopio estando quieto. */
         val estimarSesgoGiroscopio: Boolean = true,
+        /**
+         * Pasos seguidos, con ritmo de caminata, que hacen falta para empezar a
+         * contar (ver [ConfirmadorPasos]). 1 = contar cada paso suelto.
+         */
+        val pasosParaConfirmar: Int = 3,
     )
 
     /** Muestra unificada de sensores, sin tipos de ninguna plataforma. */
@@ -110,16 +115,33 @@ class MotorInercial(config: Config = Config()) {
     val fusion = HeadingFusion()
     val pasos = StepDetector()
     val nivelBarometrico = LevelDetector()
-    val nivelInercial = AccelerometerLevelDetector()
+    // Antes: AccelerometerLevelDetector (integraba sin parar: 30 pisos falsos el 7/10).
+    val nivelInercial = DetectorAscensorInercial()
     val pdr = PdrTracker()
     val altura = AltitudeFusion()
     val sesgoGiro = SesgoGiroscopio()
     val perturbacion = PerturbacionMagnetica()
     val zancada = CalibradorZancada()
+    val correctorRumbo = CorrectorRumboTramo()
 
-    /** Rumbo con que se están proyectando los pasos. (grados) */
+    /**
+     * Rumbo esperado según el mapa. Lo fija el navegador al empezar una ruta y
+     * lo quita al cancelarla. Mientras sea null (app de mapeo, sin ruta) los
+     * pasos se proyectan con el rumbo fusionado sin tocar, como antes.
+     */
+    var referenciaRumbo: ReferenciaRumbo? = null
+
+    /** Rumbo fusionado, sin la corrección por tramo. (grados) */
     var rumboEfectivo: Double = 0.0
         private set
+
+    /**
+     * Rumbo con que se proyectan los pasos en navegación: el fusionado más el
+     * desfase aprendido por [correctorRumbo]. Es el que debe recibir el
+     * seguidor de ruta. Sin referencia es igual a [rumboEfectivo].
+     */
+    val rumboNavegacion: Double
+        get() = if (referenciaRumbo == null) rumboEfectivo else correctorRumbo.aplicar(rumboEfectivo)
 
     var ultimaLongitudPaso: Double = 0.0
         private set
@@ -145,7 +167,7 @@ class MotorInercial(config: Config = Config()) {
         private set
 
     /** El rumbo actual si se conoce, o null. Para indicaciones relativas al usuario. */
-    fun rumboSiConocido(): Double? = if (rumboConocido) rumboEfectivo else null
+    fun rumboSiConocido(): Double? = if (rumboConocido) rumboNavegacion else null
 
     /** Última altitud barométrica recibida, en la escala de la referencia. */
     var ultimaAltitudBarometrica: Double? = null
@@ -193,9 +215,11 @@ class MotorInercial(config: Config = Config()) {
         fusion.reset(rumboEfectivo)
         nivelBarometrico.resetReference()
         nivelInercial.reset()
+        confirmador.reset()
         altura.reset(punto.z)
         sesgoGiro.reset()
         zancada.reiniciarTramo()
+        correctorRumbo.reset()
         ultimaReferencia = Posicion(punto.x, punto.y, punto.z)
         ultimaAltitudBarometrica = null
         barometricasADescartar = 1
@@ -210,10 +234,12 @@ class MotorInercial(config: Config = Config()) {
         fusion.reset()
         nivelBarometrico.resetReference()
         nivelInercial.reset()
+        confirmador.reset()
         altura.reset()
         sesgoGiro.reset()
         perturbacion.reset()
         zancada.reset()
+        correctorRumbo.reset()
         rumboConocido = false
         ultimoTimestamp = null
         ultimoTimestampNivel = null
@@ -237,6 +263,17 @@ class MotorInercial(config: Config = Config()) {
         pdr.anclarA(punto, config.toleranciaZ, nivel)
         if (tieneBarometro) altura.anclarA(punto.z, ultimaAltitudBarometrica)
         nivelBarometrico.resetReference()
+    }
+
+    /**
+     * Corrección de posición de baja confianza (p. ej. un letrero leído a
+     * varios metros): mueve el plano y corta el tramo de calibración, de modo
+     * que ni este punto ni el siguiente calibran la zancada contra él.
+     */
+    fun corregirPlanoSinCalibrar(dx: Double, dy: Double) {
+        zancada.reiniciarTramo()
+        ultimaReferencia = null
+        pdr.desplazar(dx, dy)
     }
 
     /**
@@ -384,16 +421,39 @@ class MotorInercial(config: Config = Config()) {
         enMovimientoVertical = altura.enMovimientoVertical,
         derivaBarometrica = altura.sesgoBarometro,
         tieneBarometro = tieneBarometro,
+        rumboNavegacion = AngleMath.normalize(rumboNavegacion),
+        desfaseRumbo = correctorRumbo.desfase,
+        compuertaCompas = fusion.compuertaActiva,
     )
 
     // ---------- Interno ----------
 
+    private val confirmador by lazy { ConfirmadorPasos(pasosParaConfirmar = config.pasosParaConfirmar) }
+
+    /** Pasos descartados por no ser parte de una caminata (movimientos del celular). */
+    val pasosDescartados: Int get() = confirmador.descartados
+
     private fun aplicarPaso(longitudBase: Double, timestamp: Double) {
+        val confirmados = confirmador.ofrecer(ConfirmadorPasos.Candidato(longitudBase, rumboEfectivo, timestamp))
+        for (c in confirmados) aplicarPasoConfirmado(c.longitud, c.rumbo, c.timestamp)
+    }
+
+    private fun aplicarPasoConfirmado(longitudBase: Double, rumboCrudo: Double, timestamp: Double) {
         val longitud = if (config.calibrarZancada) longitudBase * zancada.factor else longitudBase
-        pdr.aplicarPaso(longitud, rumboEfectivo)
-        zancada.registrarPaso(longitud, rumboEfectivo, timestamp)
+        // En navegación, el rumbo del paso lleva el desfase aprendido contra el
+        // mapa; la referencia se pide en la posición de antes del paso. El
+        // ConfirmadorPasos entrega los pasos con el rumbo que tenían al darse,
+        // así que se corrige aquí, sobre el paso ya confirmado.
+        val referencia = referenciaRumbo
+        val rumbo = if (referencia == null) {
+            rumboCrudo
+        } else {
+            correctorRumbo.alPaso(rumboCrudo, referencia.rumboEn(pdr.posicion, pdr.nivel))
+        }
+        pdr.aplicarPaso(longitud, rumbo)
+        zancada.registrarPaso(longitud, rumbo, timestamp)
         ultimaLongitudPaso = longitud
-        alEvento?.invoke(Evento.Paso(longitud, rumboEfectivo, pdr.posicion, timestamp))
+        alEvento?.invoke(Evento.Paso(longitud, rumbo, pdr.posicion, timestamp))
     }
 
     private fun registrarReferencia(punto: Posicionado, instante: Double = Double.POSITIVE_INFINITY) {
@@ -452,4 +512,10 @@ data class EstadoInercial(
     val enMovimientoVertical: Boolean = false,
     val derivaBarometrica: Double = 0.0,
     val tieneBarometro: Boolean = false,
+    /** Rumbo con que se proyectan los pasos en navegación (fusionado + desfase). */
+    val rumboNavegacion: Double = 0.0,
+    /** Desfase aprendido contra el mapa por el corrector de tramo recto. (grados) */
+    val desfaseRumbo: Double = 0.0,
+    /** La última corrección del compás se descartó por la compuerta de innovación. */
+    val compuertaCompas: Boolean = false,
 )

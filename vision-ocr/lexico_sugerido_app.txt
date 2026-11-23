@@ -1,0 +1,52 @@
+Embarque Norte 1
+Embarque Norte 2
+Embarque Norte 3
+Embarque Sur 1
+Embarque Sur 2
+Embarque Sur 3
+Embarque Norte
+Embarque Sur
+22 de Agosto
+28 de Julio
+Andrés Belaunde
+Angamos
+Aramburú
+Balta
+Benavides
+Bulevar
+Canadá
+Canaval y Moreyra
+Caquetá
+Chimpu Ocllo
+Colmena
+Domingo Orué
+Dos de Mayo
+El Milagro
+Escuela Militar
+España
+Estación Central
+Estación UNI
+Estadio Nacional
+Estadio Unión
+Honorio Delgado
+Independencia
+Izaguirre
+Javier Prado
+Jirón de la Unión
+Las Vegas
+Los Incas
+Los Jazmines
+Matellini
+México
+Naranjal
+Pacífico
+Parque del Trabajo
+Plaza de Flores
+Quilca
+Ramón Castilla
+Ricardo Palma
+Rosario de Villa
+Tacna
+Terán
+Tomás Valle
+Universidad

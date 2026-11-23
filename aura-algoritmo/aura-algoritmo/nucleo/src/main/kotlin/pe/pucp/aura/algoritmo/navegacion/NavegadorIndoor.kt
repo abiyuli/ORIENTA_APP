@@ -1,6 +1,10 @@
 package pe.pucp.aura.algoritmo.navegacion
 
+import pe.pucp.aura.algoritmo.campo.Confianza
+import pe.pucp.aura.algoritmo.campo.GuiaCampo
+import pe.pucp.aura.algoritmo.comun.Posicion
 import pe.pucp.aura.algoritmo.indoor.MotorInercial
+import pe.pucp.aura.algoritmo.indoor.ReferenciaRumbo
 import pe.pucp.aura.algoritmo.mapa.Mapa
 import pe.pucp.aura.algoritmo.mapa.PointMatcher
 import pe.pucp.aura.algoritmo.mapa.Zona
@@ -9,6 +13,10 @@ import pe.pucp.aura.algoritmo.ruta.PuntoRuta
 import pe.pucp.aura.algoritmo.ruta.RutaCalculada
 import pe.pucp.aura.algoritmo.ruta.SeguidorRuta
 import kotlin.math.abs
+import kotlin.math.roundToInt
+
+/** Fuente de un cambio de piso deducido por el mapa (ruta), no por sensores. */
+const val FUENTE_MAPA = "mapa"
 
 /**
  * Núcleo de la navegación indoor: une el [MotorInercial] (dónde está el
@@ -46,8 +54,28 @@ class NavegadorIndoor(
         val confirmarNivelesAutomaticamente: Boolean = true,
         /** Radio para informar el punto guardado más cercano. (m) */
         val radioPuntoCercano: Double = 5.0,
+        /**
+         * Corregir el desfase persistente del rumbo contra el rumbo de los
+         * tramos rectos de la ruta (CorrectorRumboTramo). Sólo en navegación;
+         * la app de mapeo graba con el rumbo crudo. false = como antes.
+         */
+        val corregirRumboConMapa: Boolean = true,
         val planificador: PlanificadorRuta.Config = PlanificadorRuta.Config(),
         val seguidor: SeguidorRuta.Config = SeguidorRuta.Config(),
+        /**
+         * Navegación por campo (pérdida de progreso en vez de distancia a la
+         * línea). Por defecto se activa sola en las zonas cuyo mapa trae
+         * `ancho` en las conexiones (Estación Central); en las demás todo
+         * sigue como antes.
+         */
+        val campo: GuiaCampo.Config = GuiaCampo.Config(),
+        /**
+         * Tras un recálculo, no anunciar «Ruta recalculada» ni repetir la
+         * indicación de inicio: la ruta nueva se guía en silencio hasta su
+         * próxima maniobra. Con el campo activo es siempre así, porque el
+         * aviso de desvío ya dice hacia dónde girar.
+         */
+        val recalculoSilencioso: Boolean = false,
     )
 
     /** Receptor de eventos. Se invoca en el hilo que alimenta al motor. */
@@ -68,6 +96,8 @@ class NavegadorIndoor(
 
     private var seguidor: SeguidorRuta? = null
     private var ultima: SeguidorRuta.Actualizacion? = null
+    private var guia: GuiaCampo? = null
+    private var lecturaCampo: GuiaCampo.Lectura? = null
     private var desvios = 0
     private var error: String? = null
     private val planificador get() = PlanificadorRuta(config.planificador)
@@ -80,6 +110,7 @@ class NavegadorIndoor(
 
     fun cargarMapa(nuevo: Mapa) {
         mapa = nuevo
+        guia = null
         cancelarNavegacion()
         // Si la zona elegida ya no existe en el mapa nuevo, se suelta.
         if (zona == null) {
@@ -97,7 +128,10 @@ class NavegadorIndoor(
             error = "No existe la zona $zonaId en el centro $centroId."
             return false
         }
-        if (centroId != this.centroId || zonaId != this.zonaId) cancelarNavegacion()
+        if (centroId != this.centroId || zonaId != this.zonaId) {
+            cancelarNavegacion()
+            guia = null
+        }
         this.centroId = centroId
         this.zonaId = zonaId
         error = null
@@ -139,8 +173,77 @@ class NavegadorIndoor(
             motor.anclar(punto, punto.nivel)
         }
         // Con la posición corregida, la ruta vigente se recalcula desde aquí.
+        guia?.detector?.olvidarPosicionAnterior()
         ruta?.let { if (seguidor != null) navegarA(it.destino.id ?: return@let) }
         return true
+    }
+
+    /**
+     * Un letrero del punto [puntoId] se leyó desde unos [distanciaM] metros
+     * (la app la estima por el tamaño del letrero en la imagen).
+     *
+     * A diferencia de [confirmarPosicion], que pone a la persona **sobre** el
+     * punto y calibra la zancada:
+     *  - la ubica [distanciaM] metros antes del punto, sobre el camino por el
+     *    que viene (la ruta caminable desde su posición estimada);
+     *  - si [soloALoLargo], corrige sólo el avance a lo largo de ese camino y
+     *    deja el error de costado al seguidor;
+     *  - no calibra la zancada: una distancia estimada a ojo de cámara
+     *    sesgaría el factor de la persona;
+     *  - no recalcula la ruta ni dice nada (el frontend puede vibrar).
+     *
+     * @return el desplazamiento aplicado (dx, dy), o null si no se pudo.
+     */
+    fun confirmarPosicionPorLetrero(
+        puntoId: String,
+        distanciaM: Double = 3.0,
+        soloALoLargo: Boolean = true,
+    ): Pair<Double, Double>? {
+        val z = zona ?: return null
+        val punto = z.punto(puntoId) ?: return null
+        if (!motor.pdr.origenFijado) {
+            motor.iniciarEn(punto, punto.nivel)
+            return 0.0 to 0.0
+        }
+        val actual = motor.pdr.posicion
+        val camino = planificador.desdePosicion(
+            centroId!!, z, actual, motor.pdr.nivel, puntoId, null,
+        ) as? PlanificadorRuta.Resultado.Ok
+        val (ex, ey, tx, ty) = if (camino != null && camino.ruta.puntos.size >= 2) {
+            puntoAntesDelFinal(camino.ruta, distanciaM)
+        } else {
+            listOf(punto.x, punto.y, 0.0, 0.0)
+        }
+        var dx = ex - actual.x
+        var dy = ey - actual.y
+        if (soloALoLargo && (tx != 0.0 || ty != 0.0)) {
+            val a = dx * tx + dy * ty
+            dx = a * tx
+            dy = a * ty
+        }
+        motor.corregirPlanoSinCalibrar(dx, dy)
+        guia?.detector?.olvidarPosicionAnterior()
+        return dx to dy
+    }
+
+    /** Punto a [d] metros antes del final de la ruta, y la dirección unitaria del camino allí. */
+    private fun puntoAntesDelFinal(r: RutaCalculada, d: Double): List<Double> {
+        var resta = d
+        for (i in r.puntos.size - 1 downTo 1) {
+            val b = r.puntos[i]
+            val a = r.puntos[i - 1]
+            val largo = kotlin.math.hypot(b.x - a.x, b.y - a.y)
+            if (largo < 1e-6) continue
+            val tx = (b.x - a.x) / largo
+            val ty = (b.y - a.y) / largo
+            if (resta <= largo || i == 1) {
+                val s = minOf(resta, largo)
+                return listOf(b.x - tx * s, b.y - ty * s, tx, ty)
+            }
+            resta -= largo
+        }
+        val f = r.puntos.last()
+        return listOf(f.x, f.y, 0.0, 0.0)
     }
 
     // ---------- Rutas ----------
@@ -210,6 +313,9 @@ class NavegadorIndoor(
     }
 
     fun cancelarNavegacion() {
+        motor.referenciaRumbo = null
+        guia?.soltar()
+        lecturaCampo = null
         seguidor = null
         ultima = null
         desvios = 0
@@ -241,17 +347,66 @@ class NavegadorIndoor(
             desviosAcumulados = desvios,
             llegada = act?.llegada ?: false,
             error = error,
+            confianza = confianza(act),
+            campoActivo = seguidor != null && guia?.campo != null,
+            distanciaCaminableM = lecturaCampo?.consulta?.t?.takeIf { it.isFinite() },
+            perdidaProgresoM = lecturaCampo?.resultado?.perdidaM,
+            rumboSugerido = lecturaCampo?.consulta?.rumbo,
         )
     }
 
     // ---------- Interno ----------
 
-    private fun empezar(nueva: RutaCalculada, recalculada: Boolean) {
+    /**
+     * Estado de confianza. Con el campo, lo decide el detector de progreso;
+     * sin él, la distancia a la ruta: dentro del corredor del seguidor, en
+     * ruta; fuera pero sin desvío declarado todavía, dudoso.
+     */
+    private fun confianza(act: SeguidorRuta.Actualizacion?): Confianza {
+        lecturaCampo?.let { return it.resultado.confianza }
+        if (act == null) return Confianza.EN_RUTA
+        return when {
+            act.desviado -> Confianza.DESVIADO
+            act.errorLateralM > config.seguidor.anchoCorredor -> Confianza.DUDOSO
+            else -> Confianza.EN_RUTA
+        }
+    }
+
+    /** Guía por campo de la zona elegida, si corresponde (se construye una vez por zona). */
+    private fun guiaParaZona(): GuiaCampo? {
+        val z = zona ?: return null
+        if (!GuiaCampo.aplica(z, config.campo.modo)) return null
+        val g = guia
+        if (g != null && g.zona.id == z.id) return g
+        return GuiaCampo(z, config.campo).also { guia = it }
+    }
+
+    private fun empezar(nueva: RutaCalculada, recalculada: Boolean, silencioso: Boolean = false) {
+        if (!recalculada) {
+            lecturaCampo = null
+            val g = guiaParaZona()
+            val d = nueva.destino
+            if (g != null && d.id != null) g.haciaDestino(d.id, d.x, d.y, d.nivel)
+        }
         val s = SeguidorRuta(nueva, config.seguidor)
         seguidor = s
+        // El motor pide la referencia en cada paso; se lee siempre del seguidor
+        // vigente, así que un recálculo no deja una referencia vieja. El
+        // desfase aprendido se conserva entre recálculos (el teléfono sigue
+        // igual de girado) y se pone a cero al fijar un punto (iniciarEn).
+        val g = guia?.takeIf { it.campo != null && config.campo.rumboDelPasillo }
+        motor.referenciaRumbo = when {
+            !config.corregirRumboConMapa -> null
+            // Con campo: el eje del pasillo donde está, sea o no el de la ruta.
+            g != null -> ReferenciaRumbo { p, nivel ->
+                g.corredor.rumboDelPasillo(nivel, p.x, p.y, motor.rumboNavegacion, config.campo.anchoMaximoReferencia)
+            }
+            else -> ReferenciaRumbo { p, nivel -> seguidor?.rumboDeReferencia(p, nivel) }
+        }
         ruta = nueva
         ultima = null
         val primeras = s.iniciar()
+        if (silencioso) return
         if (recalculada) {
             emitir(EventoAura.RutaRecalculada(nueva, "Ruta recalculada. " + (primeras.firstOrNull()?.texto ?: "")))
         } else {
@@ -261,8 +416,13 @@ class NavegadorIndoor(
 
     private fun alEventoMotor(evento: MotorInercial.Evento) {
         when (evento) {
-            is MotorInercial.Evento.Paso -> alPaso(evento.timestamp)
+            is MotorInercial.Evento.Paso -> alPaso(evento.timestamp, evento.longitud)
             is MotorInercial.Evento.CambioNivel -> {
+                // El mapa manda: si la zona no tiene un piso al que se pueda
+                // llegar con este desnivel, el evento es ruido y se descarta.
+                // (Estación UNI tiene todos sus puntos en el nivel 0; el 7/10
+                // la app llegó al "piso 30".)
+                if (!nivelPosibleEnMapa(evento.deltaMetros)) return
                 if (config.confirmarNivelesAutomaticamente) motor.aplicarCambioNivel(evento.deltaMetros)
                 val sube = evento.deltaMetros > 0
                 emitir(
@@ -275,12 +435,26 @@ class NavegadorIndoor(
         }
     }
 
-    private fun alPaso(timestamp: Double) {
+    /**
+     * ¿Existe en la zona el piso al que llevaría este desnivel? Sin zona
+     * elegida (o sin puntos) no hay con qué comparar y se acepta.
+     */
+    internal fun nivelPosibleEnMapa(deltaMetros: Double, alturaDePlanta: Double = 3.0): Boolean {
+        val niveles = zona?.puntos?.map { it.nivel }?.toSet().orEmpty()
+        if (niveles.isEmpty()) return true
+        if (niveles.size == 1) return false
+        val pisos = (deltaMetros / alturaDePlanta).roundToInt().let { if (it != 0) it else if (deltaMetros > 0) 1 else -1 }
+        return (motor.pdr.nivel + pisos) in niveles
+    }
+
+    private fun alPaso(timestamp: Double, longitudPaso: Double) {
         inferirNivel()
         val s = seguidor ?: return
-        val act = s.actualizar(motor.pdr.posicion, motor.pdr.nivel, motor.rumboEfectivo, timestamp)
+        val act = s.actualizar(motor.pdr.posicion, motor.pdr.nivel, motor.rumboNavegacion, timestamp)
         ultima = act
         nivelPorEmparejamiento(s.ruta, act)
+        val lectura = guia?.takeIf { it.campo != null }?.alPaso(motor.pdr.posicion, motor.pdr.nivel, longitudPaso)
+        lecturaCampo = lectura
 
         if (config.corregirConMapa) {
             val referencia = act.referencia
@@ -308,6 +482,11 @@ class NavegadorIndoor(
             }
         }
 
+        if (lectura != null) {
+            alPasoConCampo(lectura, act)
+            return
+        }
+
         if (act.nuevoDesvio) {
             desvios++
             if (desvios >= config.maxDesvios) {
@@ -329,14 +508,58 @@ class NavegadorIndoor(
         }
     }
 
-    private fun recalcular() {
+    /**
+     * Con el campo, el desvío es la pérdida de progreso hacia el destino, no
+     * la distancia a la línea de la ruta. Se avisa una sola vez, diciendo hacia
+     * dónde girar; la ruta se recalcula en silencio para que las maniobras
+     * siguientes salgan de donde está la persona.
+     */
+    private fun alPasoConCampo(lectura: GuiaCampo.Lectura, act: SeguidorRuta.Actualizacion) {
+        val r = lectura.resultado
+        val q = lectura.consulta
+        // Restricción al área caminable: el PDR no atraviesa paredes. Sólo
+        // mientras se avanza (en un desvío real la posición queda donde está).
+        val margen = config.campo.restringirFueraDe
+        if (config.corregirConMapa && margen != null && q.fueraM > margen &&
+            r.confianza != Confianza.DESVIADO && q.xCaminable.isFinite()
+        ) {
+            val p = motor.pdr.posicion
+            val f = (q.fueraM - margen) / q.fueraM
+            motor.pdr.desplazar((q.xCaminable - p.x) * f, (q.yCaminable - p.y) * f)
+        }
+        if (r.nuevoDesvio) {
+            desvios++
+            if (desvios >= config.maxDesvios) {
+                emitir(
+                    EventoAura.SolicitarAsistencia(
+                        "desvios_repetidos",
+                        "Te has desviado varias veces. Te sugiero pedir ayuda al personal de la estación.",
+                    )
+                )
+            } else {
+                emitir(
+                    EventoAura.Desvio(
+                        maxOf(lectura.consulta.fueraM, r.perdidaM), desvios,
+                        GuiaCampo.fraseReorientacion(motor.rumboSiConocido(), lectura.consulta.rumbo),
+                    )
+                )
+            }
+            if (config.recalcularAutomaticamente) recalcular(silencioso = true)
+        } else if (act.nuevoDesvio && r.confianza == Confianza.EN_RUTA && config.recalcularAutomaticamente) {
+            // Avanza hacia el destino por otro camino válido: la línea quedó
+            // vieja, pero la persona va bien. Se rehace la ruta sin decir nada.
+            recalcular(silencioso = true)
+        }
+    }
+
+    private fun recalcular(silencioso: Boolean = config.recalculoSilencioso) {
         val destinoId = ruta?.destino?.id ?: return
         val z = zona ?: return
         val resultado = planificador.desdePosicion(
             centroId!!, z, motor.pdr.posicion, motor.pdr.nivel, destinoId, motor.rumboSiConocido(),
         )
         when (resultado) {
-            is PlanificadorRuta.Resultado.Ok -> empezar(resultado.ruta, recalculada = true)
+            is PlanificadorRuta.Resultado.Ok -> empezar(resultado.ruta, recalculada = true, silencioso = silencioso)
             is PlanificadorRuta.Resultado.Error -> {
                 error = resultado.detalle
                 emitir(EventoAura.SinRuta(resultado.motivo.name, resultado.detalle))
@@ -380,7 +603,17 @@ class NavegadorIndoor(
         if (a.nivel != b.nivel || a.nivel == motor.pdr.nivel) return
         if (act.errorLateralM > config.seguidor.anchoCorredor) return
         if (motor.tieneBarometro && abs(motor.pdr.posicion.z - (a.z + b.z) / 2) > 1.5) return
+        val antes = motor.pdr.nivel
         motor.pdr.fijarNivel(a.nivel)
+        // Sin barómetro esta es LA forma de saber que subió/bajó la escalera:
+        // ya camina por el pasillo del otro piso de la ruta. Se avisa.
+        val sube = a.nivel > antes
+        emitir(
+            EventoAura.CambioNivel(
+                (a.nivel - antes) * 3.0, a.nivel, FUENTE_MAPA,
+                if (sube) "Llegaste al piso de arriba." else "Llegaste al piso de abajo.",
+            )
+        )
     }
 
     private fun puntoCercano(): PuntoCercano? {

@@ -41,6 +41,8 @@ export const ESTACIONES = (datos.paraderos ?? []).map((p) => ({
   name: p.nombre,
   lat: p.lat,
   lng: p.lng,
+  // Punto exacto donde para el bus en cada sentido (si se midió en campo).
+  andenes: p.andenes ?? null,
   _norm: normalizar(p.nombre),
 }));
 

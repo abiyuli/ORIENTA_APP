@@ -23,7 +23,7 @@ const ROUTE_COLORS = {
 const TripListItem = ({ trip, isDark = false }) => {
   const [expanded, setExpanded] = useState(false);
 
-  const lineColor = ROUTE_COLORS[trip.line] ?? COLORS.primary;
+  const lineColor = trip.color ?? ROUTE_COLORS[trip.line] ?? COLORS.primary;
   const textColor = isDark ? COLORS.textDark : COLORS.text;
   const cardBg    = isDark ? '#2A2A3E' : '#FFFFFF';
   const subColor  = isDark ? '#8888AA' : COLORS.textSecondary;
@@ -48,7 +48,7 @@ const TripListItem = ({ trip, isDark = false }) => {
         style={styles.header}
         onPress={handleToggle}
         accessible
-        accessibilityLabel={`Línea ${trip.line}, de ${trip.originStation} a ${trip.destinationStation}`}
+        accessibilityLabel={`${trip.simulado ? 'Viaje simulado. ' : ''}${trip.lineName ?? `Línea ${trip.line}`}, de ${trip.originStation} a ${trip.destinationStation}`}
         accessibilityHint={`${dateLabel}. ${durationLabel}. ${stopCount} paradas. Toca para ${expanded ? 'ocultar' : 'ver'} detalles`}
         accessibilityRole="button"
         accessibilityState={{ expanded }}
@@ -68,6 +68,9 @@ const TripListItem = ({ trip, isDark = false }) => {
           <Text style={[styles.routeText, { color: textColor }]} numberOfLines={1}>
             {trip.originStation} → {trip.destinationStation}
           </Text>
+          {trip.simulado ? (
+            <Text style={[styles.metaText, { color: COLORS.warning, fontWeight: '700' }]}>SIMULADO</Text>
+          ) : null}
           <View style={styles.metaRow}>
             <Text style={[styles.metaText, { color: subColor }]}>{dateLabel}</Text>
             <Text style={[styles.dot, { color: subColor }]}>·</Text>

@@ -127,6 +127,14 @@ class SensorService(context: Context) {
     var ultimaAltitudBarometrica: Double? = null
         private set
 
+    // Promedio por bloques de la aceleración lineal (anti-aliasing).
+    private var sumaX = 0.0
+    private var sumaY = 0.0
+    private var sumaZ = 0.0
+    private var nBloque = 0
+    private var inicioBloque: Double? = null
+    @Volatile private var periodoSalida = 1.0 / 50
+
     private val listener = object : SensorEventListener {
 
         override fun onSensorChanged(event: SensorEvent) {
@@ -157,14 +165,19 @@ class SensorService(context: Context) {
                 Sensor.TYPE_STEP_DETECTOR -> onPasoHardware?.invoke(t)
 
                 Sensor.TYPE_LINEAR_ACCELERATION -> {
-                    // Este es el sensor que marca el ritmo del pipeline: por cada
-                    // muestra suya se emite una muestra completa con lo último
-                    // conocido del resto.
-                    val lineal = Vector3(
-                        event.values[0].toDouble(),
-                        event.values[1].toDouble(),
-                        event.values[2].toDouble(),
-                    )
+                    // Este es el sensor que marca el ritmo del pipeline. Se lee
+                    // más rápido (FRECUENCIA_ACEL_HZ) y se promedia por bloques
+                    // hasta el ritmo pedido: filtrar ANTES de diezmar (↓M). Sin
+                    // esto, la vibración del bus por encima de 25 Hz se "dobla"
+                    // a < 1 Hz, justo donde se detectan los pisos. Mismo método
+                    // que la opción "average" de Phyphox.
+                    sumaX += event.values[0]; sumaY += event.values[1]; sumaZ += event.values[2]
+                    nBloque++
+                    val inicio = inicioBloque ?: t.also { inicioBloque = it }
+                    if (t - inicio + 1e-4 < periodoSalida) return
+                    val lineal = Vector3(sumaX / nBloque, sumaY / nBloque, sumaZ / nBloque)
+                    sumaX = 0.0; sumaY = 0.0; sumaZ = 0.0; nBloque = 0
+                    inicioBloque = null
                     onMuestra?.invoke(
                         MotorInercial.Muestra(
                             timestamp = t,
@@ -257,8 +270,14 @@ class SensorService(context: Context) {
 
         // Registrar un sensor ausente simplemente no hace nada, pero se
         // comprueba igual para poder avisar en la UI de qué falta.
-        listOf(acelLineal, gravedad, giroscopio, magnetometro, rotationVector, barometro)
+        listOf(gravedad, giroscopio, magnetometro, rotationVector, barometro)
             .forEach { sensor -> sensor?.let { sensorManager.registerListener(listener, it, periodoUs, h) } }
+
+        // La aceleración se pide más rápido y se promedia hasta frecuenciaHz.
+        periodoSalida = 1.0 / frecuenciaHz.coerceIn(1, 200)
+        sumaX = 0.0; sumaY = 0.0; sumaZ = 0.0; nBloque = 0; inicioBloque = null
+        val periodoAcelUs = 1_000_000 / maxOf(FRECUENCIA_ACEL_HZ, frecuenciaHz.coerceIn(1, 200))
+        acelLineal?.let { sensorManager.registerListener(listener, it, periodoAcelUs, h) }
 
         // El detector de pasos es de disparo por evento: no tiene sentido pedirle
         // una frecuencia, y además exige el permiso ACTIVITY_RECOGNITION.
@@ -327,5 +346,11 @@ class SensorService(context: Context) {
 
         /** Lecturas con las que se consolida el cero del eje Z. */
         const val MUESTRAS_REFERENCIA = 20
+
+        /**
+         * Frecuencia a la que se lee la aceleración lineal antes de promediarla
+         * hasta el ritmo del pipeline (200 Hz → 50 Hz = bloques de 4).
+         */
+        const val FRECUENCIA_ACEL_HZ = 200
     }
 }

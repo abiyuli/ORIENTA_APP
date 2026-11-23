@@ -94,6 +94,14 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0.0"
+        manifestPlaceholders = [appLabel: "ORIENTA"]
+
+        // Edición de calibración: otra app (otro id), se instala junto a la final.
+        //   gradlew app:assembleRelease -Pedicion=calibracion
+        if (findProperty('edicion') == 'calibracion') {
+            applicationIdSuffix '.calibracion'
+            manifestPlaceholders = [appLabel: "ORIENTA Calibración"]
+        }
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""
     }

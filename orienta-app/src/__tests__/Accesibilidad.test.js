@@ -11,6 +11,17 @@ jest.mock('../services/location/LocationService', () => {
   const svc = { watchPosition: () => () => {}, simularRecorrido: () => {}, terminarSimulacion: () => {}, getCurrentPosition: async () => null };
   return { __esModule: true, default: svc, LocationService: svc, GPS_SIMULADO: true };
 });
+// Cámara del pecho: un Pi falso que conecta al toque y sin temporizadores
+// (el mock de BLETestService deja intervalos vivos y Jest no terminaba).
+jest.mock('../services/bluetooth/BLETestService', () => {
+  const ble = {
+    scan: async () => ({ id: 'pi', name: 'ORIENTA-PI' }),
+    connect: async () => true,
+    send: async () => 0,
+    disconnect: async () => {},
+  };
+  return { __esModule: true, default: ble, BLETestService: ble };
+});
 import React from 'react';
 import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { Provider } from 'react-redux';

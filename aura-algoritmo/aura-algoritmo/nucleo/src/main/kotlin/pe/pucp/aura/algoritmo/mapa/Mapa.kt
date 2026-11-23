@@ -1,5 +1,7 @@
 package pe.pucp.aura.algoritmo.mapa
 
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -66,6 +68,14 @@ data class Conexion(
     /** Distancia caminable en metros (peso de la arista para Dijkstra). */
     val distancia: Double,
     val createdAt: String = ahoraIso(),
+    /**
+     * Ancho caminable del tramo. (m) Opcional: los mapas que no lo traen usan
+     * el ancho por defecto del corredor (2 m). Lo llena `preparar_mapa.py`.
+     * Si falta no se escribe al exportar, así el esquema de siempre no cambia.
+     */
+    @OptIn(ExperimentalSerializationApi::class)
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val ancho: Double? = null,
 )
 
 @Serializable

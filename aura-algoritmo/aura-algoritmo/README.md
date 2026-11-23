@@ -56,6 +56,11 @@ corregido · **nuevo** = no existía.
 | **Navegación** | | |
 | `navegacion/NavegadorIndoor.kt` | Une motor + mapa + planificador + seguidor | nuevo |
 | `navegacion/ContratoFrontend.kt` | **Contrato con el frontend**: solicitud, estado, eventos (JSON) | nuevo |
+| **Navegación por campo** (Estación Central) | | |
+| `campo/CorredorZona.kt` | Área caminable por piso: cada conexión es una cápsula de su `ancho`; escaleras y ascensores como portales | nuevo (17/11) |
+| `campo/CampoGeodesico.kt` | Distancia caminable al destino T(p) por Fast Marching y rumbo que más acerca (−∇T) | nuevo (17/11) |
+| `campo/DetectorProgreso.kt` | Desvío = pérdida de progreso (CUSUM); estados en ruta / dudoso / desviado | nuevo (17/11) |
+| `campo/GuiaCampo.kt` | Une lo anterior para una zona; frase de reorientación | nuevo (17/11) |
 
 ### `android/` — plataforma (paquete `pe.pucp.aura.algoritmo.android`)
 
@@ -132,9 +137,20 @@ aura.eventos.collect { ev -> if (ev is EventoAura.SolicitarAsistencia) mostrarAy
 
 Otras llamadas: `iniciarEn(puntoId)` (el usuario está en un punto),
 `confirmarPosicion(puntoId)` ("estoy aquí", corrige la deriva),
-`cancelarNavegacion()`, `repetirIndicacion()`, `iniciarTrayectoExterior(centroId)`,
+`confirmarPosicionPorLetrero(puntoId, distanciaM = 3.0)` (un letrero leído desde
+unos `distanciaM` metros: corrige sólo el avance, no calibra la zancada ni habla;
+devuelve `true` si se aplicó), `cancelarNavegacion()`, `repetirIndicacion()`, `iniciarTrayectoExterior(centroId)`,
 `confirmarIngreso(centroId, zonaId, entradaId)`, `medirCoordenada()`,
 `factorZancada()` / `restaurarFactorZancada()` (guardarlo por usuario), `liberar()`.
+
+Registro de campo (T7): `aura.registrador = { linea -> ... }` recibe cada línea
+NDJSON (muestras antes de `procesarMuestra`, altitud, pasos de hardware, eventos y
+acciones del frontend; formato en `nucleo/.../registro/FormatoRegistro.kt`). Se
+llama en el hilo de sensores con el cerrojo tomado: solo encolar y escribir en
+otro hilo. `registrarMarca(puntoId, nota)` («Marcar puerta»),
+`registrarVoz(prioridad, texto, resultado)` y `registrarMeta(...)` agregan las
+líneas que vienen de la app. En la PC, `ReproductorRegistroTest` lo reproduce con
+`AURA_REGISTRO=<archivo>` (y opcional `AURA_REGISTRO_MAPA=<mapa>`).
 
 Si el frontend **no es Kotlin** (React Native, Flutter, WebView): usar
 `opcionesJson()`, `solicitarRutaJson(json)`, `estadoJson()` y `EventoAura.aJson()`.
@@ -219,6 +235,30 @@ como el conteo actual funciona bien, `StepDetector` quedó igual al del APK.
 
 ---
 
+## 5.1 Navegación por campo (desde el 17/11/2026)
+
+Se activa sola en las zonas cuyo mapa trae `ancho` en las conexiones
+(`poner_anchos.py` o `preparar_mapa.py --ancho-pasillo`); en las demás todo
+sigue como antes (`NavegadorIndoor.Config(campo = GuiaCampo.Config(modo = ...))`).
+
+| Con campo | Antes |
+|---|---|
+| Desvío = no avanzar hacia el destino (CUSUM, κ = 0.3, h = 5 m) | Desvío = más de 4 m de la línea durante 4 pasos |
+| Un aviso: «Te alejaste del camino. Gira a la derecha.» y la ruta se rehace en silencio | «Te saliste de la ruta. Recalculando.» + la indicación de inicio |
+| Cortar camino en un hall o tomar otro pasillo válido no es desvío | Cualquier separación de la línea lo era |
+| Referencia de rumbo = eje del pasillo donde está (no en halls) | Tramo de la ruta |
+| La posición estimada no atraviesa paredes | — |
+
+Nuevo en el contrato: `EstadoNavegacion.confianza`, `campoActivo`,
+`distanciaCaminableM`, `perdidaProgresoM`, `rumboSugerido`. Nuevo en el
+navegador: `confirmarPosicionPorLetrero(puntoId, distanciaM)` (corrige sólo el
+avance y no calibra la zancada) y `Config.recalculoSilencioso`. En el
+orquestador: `AuraOrquestador.confirmarPosicionPorLetrero(puntoId, distanciaM)`;
+la app pasa `recalculoSilencioso = true` con
+`AuraOrquestador.Config(navegador = NavegadorIndoor.Config(recalculoSilencioso = true))`.
+
+---
+
 ## 6. Mapas grabados con la versión anterior — importante
 
 El compás de la versión anterior devolvía exactamente `270° − rumbo real` (a
@@ -242,7 +282,7 @@ izquierda/derecha de las indicaciones, que antes no existían.
 Requiere JDK 17+ (el de Android Studio sirve) y el SDK de Android en `local.properties`.
 
 ```bash
-./gradlew :nucleo:test                  # 105 pruebas en la JVM, sin teléfono
+./gradlew :nucleo:test                  # 137 pruebas en la JVM, sin teléfono
 ./gradlew :aura-android:assembleRelease # android/build/outputs/aar/aura-android-release.aar
 ```
 

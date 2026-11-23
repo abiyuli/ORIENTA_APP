@@ -25,6 +25,7 @@ import {
   enumerar,
 } from '../services/routing/RoutePlanner';
 import RouteCard from '../components/forms/RouteSelector';
+import { useToqueDoble, fraseToque } from '../utils/toqueDoble';
 import { COLORS, TYPOGRAPHY, SPACING, BORDER_RADIUS } from '../utils/constants';
 
 const FAVORITES_KEY = '@orienta:favorites';
@@ -41,6 +42,9 @@ const hablar = (msg) => AudioFeedbackService.anunciar(msg);
 //     nombra una por una (se resalta la que suena) y se puede tocar cualquiera.
 //  2. Elegido el destino, se sugieren líneas (directas o con un transbordo),
 //     se leen en voz alta y al tocar una empieza la navegación.
+//  Toques (sin TalkBack): UNO corta la lectura y dice solo lo tocado; DOS lo
+//  eligen. Con modoFavorito (desde Inicio → "Agregar ruta favorita") la línea
+//  elegida se guarda en favoritos en vez de empezar el viaje.
 // ────────────────────────────────────────────────────────────────────────────
 const SelectRouteScreen = ({ navigation, route: navRoute }) => {
   const isDark = useColorScheme() === 'dark';
@@ -49,6 +53,8 @@ const SelectRouteScreen = ({ navigation, route: navRoute }) => {
 
   const station = navRoute.params?.station; // origen: { id, name, ... }
   const stationId = station?.id;
+  const modoFavorito = !!navRoute.params?.modoFavorito;
+  const toque = useToqueDoble();
 
   const [query, setQuery] = useState('');
   const [destino, setDestino] = useState(null);
@@ -74,6 +80,17 @@ const SelectRouteScreen = ({ navigation, route: navRoute }) => {
   const favId = (r) => r.id;
   const isFavorite = useCallback((r) => favoriteItems.some((f) => f.id === favId(r)), [favoriteItems]);
 
+  const agregarFavorito = useCallback(
+    async (r) => {
+      if (favoriteItems.some((f) => f.id === favId(r))) return;
+      const nuevo = { id: favId(r), route: r, station, savedAt: Date.now() };
+      dispatch(addFavorite(nuevo));
+      await StorageService.set(FAVORITES_KEY, [...favoriteItems, nuevo]);
+      await HapticsService.doublePulse();
+    },
+    [dispatch, favoriteItems, station]
+  );
+
   const handleToggleFavorite = useCallback(
     async (r) => {
       const id = favId(r);
@@ -83,14 +100,11 @@ const SelectRouteScreen = ({ navigation, route: navRoute }) => {
         await HapticsService.light();
         hablar('Ruta eliminada de favoritos');
       } else {
-        const nuevo = { id, route: r, station, savedAt: Date.now() };
-        dispatch(addFavorite(nuevo));
-        await StorageService.set(FAVORITES_KEY, [...favoriteItems, nuevo]);
-        await HapticsService.doublePulse();
+        await agregarFavorito(r);
         hablar(`${r.spokenName} hasta ${r.destino.name} guardada en favoritos`);
       }
     },
-    [dispatch, favoriteItems, station]
+    [dispatch, favoriteItems, agregarFavorito]
   );
 
   // ── Lectura en voz ─────────────────────────────────────────────────────────
@@ -107,9 +121,12 @@ const SelectRouteScreen = ({ navigation, route: navRoute }) => {
   useEffect(() => {
     const lineas = stationId ? lineasEnEstacion(stationId).map((l) => l.nombre) : [];
     hablar(
-      `Estás en ${station?.name ?? 'tu estación'}. ` +
+      (modoFavorito
+        ? `Nueva ruta favorita desde ${station?.name ?? 'tu estación'}. `
+        : `Estás en ${station?.name ?? 'tu estación'}. `) +
         (lineas.length ? `Pasan ${enumerar(lineas)}. ` : '') +
-        '¿A dónde vas? Escribe el nombre de tu destino, o toca Escuchar estaciones para oírlas todas.',
+        '¿A dónde vas? Escribe el nombre de tu destino, o toca Escuchar estaciones para oírlas todas. ' +
+        'Toca una estación una vez para escuchar su nombre y dos veces para elegirla.',
       600
     );
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -123,7 +140,7 @@ const SelectRouteScreen = ({ navigation, route: navRoute }) => {
       if (n === 0) {
         hablar(`No hay estaciones que coincidan con ${query}.`);
       } else if (n === 1) {
-        hablar(`Una coincidencia: ${coincidencias[0].name}. Tócala para elegirla.`);
+        hablar(`Una coincidencia: ${coincidencias[0].name}. Tócala dos veces para elegirla.`);
       } else {
         const primeras = coincidencias.slice(0, MAX_LEIDAS).map((e) => e.name);
         hablar(
@@ -144,7 +161,7 @@ const SelectRouteScreen = ({ navigation, route: navRoute }) => {
     Keyboard.dismiss();
     const lista = coincidencias;
     const textos = [
-      `${lista.length} estaciones. Toca la que quieras cuando la escuches.`,
+      `${lista.length} estaciones. Cuando escuches la tuya, tócala dos veces.`,
       ...lista.map((e) => e.name),
     ];
     setLeyendo(true);
@@ -173,10 +190,12 @@ const SelectRouteScreen = ({ navigation, route: navRoute }) => {
       `Destino: ${dest.name}. ` +
         (lista.length === 1 ? 'Te sugiero una opción. ' : `Te sugiero ${lista.length} opciones. `) +
         frases.join(' ') +
-        ' Toca una opción para empezar.',
+        (modoFavorito
+          ? ' Toca una opción una vez para escucharla y dos veces para guardarla en favoritos.'
+          : ' Toca una opción una vez para escucharla y dos veces para empezar.'),
       800
     );
-  }, [station]);
+  }, [station, modoFavorito]);
 
   const elegirDestino = useCallback(
     async (dest) => {
@@ -203,12 +222,50 @@ const SelectRouteScreen = ({ navigation, route: navRoute }) => {
   const handleSelectRoute = useCallback(
     async (r) => {
       detenerLectura();
+      if (modoFavorito) {
+        await agregarFavorito(r);
+        AudioFeedbackService.leerAhora(
+          `Ruta favorita guardada: ${r.spokenName} desde ${station?.name} hasta ${r.destino.name}. Ya está en tu pantalla de inicio.`
+        );
+        navigation.navigate('Home');
+        return;
+      }
       await HapticsService.doublePulse();
       AudioFeedbackService.anunciar(`Seleccionaste ${r.spokenName} hasta ${r.destino.name}`);
       dispatch(setSelectedRoute(r));
       navigation.navigate('Navigation', { route: r, station });
     },
-    [detenerLectura, dispatch, navigation, station]
+    [detenerLectura, dispatch, navigation, station, modoFavorito, agregarFavorito]
+  );
+
+  // 1 toque: escuchar la opción; 2 toques: elegirla.
+  const tocarRuta = useCallback(
+    (r) =>
+      toque(`ruta:${r.id}`, {
+        leer: ({ primera }) => {
+          detenerLectura();
+          HapticsService.light();
+          AudioFeedbackService.leerAhora(
+            fraseToque(fraseRuta(r, 0), primera, modoFavorito ? 'guardarla' : 'empezar')
+          );
+        },
+        elegir: () => handleSelectRoute(r),
+      }),
+    [toque, detenerLectura, handleSelectRoute, modoFavorito]
+  );
+
+  const tocarEstacion = useCallback(
+    (item, index) =>
+      toque(`est:${item.id}`, {
+        leer: ({ primera }) => {
+          detenerLectura();
+          setLeyendoIdx(index);
+          HapticsService.light();
+          AudioFeedbackService.leerAhora(fraseToque(item.name, primera));
+        },
+        elegir: () => elegirDestino(item),
+      }),
+    [toque, detenerLectura, elegirDestino]
   );
 
   const handleGoBack = useCallback(async () => {
@@ -242,9 +299,13 @@ const SelectRouteScreen = ({ navigation, route: navRoute }) => {
       accessible
       accessibilityRole="header"
       accessibilityLabel={
-        destino ? `Desde ${station?.name} hasta ${destino.name}` : `Desde ${station?.name}. ¿A dónde vas?`
+        (modoFavorito ? 'Nueva ruta favorita. ' : '') +
+        (destino ? `Desde ${station?.name} hasta ${destino.name}` : `Desde ${station?.name}. ¿A dónde vas?`)
       }
     >
+      {modoFavorito ? (
+        <Text style={[styles.headerLabel, { color: subColor }]}>★ Nueva ruta favorita</Text>
+      ) : null}
       <Text style={[styles.headerLabel, { color: subColor }]}>Desde</Text>
       <Text style={[styles.headerTitle, { color: textColor }]}>{station?.name ?? 'Estación'}</Text>
       {destino ? (
@@ -266,8 +327,8 @@ const SelectRouteScreen = ({ navigation, route: navRoute }) => {
           renderItem={({ item }) => (
             <RouteCard
               route={item}
-              onSelect={handleSelectRoute}
-              onToggleFavorite={handleToggleFavorite}
+              onSelect={tocarRuta}
+              onToggleFavorite={modoFavorito ? undefined : handleToggleFavorite}
               isFavorite={isFavorite(item)}
               isDark={isDark}
             />
@@ -376,7 +437,7 @@ const SelectRouteScreen = ({ navigation, route: navRoute }) => {
                 { borderBottomColor: borderColor },
                 activo && { backgroundColor: isDark ? COLORS.surfaceDark : COLORS.primaryLight },
               ]}
-              onPress={() => elegirDestino(item)}
+              onPress={() => tocarEstacion(item, index)}
               accessibilityRole="button"
               accessibilityLabel={`${item.name}. ${lineas.length} ${lineas.length === 1 ? 'línea' : 'líneas'}. ${index + 1} de ${coincidencias.length}`}
             >

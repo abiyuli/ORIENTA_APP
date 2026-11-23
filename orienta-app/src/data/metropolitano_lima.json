@@ -1,8 +1,23 @@
 {
   "coordenadas": {
-    "referencia": "Estaciones medidas con la app de mapeo AURA (GNSS promediado). El resto se ajustó interpolando el error entre estaciones medidas, según el orden norte-sur; fuera del tramo medido se usa el error de la medida más cercana.",
+    "referencia": "Estaciones medidas en campo: el 7/10/2026 se marcó dónde se detiene el bus (Regular A UNI→Central, Regular C Central→Angamos y Angamos→Tacna). \"andenes\" guarda el punto por sentido: en la Vía Expresa el bus hacia el norte para ~150 m más al norte que el bus hacia el sur. El resto sigue ajustado por interpolación.",
     "verificadas": [
-      "parada_uni"
+      "parada_uni",
+      "parada_parque_trabajo",
+      "parada_caqueta",
+      "parada_castilla",
+      "parada_tacna",
+      "parada_jiron_union",
+      "parada_colmena",
+      "parada_central",
+      "parada_estadio_nacional",
+      "parada_mexico",
+      "parada_canada",
+      "parada_javier_prado",
+      "parada_canaval_moreyra",
+      "parada_aramburu",
+      "parada_domingo_orue",
+      "parada_angamos"
     ]
   },
   "paraderos": [
@@ -168,77 +183,138 @@
       "lat_lineal": -12.0183,
       "lng_lineal": -77.0489,
       "fuente": "medido",
-      "precision_m": 2.8,
       "medido_el": "2026-09-30",
-      "verificado": true
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.02391,
+          "lng": -77.04918,
+          "prec_m": 10
+        }
+      }
     },
     {
       "id": "parada_parque_trabajo",
       "nombre": "Parque del Trabajo",
-      "lat": -12.029625,
-      "lng": -77.044287,
+      "lat": -12.02943,
+      "lng": -77.04433,
       "lat_lineal": -12.0256,
       "lng_lineal": -77.0456,
-      "fuente": "medido",
-      "precision_m": 4.7,
+      "fuente": "campo_2026-10-07",
       "medido_el": "2026-09-19",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.02943,
+          "lng": -77.04433,
+          "prec_m": 2
+        }
+      }
     },
     {
       "id": "parada_caqueta",
       "nombre": "Caquetá",
-      "lat": -12.035272,
-      "lng": -77.043837,
+      "lat": -12.03585,
+      "lng": -77.04373,
       "lat_lineal": -12.0333,
       "lng_lineal": -77.0425,
-      "fuente": "medido",
-      "precision_m": 5.9,
+      "fuente": "campo_2026-10-07",
       "medido_el": "2026-09-19",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.03585,
+          "lng": -77.04373,
+          "prec_m": 3
+        }
+      }
     },
     {
       "id": "parada_castilla",
       "nombre": "Ramón Castilla",
-      "lat": -12.042137,
-      "lng": -77.04136,
+      "lat": -12.04391,
+      "lng": -77.04151,
       "lat_lineal": -12.0398,
       "lng_lineal": -77.0392,
-      "fuente": "ajustado_interpolado",
+      "fuente": "campo_2026-10-07",
       "referencia": "parada_caqueta~parada_espana",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.04391,
+          "lng": -77.04151,
+          "prec_m": 3
+        }
+      }
     },
     {
       "id": "parada_tacna",
       "nombre": "Tacna",
-      "lat": -12.045306,
-      "lng": -77.040039,
+      "lat": -12.046405,
+      "lng": -77.03759,
       "lat_lineal": -12.0428,
       "lng_lineal": -77.0375,
-      "fuente": "ajustado_interpolado",
+      "fuente": "campo_2026-10-07",
       "referencia": "parada_caqueta~parada_espana",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.04682,
+          "lng": -77.03702,
+          "prec_m": 3
+        },
+        "Sur a Norte": {
+          "lat": -12.04599,
+          "lng": -77.03816,
+          "prec_m": 3
+        }
+      }
     },
     {
       "id": "parada_jiron_union",
       "nombre": "Jirón de la Unión",
-      "lat": -12.048475,
-      "lng": -77.036519,
+      "lat": -12.0489,
+      "lng": -77.033395,
       "lat_lineal": -12.0458,
       "lng_lineal": -77.0336,
-      "fuente": "ajustado_interpolado",
+      "fuente": "campo_2026-10-07",
       "referencia": "parada_caqueta~parada_espana",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.04858,
+          "lng": -77.03395,
+          "prec_m": 1
+        },
+        "Sur a Norte": {
+          "lat": -12.04922,
+          "lng": -77.03284,
+          "prec_m": 3
+        }
+      }
     },
     {
       "id": "parada_colmena",
       "nombre": "Colmena",
-      "lat": -12.052066,
-      "lng": -77.03865,
+      "lat": -12.05216,
+      "lng": -77.03275,
       "lat_lineal": -12.0492,
       "lng_lineal": -77.0353,
-      "fuente": "ajustado_interpolado",
+      "fuente": "campo_2026-10-07",
       "referencia": "parada_caqueta~parada_espana",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.05217,
+          "lng": -77.03279,
+          "prec_m": 2
+        },
+        "Sur a Norte": {
+          "lat": -12.05215,
+          "lng": -77.03271,
+          "prec_m": 2
+        }
+      }
     },
     {
       "id": "parada_dos_de_mayo",
@@ -278,222 +354,329 @@
     {
       "id": "parada_central",
       "nombre": "Estación Central",
-      "lat": -12.057938,
-      "lng": -77.040177,
+      "lat": -12.057775,
+      "lng": -77.035985,
       "lat_lineal": -12.0558,
       "lng_lineal": -77.0368,
-      "fuente": "medido",
-      "precision_m": 11.5,
+      "fuente": "campo_2026-10-07",
       "medido_el": "2026-09-19",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.05779,
+          "lng": -77.03603,
+          "prec_m": 34
+        },
+        "Sur a Norte": {
+          "lat": -12.05776,
+          "lng": -77.03594,
+          "prec_m": 49
+        }
+      }
     },
     {
       "id": "parada_estadio_nacional",
       "nombre": "Estadio Nacional",
-      "lat": -12.069038,
-      "lng": -77.036577,
+      "lat": -12.068765,
+      "lng": -77.032075,
       "lat_lineal": -12.0669,
       "lng_lineal": -77.0332,
-      "fuente": "ajustado_extrapolado",
+      "fuente": "campo_2026-10-07",
       "referencia": "parada_central",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.0693,
+          "lng": -77.03193,
+          "prec_m": 10
+        },
+        "Sur a Norte": {
+          "lat": -12.06823,
+          "lng": -77.03222,
+          "prec_m": 3
+        }
+      }
     },
     {
       "id": "parada_mexico",
       "nombre": "México",
-      "lat": -12.076038,
-      "lng": -77.034877,
+      "lat": -12.07677,
+      "lng": -77.02894,
       "lat_lineal": -12.0739,
       "lng_lineal": -77.0315,
-      "fuente": "ajustado_extrapolado",
+      "fuente": "campo_2026-10-07",
       "referencia": "parada_central",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.07754,
+          "lng": -77.02865,
+          "prec_m": 11
+        },
+        "Sur a Norte": {
+          "lat": -12.076,
+          "lng": -77.02923,
+          "prec_m": 4
+        }
+      }
     },
     {
       "id": "parada_canada",
       "nombre": "Canadá",
-      "lat": -12.083938,
-      "lng": -77.033177,
+      "lat": -12.082345,
+      "lng": -77.026595,
       "lat_lineal": -12.0818,
       "lng_lineal": -77.0298,
-      "fuente": "ajustado_extrapolado",
+      "fuente": "campo_2026-10-07",
       "referencia": "parada_central",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.08303,
+          "lng": -77.02636,
+          "prec_m": 2
+        },
+        "Sur a Norte": {
+          "lat": -12.08166,
+          "lng": -77.02683,
+          "prec_m": 2
+        }
+      }
     },
     {
       "id": "parada_javier_prado",
       "nombre": "Javier Prado",
-      "lat": -12.091538,
-      "lng": -77.026177,
+      "lat": -12.08927,
+      "lng": -77.023465,
       "lat_lineal": -12.0894,
       "lng_lineal": -77.0228,
-      "fuente": "ajustado_extrapolado",
+      "fuente": "campo_2026-10-07",
       "referencia": "parada_central",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.08977,
+          "lng": -77.02327,
+          "prec_m": 3
+        },
+        "Sur a Norte": {
+          "lat": -12.08877,
+          "lng": -77.02366,
+          "prec_m": 24
+        }
+      }
     },
     {
       "id": "parada_canaval_moreyra",
       "nombre": "Canaval y Moreyra",
-      "lat": -12.098238,
-      "lng": -77.028277,
+      "lat": -12.09696,
+      "lng": -77.02522,
       "lat_lineal": -12.0961,
       "lng_lineal": -77.0249,
-      "fuente": "ajustado_extrapolado",
+      "fuente": "campo_2026-10-07",
       "referencia": "parada_central",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.09799,
+          "lng": -77.02571,
+          "prec_m": 2
+        },
+        "Sur a Norte": {
+          "lat": -12.09593,
+          "lng": -77.02473,
+          "prec_m": 4
+        }
+      }
     },
     {
       "id": "parada_aramburu",
       "nombre": "Aramburú",
-      "lat": -12.106038,
-      "lng": -77.030177,
+      "lat": -12.102885,
+      "lng": -77.027295,
       "lat_lineal": -12.1039,
       "lng_lineal": -77.0268,
-      "fuente": "ajustado_extrapolado",
+      "fuente": "campo_2026-10-07",
       "referencia": "parada_central",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.10356,
+          "lng": -77.02741,
+          "prec_m": 3
+        },
+        "Sur a Norte": {
+          "lat": -12.10221,
+          "lng": -77.02718,
+          "prec_m": 26
+        }
+      }
     },
     {
       "id": "parada_domingo_orue",
       "nombre": "Domingo Orué",
-      "lat": -12.111938,
-      "lng": -77.031277,
+      "lat": -12.10853,
+      "lng": -77.026325,
       "lat_lineal": -12.1098,
       "lng_lineal": -77.0279,
-      "fuente": "ajustado_extrapolado",
+      "fuente": "campo_2026-10-07",
       "referencia": "parada_central",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.10935,
+          "lng": -77.0264,
+          "prec_m": 3
+        },
+        "Sur a Norte": {
+          "lat": -12.10771,
+          "lng": -77.02625,
+          "prec_m": 43
+        }
+      }
     },
     {
       "id": "parada_angamos",
       "nombre": "Angamos",
-      "lat": -12.117938,
-      "lng": -77.032277,
+      "lat": -12.11357,
+      "lng": -77.02602,
       "lat_lineal": -12.1158,
       "lng_lineal": -77.0289,
-      "fuente": "ajustado_extrapolado",
+      "fuente": "campo_2026-10-07",
       "referencia": "parada_central",
-      "verificado": false
+      "verificado": true,
+      "andenes": {
+        "Norte a Sur": {
+          "lat": -12.11436,
+          "lng": -77.02604,
+          "prec_m": 3
+        },
+        "Sur a Norte": {
+          "lat": -12.11278,
+          "lng": -77.026,
+          "prec_m": 10
+        }
+      }
     },
     {
       "id": "parada_ricardo_palma",
       "nombre": "Ricardo Palma",
-      "lat": -12.124238,
-      "lng": -77.033177,
+      "lat": -12.11987,
+      "lng": -77.02692,
       "lat_lineal": -12.1221,
       "lng_lineal": -77.0298,
       "fuente": "ajustado_extrapolado",
-      "referencia": "parada_central",
+      "referencia": "parada_angamos",
       "verificado": false
     },
     {
       "id": "parada_benavides",
       "nombre": "Benavides",
-      "lat": -12.130638,
-      "lng": -77.031877,
+      "lat": -12.12627,
+      "lng": -77.02562,
       "lat_lineal": -12.1285,
       "lng_lineal": -77.0285,
       "fuente": "ajustado_extrapolado",
-      "referencia": "parada_central",
+      "referencia": "parada_angamos",
       "verificado": false
     },
     {
       "id": "parada_28_julio",
       "nombre": "28 de Julio",
-      "lat": -12.135338,
-      "lng": -77.029477,
+      "lat": -12.13097,
+      "lng": -77.02322,
       "lat_lineal": -12.1332,
       "lng_lineal": -77.0261,
       "fuente": "ajustado_extrapolado",
-      "referencia": "parada_central",
+      "referencia": "parada_angamos",
       "verificado": false
     },
     {
       "id": "parada_plaza_flores",
       "nombre": "Plaza de Flores",
-      "lat": -12.140238,
-      "lng": -77.026577,
+      "lat": -12.13587,
+      "lng": -77.02032,
       "lat_lineal": -12.1381,
       "lng_lineal": -77.0232,
       "fuente": "ajustado_extrapolado",
-      "referencia": "parada_central",
+      "referencia": "parada_angamos",
       "verificado": false
     },
     {
       "id": "parada_balta",
       "nombre": "Balta",
-      "lat": -12.145938,
-      "lng": -77.023877,
+      "lat": -12.14157,
+      "lng": -77.01762,
       "lat_lineal": -12.1438,
       "lng_lineal": -77.0205,
       "fuente": "ajustado_extrapolado",
-      "referencia": "parada_central",
+      "referencia": "parada_angamos",
       "verificado": false
     },
     {
       "id": "parada_bulevar",
       "nombre": "Bulevar",
-      "lat": -12.150238,
-      "lng": -77.023477,
+      "lat": -12.14587,
+      "lng": -77.01722,
       "lat_lineal": -12.1481,
       "lng_lineal": -77.0201,
       "fuente": "ajustado_extrapolado",
-      "referencia": "parada_central",
+      "referencia": "parada_angamos",
       "verificado": false
     },
     {
       "id": "parada_estadio_union",
       "nombre": "Estadio Unión",
-      "lat": -12.156038,
-      "lng": -77.024477,
+      "lat": -12.15167,
+      "lng": -77.01822,
       "lat_lineal": -12.1539,
       "lng_lineal": -77.0211,
       "fuente": "ajustado_extrapolado",
-      "referencia": "parada_central",
+      "referencia": "parada_angamos",
       "verificado": false
     },
     {
       "id": "parada_escuela_militar",
       "nombre": "Escuela Militar",
-      "lat": -12.163238,
-      "lng": -77.025877,
+      "lat": -12.15887,
+      "lng": -77.01962,
       "lat_lineal": -12.1611,
       "lng_lineal": -77.0225,
       "fuente": "ajustado_extrapolado",
-      "referencia": "parada_central",
+      "referencia": "parada_angamos",
       "verificado": false
     },
     {
       "id": "parada_teran",
       "nombre": "Terán",
-      "lat": -12.170638,
-      "lng": -77.026477,
+      "lat": -12.16627,
+      "lng": -77.02022,
       "lat_lineal": -12.1685,
       "lng_lineal": -77.0231,
       "fuente": "ajustado_extrapolado",
-      "referencia": "parada_central",
+      "referencia": "parada_angamos",
       "verificado": false
     },
     {
       "id": "parada_rosario_villa",
       "nombre": "Rosario de Villa",
-      "lat": -12.176338,
-      "lng": -77.025177,
+      "lat": -12.17197,
+      "lng": -77.01892,
       "lat_lineal": -12.1742,
       "lng_lineal": -77.0218,
       "fuente": "ajustado_extrapolado",
-      "referencia": "parada_central",
+      "referencia": "parada_angamos",
       "verificado": false
     },
     {
       "id": "parada_matellini",
       "nombre": "Matellini",
-      "lat": -12.181938,
-      "lng": -77.021877,
+      "lat": -12.17757,
+      "lng": -77.01562,
       "lat_lineal": -12.1798,
       "lng_lineal": -77.0185,
       "fuente": "ajustado_extrapolado",
-      "referencia": "parada_central",
+      "referencia": "parada_angamos",
       "verificado": false
     }
   ],

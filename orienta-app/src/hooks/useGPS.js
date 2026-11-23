@@ -26,7 +26,18 @@ const haversineMeters = (lat1, lng1, lat2, lng2) => {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 };
 
-const fetchNearestStation = async (lat, lng) => {
+// Precisión (m) con la que ya se confía en el primer cálculo de estación.
+// En el Centro, España, Quilca y Central están a 300–400 m entre sí: un primer
+// fix de red/caché (hasta 100 m de error) bastaba para elegir la equivocada.
+const PRECISION_BUENA_M = 30;
+// Si no llega un fix tan bueno, se decide con el mejor recibido tras este tiempo.
+const ESPERA_MAX_MS = 8000;
+// Después del primer cálculo, solo se recalcula con fixes de esta precisión o mejor.
+const PRECISION_ACTUALIZAR_M = 60;
+// Histéresis: para cambiar de estación, la nueva debe estar al menos así de más cerca.
+const MARGEN_CAMBIO_M = 25;
+
+const estacionMasCercana = (lat, lng) => {
   let nearest = null;
   let minDist = Infinity;
   for (const p of stationsData.paraderos) {
@@ -36,15 +47,26 @@ const fetchNearestStation = async (lat, lng) => {
       nearest = p;
     }
   }
-  return {
-    id: nearest.id,
-    name: nearest.nombre,
-    distance: Math.round(minDist),
-    // Líneas reales que paran en la estación (antes estaba fijo en 'A').
-    lines: lineasEnEstacion(nearest.id).map((l) => l.codigo),
-    lineNames: lineasEnEstacion(nearest.id).map((l) => l.nombre),
-  };
+  return { paradero: nearest, dist: minDist };
 };
+
+const aEstacion = (p, dist) => ({
+  id: p.id,
+  name: p.nombre,
+  distance: Math.round(dist),
+  lat: p.lat,
+  lng: p.lng,
+  // Líneas reales que paran en la estación (antes estaba fijo en 'A').
+  lines: lineasEnEstacion(p.id).map((l) => l.codigo),
+  lineNames: lineasEnEstacion(p.id).map((l) => l.nombre),
+});
+
+const fetchNearestStation = async (lat, lng) => {
+  const { paradero, dist } = estacionMasCercana(lat, lng);
+  return aEstacion(paradero, dist);
+};
+
+export { estacionMasCercana, PRECISION_BUENA_M, ESPERA_MAX_MS, MARGEN_CAMBIO_M };
 
 export const useGPS = () => {
   const dispatch = useDispatch();
@@ -52,10 +74,13 @@ export const useGPS = () => {
     useSelector((s) => s.gps);
 
   const stationFetchedRef = useRef(false);
+  const estacionRef = useRef(null); // { id, lat, lng }
+  const mejorFixRef = useRef(null); // mejor fix antes del primer cálculo
+  const esperaRef = useRef(null);
 
   // Busca la estación más cercana a las coordenadas dadas
   const fetchStation = useCallback(
-    async (lat, lng) => {
+    async (lat, lng, prec = null) => {
       dispatch(setLoading(true));
       try {
         const station = await fetchNearestStation(lat, lng);
@@ -65,7 +90,9 @@ export const useGPS = () => {
           distM: station.distance,
           lat,
           lng,
+          prec,
         });
+        estacionRef.current = { id: station.id, lat: station.lat, lng: station.lng };
         dispatch(setNearestStation(station));
         await HapticsService.light();
       } catch {
@@ -90,16 +117,41 @@ export const useGPS = () => {
             latitude: loc.latitude,
             longitude: loc.longitude,
             accuracy: loc.accuracy,
+            speed: loc.speed ?? null,
             timestamp: new Date().toISOString(),
           })
         );
 
-        // Fetch de estación solo en el primer fix GPS
+        const prec = loc.accuracy ?? 999;
+
+        // 1) Primer cálculo: esperar un fix preciso (o el mejor en ESPERA_MAX_MS).
         if (!stationFetchedRef.current) {
-          stationFetchedRef.current = true;
-          RegistroCampo.anotar('primer_fix', { prec: loc.accuracy ?? null });
-          fetchStation(loc.latitude, loc.longitude);
+          if (!mejorFixRef.current || prec < mejorFixRef.current.prec) {
+            mejorFixRef.current = { lat: loc.latitude, lng: loc.longitude, prec };
+          }
+          const decidir = () => {
+            if (stationFetchedRef.current || !mejorFixRef.current) return;
+            stationFetchedRef.current = true;
+            clearTimeout(esperaRef.current);
+            const f = mejorFixRef.current;
+            RegistroCampo.anotar('primer_fix', { prec: f.prec });
+            fetchStation(f.lat, f.lng, f.prec);
+          };
+          if (prec <= PRECISION_BUENA_M) decidir();
+          else if (!esperaRef.current) esperaRef.current = setTimeout(decidir, ESPERA_MAX_MS);
+          return;
         }
+
+        // 2) Luego: si el fix es bueno y otra estación queda claramente más cerca, cambiar.
+        const actual = estacionRef.current;
+        if (!actual || prec > PRECISION_ACTUALIZAR_M) return;
+        const { paradero, dist } = estacionMasCercana(loc.latitude, loc.longitude);
+        if (!paradero || paradero.id === actual.id) return;
+        const distActual = haversineMeters(loc.latitude, loc.longitude, actual.lat, actual.lng);
+        if (distActual - dist < MARGEN_CAMBIO_M) return;
+        RegistroCampo.anotar('estacion_cambio', { de: actual.id, a: paradero.id, prec });
+        estacionRef.current = { id: paradero.id, lat: paradero.lat, lng: paradero.lng };
+        dispatch(setNearestStation(aEstacion(paradero, dist)));
       },
       (err) => {
         RegistroCampo.error('gps', err);
@@ -108,6 +160,9 @@ export const useGPS = () => {
     );
 
     return () => {
+      clearTimeout(esperaRef.current);
+      esperaRef.current = null;
+      mejorFixRef.current = null;
       if (unsubscribe) unsubscribe();
       dispatch(setTracking(false));
     };

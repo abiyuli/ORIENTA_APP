@@ -64,3 +64,86 @@ describe('a qué embarque guía', () => {
     expect(planAnden(opciones, { id: 'parada_central', name: 'Estación Central' }, 'Norte a Sur', ruta('Regular A'))).toBeNull();
   });
 });
+
+describe('mapa revisado de la UNI (grabación del 3/11: espina + puertas)', () => {
+  // El mapa real de la app tiene coordenadas exteriores: se usa el centro tal cual.
+  const UNI_REAL = { id: 'x', name: 'Estación UNI' };
+  const plan = (sentido, nombre) => planAnden(mapaReal(), UNI_REAL, sentido, ruta(nombre));
+  const mapaReal = () => ({
+    centros: mapa.centros.map((c) => ({ ...c, lat: c.geolocalizacion_outdoor?.lat, lng: c.geolocalizacion_outdoor?.lng })),
+  });
+  it('la zona revisada va primero, conectada desde la entrada, y basada en la grabación', () => {
+    const z = mapa.centros.find((c) => c.nombre === 'Estación UNI').zonas[0];
+    expect(z.basadoEn).toBe('zn_grmw0xnh5q');
+    expect(z.origen.lat).not.toBeNull();
+    expect(z.puntos.filter((p) => p.tipo === 'destino')).toHaveLength(13);
+  });
+  it('los nodos del pasillo nunca se eligen como andén', () => {
+    for (const [s, r] of [['Sur a Norte', 'Regular A'], ['Norte a Sur', 'Expreso 13'], ['Sur a Norte', 'Superexpreso']]) {
+      const p = plan(s, r);
+      expect(p.anden.tipo).toBe('destino');
+      expect(p.anden.nombre).toMatch(/^Embarque/);
+    }
+  });
+  it('guía a la puerta 1 del embarque que corresponde', () => {
+    expect(plan('Sur a Norte', 'Regular A').anden.nombre).toBe('Embarque Norte 1 (Línea A), puerta 1');
+    expect(plan('Norte a Sur', 'Regular A').anden.nombre).toBe('Embarque Sur 1 (Línea A)');
+    expect(plan('Norte a Sur', 'Expreso 9').anden.nombre).toBe('Embarque Sur 3 (5, 8, 9), puerta 1');
+    expect(plan('Sur a Norte', 'Expreso 5').anden.nombre).toBe('Embarque Norte 3 (5, 8), puerta 1');
+  });
+});
+
+describe('mapa de la Estación Central (Gustavo 21/11, revisado 22/11)', () => {
+  const CENTRAL = { id: 'x', name: 'Estación Central' };
+  const conGps = () => ({
+    centros: mapa.centros.map((c) => ({ ...c, lat: c.geolocalizacion_outdoor?.lat, lng: c.geolocalizacion_outdoor?.lng })),
+  });
+  const plan = (sentido, nombre, m = conGps()) => planAnden(m, CENTRAL, sentido, ruta(nombre));
+  it('10 embarques (5 norte, 5 sur) y 6 salidas, todo conectado', () => {
+    const z = mapa.centros.find((c) => c.id === 'ct_de62856626b3').zonas[0];
+    const emb = z.puntos.filter((p) => p.tipo === 'destino');
+    expect(emb).toHaveLength(10);
+    expect(emb.filter((p) => /norte/i.test(p.nombre))).toHaveLength(5);
+    expect(z.puntos.filter((p) => /^Salida/.test(p.nombre))).toHaveLength(6);
+    expect(z.conexiones.length).toBeGreaterThanOrEqual(z.puntos.length - 1);
+  });
+  it('GPS en el Paseo de los Héroes Navales (antes estaba ~460 m corrido)', () => {
+    const c = mapa.centros.find((x) => x.id === 'ct_de62856626b3').geolocalizacion_outdoor;
+    expect(c.lat).toBeCloseTo(-12.0579, 3);
+    expect(c.lng).toBeCloseTo(-77.0359, 3);
+  });
+  it('guía al embarque de la línea y el sentido', () => {
+    expect(plan('Sur a Norte', 'Regular C').anden.nombre).toBe('Embarque Norte 4 (Línea C)');
+    expect(plan('Norte a Sur', 'Regular C').anden.nombre).toBe('Embarque Sur 8 (Línea C)');
+    expect(plan('Sur a Norte', 'Regular A').anden.nombre).toBe('Embarque Norte 3 (Línea A)');
+    expect(plan('Norte a Sur', 'Regular B').anden.nombre).toBe('Embarque Sur 10 (B, 6, 7, 8)');
+    expect(plan('Sur a Norte', 'Expreso 9').anden.nombre).toBe('Embarque Norte 5 (8, 9)');
+  });
+  it('un mapa grabado con embarques sin nombre no le gana al mapa con nombres', () => {
+    const m = conGps();
+    const central = m.centros.find((c) => c.id === 'ct_de62856626b3');
+    central.zonas = [{
+      id: 'zn_grabado_sin_nombres',
+      puntos: [
+        { id: 'a', nombre: 'Entrada de la estación', tipo: 'origen', x: 0, y: 0 },
+        { id: 'b', nombre: 'Embarque', tipo: 'destino', x: 30, y: 0 },
+      ],
+      conexiones: [{ id: 'c', puntoAId: 'a', puntoBId: 'b', distancia: 30 }],
+    }, ...central.zonas];
+    const p = plan('Sur a Norte', 'Regular C', m);
+    expect(p.zonaId).toBe('zn_central_rev');
+    expect(p.anden.nombre).toBe('Embarque Norte 4 (Línea C)');
+  });
+});
+
+describe('UNI a escala real (largo medido el 18/11/2026)', () => {
+  it('es un solo pasillo: la entrada está en su línea y el embarque más lejano a ~82 m', () => {
+    const z = mapa.centros.find((c) => c.id === 'ct_2e327e2c5709').zonas[0];
+    const lejos = Math.max(...z.puntos.filter((p) => p.tipo === 'destino').map((p) => Math.hypot(p.x, p.y)));
+    expect(lejos).toBeGreaterThan(75);
+    expect(lejos).toBeLessThan(90);
+    const pasillo = z.puntos.filter((p) => p.interno);
+    const r = (p) => (Math.atan2(p.x, p.y) * 180) / Math.PI;
+    for (const p of pasillo) expect(Math.abs(r(p) - r(pasillo[pasillo.length - 1]))).toBeLessThan(1);
+  });
+});

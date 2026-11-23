@@ -13,7 +13,7 @@ import { HapticsService } from '../services/haptics/HapticsService';
 import { useSelector } from 'react-redux';
 import { useNavigationLogic } from '../hooks/useNavigation';
 import { useArrivalDetection } from '../hooks/useArrivalDetection';
-import { useBluetoothStatus } from '../hooks/useBluetoothStatus';
+import { useVisionViaje } from '../hooks/useVisionViaje';
 import { useNetworkState } from '../hooks/useNetworkState';
 import MapViewer from '../components/navigation/MapViewer';
 import ArrivalAlert from '../components/navigation/ArrivalAlert';
@@ -27,7 +27,16 @@ import { useAura } from '../hooks/useAura';
 import { planAnden } from '../services/aura/auraEstaciones';
 import LocationService, { GPS_SIMULADO } from '../services/location/LocationService';
 import AuraService from '../services/aura/AuraService';
+import { fraseTarjeta, nombreParaPersona } from '../services/aura/FrasesPasillo';
 import RegistroCampo from '../services/registro/RegistroCampo';
+import { FEATURES } from '../config/appConfig';
+
+// Más de 4 m/s (≈15 km/h) en 3 lecturas buenas seguidas = va en el bus.
+const VEL_EN_BUS_MS = 4;
+const LECTURAS_EN_BUS = 3;
+// Para la cámara: tras la última lectura rápida, sigue "en el bus" este tiempo
+// (paradas, semáforos). Al bajar y caminar, la visión vuelve sola.
+const BUS_SIGUE_MS = 45000;
 import MarcasDePrueba from '../components/navigation/MarcasDePrueba';
 
 // ── Patrones hápticos ────────────────────────────────────────────────────────
@@ -60,7 +69,6 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
   const shapeCoords   = selectedRoute?.id ? (ROUTE_SHAPES[selectedRoute.id] ?? null) : null;
 
   const isOffline = useSelector((s) => s.ui.isOffline);
-  const { isConnected: btConnected, habilitado: btHabilitado } = useBluetoothStatus();
   const { location } = useSelector((s) => s.gps);
 
   useNetworkState();
@@ -71,6 +79,11 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
   const guiaInterior = aura.estado?.interior;
   const guiandoInterior = !!guiaInterior?.navegando;
   const puntoCercano = guiaInterior?.puntoCercano ?? null;
+  // Puntos de la zona de la guía (fusión con letreros y nombres para la persona).
+  const puntosZonaGuia = aura.opciones?.centros?.find((c) => c.id === planInterior?.centroId)
+    ?.zonas?.find((z) => z.id === planInterior?.zonaId)?.puntos ?? null;
+  // "Pasillo 3" no le dice nada a la persona: "el pasillo central, frente a Embarque Sur 1".
+  const lugarCercano = puntoCercano ? nombreParaPersona(puntoCercano, puntosZonaGuia) : '';
 
   const handleGuiarAnden = useCallback(async () => {
     if (!planInterior) return;
@@ -83,8 +96,86 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
     if (!puntoCercano) return;
     await HapticsService.medium();
     aura.confirmarPosicion(puntoCercano.id);
-    AudioFeedbackService.speak(`Posición corregida en ${puntoCercano.nombre}.`);
-  }, [aura, puntoCercano]);
+    AudioFeedbackService.speak(`Posición corregida: ${lugarCercano}.`);
+  }, [aura, puntoCercano, lugarCercano]);
+
+  // Ya en el bus: apagar la guía interior. En la prueba del 7/10 los sensores
+  // siguieron encendidos todo el viaje y el algoritmo dijo "Subiste un piso"
+  // ~40 veces (y "te has desviado") encima de los avisos de parada.
+  const sensoresInteriorActivos = !!aura.estado?.sensoresActivos || guiandoInterior;
+  const lecturasRapidasRef = useRef(0);
+  const interiorApagadoRef = useRef(false);
+  useEffect(() => {
+    if (!sensoresInteriorActivos) {
+      interiorApagadoRef.current = false;
+      lecturasRapidasRef.current = 0;
+      return;
+    }
+    const v = location?.speed;
+    const buena = (location?.accuracy ?? 999) <= 30;
+    lecturasRapidasRef.current = buena && v != null && v > VEL_EN_BUS_MS ? lecturasRapidasRef.current + 1 : 0;
+    if (lecturasRapidasRef.current >= LECTURAS_EN_BUS && !interiorApagadoRef.current) {
+      interiorApagadoRef.current = true;
+      RegistroCampo.anotar('aura_auto_apagado', { motivo: 'en_bus', vel: v });
+      aura.cancelar().catch(() => {});
+    }
+  }, [location, sensoresInteriorActivos]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ── Fase del viaje (para decidir qué dice la cámara) ─────────────────────
+  const rapidasRef = useRef(0);
+  const [ultimoRapidoT, setUltimoRapidoT] = useState(0);
+  useEffect(() => {
+    const v = location?.speed;
+    const buena = (location?.accuracy ?? 999) <= 30;
+    rapidasRef.current = buena && v != null && v > VEL_EN_BUS_MS ? rapidasRef.current + 1 : 0;
+    if (rapidasRef.current >= LECTURAS_EN_BUS) setUltimoRapidoT(Date.now());
+  }, [location]);
+  const enBus = ultimoRapidoT > 0 && Date.now() - ultimoRapidoT < BUS_SIGUE_MS;
+  const faseViaje = enBus
+    ? 'bus'
+    : guiandoInterior
+    ? 'estacion'
+    : guiaInterior?.llegada
+    ? 'anden'
+    : 'caminando';
+
+  // ── Cámara del pecho (Raspberry): obstáculos, podotáctil, letreros ───────
+  const vision = useVisionViaje({
+    fase: faseViaje,
+    anden: planInterior?.anden ?? null,
+    restanteM: guiaInterior?.restanteM ?? null,
+    ultimoEventoAura: aura.ultimoEvento,
+    confirmarPosicion: (puntoId) => {
+      // Ya se dijo "Confirmado: estás en…": la ruta recalculada no se vuelve a anunciar.
+      aura.corregirPosicion(puntoId);
+      RegistroCampo.anotar('vision_confirma_anden', { puntoId });
+    },
+    // Fusión pasos + letreros: los puntos de la zona de la guía y la posición por pasos.
+    puntosZona: puntosZonaGuia,
+    posicion: guiaInterior?.inercial ?? null,
+    gps: location ?? null,
+    // Letrero cercano en el camino: la persona está unos metros antes (según `tam`), no en la puerta.
+    corregirPosicion: (puntoId, tam) => {
+      aura.corregirPorLetrero(puntoId, tam);
+      RegistroCampo.anotar('vision_corrige_posicion', { puntoId, tam: tam ?? null });
+    },
+  });
+  const faseAnteriorRef = useRef(faseViaje);
+  useEffect(() => {
+    if (faseAnteriorRef.current !== faseViaje) {
+      RegistroCampo.anotar('fase_viaje', { de: faseAnteriorRef.current, a: faseViaje });
+      faseAnteriorRef.current = faseViaje;
+    }
+  }, [faseViaje]);
+
+  // Al salir de la navegación, que la guía interior no siga hablando.
+  const auraRef = useRef(aura);
+  auraRef.current = aura;
+  useEffect(() => () => {
+    if (auraRef.current.estado?.sensoresActivos || auraRef.current.estado?.interior?.navegando) {
+      auraRef.current.cancelar().catch(() => {});
+    }
+  }, []);
 
   const nombreLinea = selectedRoute?.spokenName ?? `Línea ${selectedRoute?.line ?? ''}`;
 
@@ -149,13 +240,14 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
       AudioFeedbackService.speak(
         `Aproximándote a ${destination?.name ?? 'tu destino'}. ${
           distanceToNext ? formatDistance(distanceToNext) + ' restantes.' : ''
-        }`
+        }`,
+        { critico: true }
       );
       setAlertDismissed(false);
       setShowAlert(true);
     } else if (navStatus === 'arrived') {
       hapticLongPulse();
-      AudioFeedbackService.speak(`¡Llegaste! Esta es tu parada: ${destination?.name ?? 'destino'}`);
+      AudioFeedbackService.speak(`¡Llegaste! Esta es tu parada: ${destination?.name ?? 'destino'}`, { critico: true });
       setAlertDismissed(false);
       setShowAlert(true);
     }
@@ -181,17 +273,14 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
           ? `Próxima parada: ${nextStop.name}. Bájate ahí y cambia a ${t.lineaSiguiente}.`
           : esDestino
           ? `Próxima parada: ${nextStop.name}. Es tu destino, prepárate para bajar.`
-          : `Próxima parada: ${nextStop.name}`
+          : `Próxima parada: ${nextStop.name}`,
+        { critico: true }
       );
     }
   }, [currentStopIndex, stopsWithCoords, selectedRoute, navStatus]);
 
-  // ── Reacciona a pérdida de BT ─────────────────────────────────────────────
-  useEffect(() => {
-    if (btHabilitado && !btConnected) {
-      AudioFeedbackService.speak('Dispositivo Bluetooth desconectado. Modo local activado.');
-    }
-  }, [btConnected, btHabilitado]);
+  // La pérdida de la cámara la avisa useVisionViaje, y SOLO si estaba
+  // conectada (antes decía "desconectado" apenas se abría la pantalla).
 
   const handleDismissAlert = useCallback(() => {
     setShowAlert(false);
@@ -221,20 +310,44 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <SafeAreaView style={[styles.root, isDark && styles.rootDark]} edges={['top']}>
+    <SafeAreaView
+      style={[styles.root, isDark && styles.rootDark, !FEATURES.mapaCalles && { backgroundColor: isDark ? '#0A0A14' : '#F4F6FA' }]}
+      edges={['top']}
+    >
 
       {/* ── MAPA — capa base, llena toda la pantalla ────────────────────── */}
       {/* El mapa es para quien ve: para TalkBack se oculta (su información
           está en el panel de abajo y si no, TalkBack se mete en el mapa web). */}
-      <View style={StyleSheet.absoluteFillObject} importantForAccessibility="no-hide-descendants">
-        <MapViewer
-          stops={stopsWithCoords}
-          shapeCoords={shapeCoords}
-          currentPosition={location}
-          routeColor={routeColor}
-          currentStopIndex={currentStopIndex}
-        />
-      </View>
+      {FEATURES.mapaCalles ? (
+        <View style={StyleSheet.absoluteFillObject} importantForAccessibility="no-hide-descendants">
+          <MapViewer
+            stops={stopsWithCoords}
+            shapeCoords={shapeCoords}
+            currentPosition={location}
+            routeColor={routeColor}
+            currentStopIndex={currentStopIndex}
+          />
+        </View>
+      ) : (
+        // Sin mapa: entre la barra de estado y el panel, lo que viene después
+        // de la próxima parada (la próxima ya está en el panel), en grande.
+        <View
+          style={[styles.siguientesArea, { bottom: overlayHeight }]}
+          importantForAccessibility="no-hide-descendants"
+        >
+          <Text style={[styles.siguientesTitulo, { color: isDark ? '#CCCCDD' : '#444444' }]}>DESPUÉS</Text>
+          {stopsWithCoords.slice(currentStopIndex + 1, Math.min(currentStopIndex + 4, stopsWithCoords.length - 1)).map((s, i) => (
+            <Text key={`${s.name}-${i}`} style={[styles.siguienteNombre, { color: isDark ? '#FFFFFF' : '#111111' }]} numberOfLines={1}>
+              ↓ {s.name}
+            </Text>
+          ))}
+          {currentStopIndex < stopsWithCoords.length - 1 && (
+            <Text style={[styles.siguienteNombre, styles.siguienteDestino, { color: isDark ? '#FF8A80' : '#B00020' }]} numberOfLines={2}>
+              {stopsWithCoords.length - 1 - currentStopIndex > 4 ? '⋮\n' : ''}🏁 {destination?.name ?? ''}
+            </Text>
+          )}
+        </View>
+      )}
 
       {/* ── UI LAYER — sobre el mapa, toca a través del vacío ───────────── */}
       <View style={[styles.container, { pointerEvents: 'box-none' }]}>
@@ -243,18 +356,18 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
         <View
           style={[styles.statusBar, { backgroundColor: isDark ? 'rgba(20,20,40,0.95)' : 'rgba(255,255,255,0.92)' }]}
           accessible={true}
-          accessibilityLabel={`${btHabilitado ? `Conexión Bluetooth ${btConnected ? 'activa' : 'inactiva'}. ` : ''}GPS ${location ? 'activo' : 'inactivo'}.`}
+          accessibilityLabel={`${vision.habilitado ? `Cámara ${vision.conectada ? 'conectada' : 'no conectada'}. ` : ''}GPS ${location ? 'activo' : 'inactivo'}.`}
           accessibilityHint="Sistema de navegación"
         >
-          {btHabilitado && <StatusIndicator label="BT" active={btConnected} color="#00AAFF" />}
+          {vision.habilitado && <StatusIndicator label="CÁM" active={vision.conectada} color="#00AAFF" />}
           <StatusIndicator label="GPS" active={!!location} color={COLORS.success} />
-          {btHabilitado && !btConnected && (
+          {vision.perdida && (
             <Text
               style={styles.btWarning}
               accessible={false}
               importantForAccessibility="no"
             >
-              Modo local
+              Sin cámara
             </Text>
           )}
           {isOffline && (
@@ -357,13 +470,13 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
             style={[styles.auraCard, { backgroundColor: isDark ? COLORS.cardBgDark : '#FFFFFF', borderLeftColor: routeColor }]}
             onPress={aura.repetirIndicacion}
             accessibilityRole="button"
-            accessibilityLabel={`${guiaInterior?.siguienteIndicacion?.texto ?? 'Siguiendo la ruta'}. ${
+            accessibilityLabel={`${fraseTarjeta(guiaInterior, { conFalta: false }) ?? 'Siguiendo la ruta'} ${
               guiaInterior?.restanteM != null ? `Faltan ${Math.round(guiaInterior.restanteM)} metros.` : ''
             }`}
             accessibilityHint="Toca para repetir la indicación"
           >
             <Text style={[styles.auraCardText, { color: isDark ? COLORS.textDark : COLORS.text }]} importantForAccessibility="no">
-              {guiaInterior?.siguienteIndicacion?.texto ?? 'Siguiendo la ruta…'}
+              {fraseTarjeta(guiaInterior, { conFalta: false }) ?? 'Siguiendo la ruta…'}
             </Text>
             {guiaInterior?.restanteM != null && (
               <Text style={styles.auraCardSub} importantForAccessibility="no">
@@ -383,11 +496,11 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
             onPress={handleEstoyAqui}
             accessible={true}
             accessibilityRole="button"
-            accessibilityLabel={`Estoy aquí en ${puntoCercano.nombre}. Toca para corregir tu posición.`}
+            accessibilityLabel={`Estoy aquí: ${lugarCercano}. Toca para corregir tu posición.`}
             accessibilityHint="Úsalo solo cuando estés parado sobre este punto conocido"
           >
             <Text style={styles.estoyAquiBtnText} importantForAccessibility="no">📍 Estoy aquí</Text>
-            <Text style={styles.estoyAquiBtnSub} importantForAccessibility="no">{puntoCercano.nombre}</Text>
+            <Text style={styles.estoyAquiBtnSub} importantForAccessibility="no">{lugarCercano}</Text>
           </TouchableOpacity>
         )}
 
@@ -395,6 +508,7 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
         {RegistroCampo.activo && (
           <MarcasDePrueba
             bottom={overlayHeight + SPACING.lg}
+            puerta={guiandoInterior ? { puntos: puntosZonaGuia, posicion: guiaInterior?.inercial ?? null } : null}
             contexto={{
               proxima: nextStop?.name ?? null,
               indice: currentStopIndex,
@@ -412,6 +526,25 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
                 : null,
             }}
           />
+        )}
+
+        {/* ── LEER LETRERO (cámara del pecho) ─────────────────────────────── */}
+        {vision.conectada && (faseViaje !== 'bus' || !FEATURES.reposoEnBus) && (
+          <TouchableOpacity
+            style={[styles.floatingBtn, styles.leerBtn, { bottom: overlayHeight + SPACING.lg + 76, backgroundColor: isDark ? COLORS.cardBgDark : '#FFFFFF' }]}
+            onPress={vision.leerLetrero}
+            onLongPress={vision.buscarPersonal}
+            accessible={true}
+            accessibilityRole="button"
+            accessibilityLabel="Leer letrero"
+            accessibilityHint="La cámara lee el letrero que tienes al frente. Mantén presionado para buscar personal de la ATU."
+            accessibilityActions={[{ name: 'longpress', label: 'Buscar personal de la ATU' }]}
+            onAccessibilityAction={(e) => { if (e.nativeEvent.actionName === 'longpress') vision.buscarPersonal(); }}
+          >
+            <Text style={[styles.floatingBtnText, isDark && { color: COLORS.primaryOnDark }]} accessible={false} importantForAccessibility="no">
+              👁 Leer letrero
+            </Text>
+          </TouchableOpacity>
         )}
 
         {/* ── BOTÓN FLOTANTE (Bajarme en otra) ───────────────────────────── */}
@@ -447,6 +580,18 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#000' },
   rootDark: { backgroundColor: '#0A0A14' },
+  // Vista sin mapa (FEATURES.mapaCalles = false)
+  siguientesArea: {
+    position: 'absolute',
+    top: 90,
+    left: SPACING.md,
+    right: SPACING.md,
+    justifyContent: 'center',
+    paddingHorizontal: SPACING.sm,
+  },
+  siguientesTitulo: { fontSize: 18, fontWeight: '700', letterSpacing: 1.5, marginBottom: SPACING.sm },
+  siguienteNombre: { fontSize: 28, fontWeight: '600', paddingVertical: 4 },
+  siguienteDestino: { fontWeight: '800', marginTop: SPACING.sm },
   container: { flex: 1 },
 
   // Status bar
@@ -508,6 +653,10 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.sm,
     ...SHADOW.lg,
     zIndex: 10,
+  },
+  leerBtn: {
+    minHeight: 60,
+    justifyContent: 'center',
   },
   auraBtn: {
     position: 'absolute',

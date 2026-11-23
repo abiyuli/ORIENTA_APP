@@ -1,0 +1,21 @@
+{
+  "_instrucciones": [
+    "PLANTILLA de anchos para la Estación Central (tarea T9). NO tiene medidas: el mapa de la Central todavía no está grabado.",
+    "1. Graba la Central (un punto por cruce, esquina, pie y tope de cada escalera o ascensor, y cada embarque; en el hall, su eje).",
+    "2. Copia este archivo como anchos_central.json (no edites la plantilla) y completa:",
+    "   - zona: el id de la zona revisada de la Central en el mapa (zn_...).",
+    "   - conexiones: el ancho caminable medido con wincha, en metros, por par de puntos: \"<id punto A>|<id punto B>\": 3.0 (el orden de A y B no importa).",
+    "   - por_nombre: un ancho para todas las conexiones cuyos DOS puntos contienen ese texto en el nombre, p. ej. \"Andén norte\": 4.0.",
+    "   - por_defecto: ancho de las conexiones que no estén en las dos listas anteriores; null = dejarlas sin ancho (la app usa 2 m).",
+    "   Prioridad: conexiones > por_nombre > por_defecto. Rango válido: 0.6 a 40 m.",
+    "   Las escaleras y ascensores (nivel distinto o 1.2 m de desnivel) no llevan ancho: la app las trata como portales.",
+    "3. Aplica (escribe un archivo NUEVO; no sobrescribas aura_mapas.json ni aura_mapas_2026-11-03_12-15.json):",
+    "   python datos\\mapas-interiores\\poner_anchos.py <mapa>.json anchos_central.json -o <mapa_con_anchos>.json",
+    "4. Revisa el reporte (conexiones con ancho / sin ancho / escaleras) y sigue con los pasos 3 y 4 de T9 en docs/codex/02_TAREAS.md.",
+    "Las claves que empiezan con _ las ignora poner_anchos.py."
+  ],
+  "zona": "COMPLETAR_id_de_la_zona_de_la_Central",
+  "por_defecto": null,
+  "conexiones": {},
+  "por_nombre": {}
+}

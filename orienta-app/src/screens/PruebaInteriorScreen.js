@@ -9,10 +9,12 @@
 //   · "Estoy aquí" sobre cualquier punto, para corregir la deriva.
 //   · Medir un tramo: marca inicio, camina una distancia conocida (p. ej. 10 m
 //     con wincha) y compara con lo que midió la app.
+//   · GRABAR UN MAPA NUEVO caminando: pasillo recto + ramas a cada embarque
+//     (GrabadorMapa.js). "Usar este mapa en la app" lo carga sin recompilar.
 // Todo queda en el registro de prueba (tipos aura_estado, aura_evento, lab).
 
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { View, Text, ScrollView, Pressable, StyleSheet, Alert, useWindowDimensions, useColorScheme } from 'react-native';
+import { View, Text, TextInput, ScrollView, Pressable, StyleSheet, Alert, useWindowDimensions, useColorScheme } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAura, CALIBRACION_MS } from '../hooks/useAura';
 import AuraService from '../services/aura/AuraService';
@@ -21,6 +23,10 @@ import { AudioFeedbackService } from '../services/audio/AudioFeedbackService';
 import { HapticsService } from '../services/haptics/HapticsService';
 import MiniMapaInterior from '../components/navigation/MiniMapaInterior';
 import { COLORS, SPACING, BORDER_RADIUS } from '../utils/constants';
+import {
+  TIPO, nuevaGrabacion, agregarPunto, deshacer, nombreSugerido, avisoNombre, resumen, aZona, combinarMapa,
+} from '../services/aura/GrabadorMapa';
+import MapaGrabado from '../services/aura/MapaGrabado';
 
 const CARDINALES = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
 const cardinal = (g) => (Number.isFinite(g) ? CARDINALES[Math.round((((g % 360) + 360) % 360) / 45) % 8] : '—');
@@ -67,6 +73,14 @@ const PruebaInteriorScreen = ({ navigation }) => {
   const puntos = zona?.puntos ?? [];
   const origen = puntos.find((p) => p.id === origenId) ?? puntos.find((p) => p.tipo === 'origen') ?? puntos[0] ?? null;
   const destino = puntos.find((p) => p.id === destinoId) ?? null;
+
+  // Prueba de pisos: punto del piso más bajo y del más alto de la zona.
+  const niveles = [...new Set(puntos.map((p) => p.nivel))].sort((a, b) => a - b);
+  const multinivel = niveles.length > 1;
+  const elegir = (nivel, tipo) =>
+    puntos.find((p) => p.nivel === nivel && p.tipo === tipo) ?? puntos.find((p) => p.nivel === nivel) ?? null;
+  const puntoBajo = multinivel ? elegir(niveles[0], 'origen') : null;
+  const puntoAlto = multinivel ? elegir(niveles[niveles.length - 1], 'destino') : null;
 
   // ── Estado en vivo ──────────────────────────────────────────────────────
   const interior = estado?.interior;
@@ -115,6 +129,37 @@ const PruebaInteriorScreen = ({ navigation }) => {
     await prepararZona();
     anotar('sensores_on');
     HapticsService.light();
+    // Sin barómetro, con solo los sensores encendidos el piso NO puede
+    // cambiar (prueba del 19/10: 146 s subiendo y bajando, piso 0 todo el
+    // rato). El piso se deduce del recorrido guiado.
+    if (multinivel && !n.tieneBarometro) {
+      AudioFeedbackService.speak(
+        'Este celular no tiene barómetro. Para probar los pisos usa el botón Subir de la prueba de pisos.'
+      );
+    }
+  };
+
+  // Un toque: calibra en el piso de abajo y guía al de arriba (o al revés).
+  // Sin barómetro, el cambio de piso se detecta al terminar la escalera del
+  // recorrido ("Llegaste al piso de arriba").
+  const probarPisos = async (sube) => {
+    const meta = sube ? puntoAlto : puntoBajo;
+    if (!meta || !centro || !zona) return;
+    await prepararZona();
+    const desdeAqui = fijada && !sube ? true : fijada && sube && n.nivel === niveles[0];
+    if (!desdeAqui) setRastro([]);
+    const r = await aura.guiar({
+      centroId: centro.id,
+      zonaId: zona.id,
+      origenId: desdeAqui ? null : (sube ? puntoBajo : puntoAlto)?.id,
+      destinoId: meta.id,
+      calibrar: !desdeAqui,
+    });
+    setDestinoId(meta.id);
+    anotar(sube ? 'prueba_pisos_subir' : 'prueba_pisos_bajar', {
+      destino: meta.id, nombre: meta.nombre, desdeActual: desdeAqui, ok: !!r?.ok, motivo: r?.motivo ?? null,
+    });
+    if (!r?.ok) AudioFeedbackService.speak(r?.detalle ?? 'No hay camino a ese punto.');
   };
 
   const apagar = async () => {
@@ -209,6 +254,182 @@ const PruebaInteriorScreen = ({ navigation }) => {
     AudioFeedbackService.speak(`La app midió ${f(tramoDist, 1)} metros en ${tramoPasos ?? 0} pasos.`);
   };
 
+  // ── Grabar mapa nuevo ───────────────────────────────────────────────────
+  const [grab, setGrab] = useState(null);           // grabación en curso
+  const [grabCentroId, setGrabCentroId] = useState(null);
+  const [tipoGrab, setTipoGrab] = useState(TIPO.PASILLO);
+  const [nombreGrab, setNombreGrab] = useState('');
+  const [enUso, setEnUso] = useState(null);         // mapa grabado que usa la app
+
+  // Al abrir: retomar una grabación que quedó a medias y ver si hay mapa en uso.
+  useEffect(() => {
+    MapaGrabado.cargarEnCurso().then((e) => {
+      if (e?.grabacion?.puntos?.length) {
+        setGrab(e.grabacion);
+        setGrabCentroId(e.centroId);
+        setNombreGrab(nombreSugerido(e.grabacion, TIPO.PASILLO));
+      }
+    });
+    MapaGrabado.cargarParaApp().then((m) => setEnUso(m ? { guardado: m.guardado, zona: m.zona?.nombre, centroId: m.centroId } : null));
+  }, []);
+
+  const actualizarGrab = (g, cId = grabCentroId) => {
+    setGrab(g);
+    MapaGrabado.guardarEnCurso(cId, g);
+  };
+
+  const elegirTipo = (t) => {
+    setTipoGrab(t);
+    setNombreGrab(nombreSugerido(grab, t));
+  };
+
+  const empezarMapa = () => {
+    if (!fijada || !Number.isFinite(n.x)) {
+      AudioFeedbackService.speak('Primero párate en la entrada y toca Fijar en la entrada.');
+      return;
+    }
+    const iniciar = () => {
+      const g0 = nuevaGrabacion();
+      const { g, punto } = agregarPunto(g0, { nombre: 'Entrada de la estación', tipo: TIPO.PASILLO, x: n.x, y: n.y, nivel: n.nivel ?? 0 });
+      setGrabCentroId(centro?.id ?? null);
+      actualizarGrab(g, centro?.id ?? null);
+      setTipoGrab(TIPO.PASILLO);
+      setNombreGrab(nombreSugerido(g, TIPO.PASILLO));
+      anotar('mapa_empezar', { punto });
+      HapticsService.doublePulse();
+      AudioFeedbackService.speak('Mapa nuevo empezado. Entrada guardada. Camina por el pasillo.');
+    };
+    if (grab?.puntos?.length) {
+      Alert.alert('Empezar de nuevo', `Ya hay ${grab.puntos.length} puntos grabados. ¿Borrarlos y empezar otra vez?`, [
+        { text: 'No', style: 'cancel' },
+        { text: 'Sí, empezar de nuevo', style: 'destructive', onPress: iniciar },
+      ]);
+    } else iniciar();
+  };
+
+  const guardarPuntoAqui = () => {
+    if (!grab) return;
+    if (!fijada || !Number.isFinite(n.x)) {
+      AudioFeedbackService.speak('No sé dónde estás. Toca Fijar en la entrada.');
+      return;
+    }
+    const guardar = () => {
+      const { g, punto, unidoA, derivaM, vueltaPerdida } = agregarPunto(grab, {
+        nombre: nombreGrab, tipo: tipoGrab, x: n.x, y: n.y, nivel: n.nivel ?? 0,
+      });
+      actualizarGrab(g);
+      anotar('mapa_punto', { tipo: tipoGrab, punto, unidoA, derivaM: derivaM ?? null, vueltaPerdida: !!vueltaPerdida });
+      HapticsService.doublePulse();
+      if (tipoGrab === TIPO.CONTROL) {
+        AudioFeedbackService.leerAhora(`Control guardado. La medición se desvió ${derivaM?.toFixed(1)} metros.`);
+        return;
+      }
+      AudioFeedbackService.leerAhora(
+        `Guardado ${punto.nombre}${unidoA ? `, unido a ${unidoA}` : ''}.` +
+          // Volver de la puerta al pasillo son 1-2 pasos y el algoritmo no los cuenta.
+          (vueltaPerdida ? ' Ojo: no se contaron los pasos de vuelta. Deshaz, camina al menos 3 pasos seguidos hasta el centro del pasillo y guarda de nuevo.' : '')
+      );
+      // Después de un embarque se vuelve al pasillo: se propone el siguiente pasillo.
+      const siguiente = tipoGrab === TIPO.EMBARQUE ? TIPO.EMBARQUE : TIPO.PASILLO;
+      setTipoGrab(siguiente);
+      setNombreGrab(nombreSugerido(g, siguiente));
+    };
+    const aviso = avisoNombre(tipoGrab, nombreGrab);
+    if (aviso && tipoGrab !== TIPO.CONTROL) {
+      Alert.alert('Revisa el nombre', aviso, [
+        { text: 'Corregir', style: 'cancel' },
+        { text: 'Guardar igual', onPress: guardar },
+      ]);
+    } else guardar();
+  };
+
+  const deshacerPunto = () => {
+    if (!grab?.puntos?.length || grab.puntos.length === 1) return;
+    const { g, quitado } = deshacer(grab);
+    actualizarGrab(g);
+    anotar('mapa_deshacer', { quitado });
+    HapticsService.light();
+    AudioFeedbackService.leerAhora(`Borrado ${quitado.nombre}.`);
+  };
+
+  const zonaGrabada = () =>
+    aZona(grab, {
+      nombre: `${centro?.nombre ?? 'Estación'} · grabado ${new Date(grab.iniciada).toLocaleDateString('es-PE')}`,
+      origenGps: zona?.origen ?? null,
+    });
+
+  const usarMapa = () => {
+    const r = resumen(grab);
+    if (!grabCentroId || r.embarques === 0) {
+      AudioFeedbackService.speak('Todavía no hay ningún embarque grabado.');
+      return;
+    }
+    Alert.alert('Usar este mapa', `${r.total} puntos (${r.pasillos} de pasillo, ${r.embarques} embarques). La guía "Guíame al andén" usará este mapa en vez del anterior. ¿Seguir?`, [
+      { text: 'No', style: 'cancel' },
+      {
+        text: 'Sí, usarlo',
+        onPress: async () => {
+          const z = zonaGrabada();
+          await MapaGrabado.guardarParaApp(grabCentroId, z);
+          const mapa = await aura.recargarMapa();
+          setZonaId(z.id);
+          setOrigenId(null);
+          setDestinoId(null);
+          setEnUso({ guardado: new Date().toISOString(), zona: z.nombre, centroId: grabCentroId });
+          // Respaldo: el mapa completo queda también en el registro de prueba.
+          anotar('mapa_en_uso', { zona: z, mapaCargado: !!mapa });
+          HapticsService.triple();
+          AudioFeedbackService.speak(mapa ? 'Listo. La app ya usa el mapa nuevo.' : 'No se pudo cargar el mapa nuevo.');
+        },
+      },
+    ]);
+  };
+
+  const exportarMapa = async () => {
+    try {
+      const base = await aura.mapaActual();
+      const mapa = grab && grabCentroId ? combinarMapa(base, { centroId: grabCentroId, zona: zonaGrabada() }) : base;
+      const nombre = await MapaGrabado.exportar(mapa, 'aura_mapas');
+      if (nombre) {
+        anotar('mapa_exportado', { archivo: nombre });
+        AudioFeedbackService.speak('Mapa guardado.');
+        Alert.alert('Mapa exportado', `Se guardó ${nombre}. Mándalo para revisarlo.`);
+      }
+    } catch (e) {
+      Alert.alert('No se pudo exportar', String(e?.message ?? e));
+    }
+  };
+
+  const descartarGrabacion = () =>
+    Alert.alert('Descartar', '¿Borrar la grabación en curso? (El mapa que ya usa la app no cambia.)', [
+      { text: 'No', style: 'cancel' },
+      {
+        text: 'Sí, borrar',
+        style: 'destructive',
+        onPress: () => {
+          anotar('mapa_descartar', { puntos: grab?.puntos?.length ?? 0 });
+          setGrab(null);
+          MapaGrabado.borrarEnCurso();
+        },
+      },
+    ]);
+
+  const volverMapaOriginal = () =>
+    Alert.alert('Mapa original', '¿Dejar de usar el mapa grabado y volver al que trae la app?', [
+      { text: 'No', style: 'cancel' },
+      {
+        text: 'Sí',
+        onPress: async () => {
+          await MapaGrabado.borrarParaApp();
+          await aura.recargarMapa();
+          setZonaId(null);
+          setEnUso(null);
+          anotar('mapa_original');
+          AudioFeedbackService.speak('Volviste al mapa original.');
+        },
+      },
+    ]);
+
   // ── Vista ───────────────────────────────────────────────────────────────
   const texto = isDark ? COLORS.textDark : COLORS.text;
   const fondo = isDark ? COLORS.backgroundDark : COLORS.background;
@@ -273,7 +494,7 @@ const PruebaInteriorScreen = ({ navigation }) => {
 
         {/* Plano */}
         <MiniMapaInterior
-          puntos={puntos}
+          puntos={grab ? grab.puntos : puntos}
           ruta={rutaPuntos}
           rastro={rastro}
           actual={actual}
@@ -341,6 +562,22 @@ const PruebaInteriorScreen = ({ navigation }) => {
           {guiando && <Boton titulo="Cancelar guía" onPress={cancelarGuia} color="#B3261E" />}
         </View>
 
+        {/* Prueba de pisos */}
+        {multinivel && (
+          <>
+            <Text style={[styles.seccion, { color: texto }]}>Prueba de pisos</Text>
+            <Text style={[styles.ayuda, { color: texto }]}>
+              {n.tieneBarometro
+                ? 'Con barómetro: el piso cambia solo, aunque camines sin guía.'
+                : `Sin barómetro: el piso se detecta siguiendo la guía. Párate en ${puntoBajo?.nombre}, toca Subir, camina y sube la escalera; al terminarla debe decir "Llegaste al piso de arriba". Luego toca Bajar.`}
+            </Text>
+            <View style={styles.fila}>
+              <Boton titulo={`⬆ Subir a ${puntoAlto?.nombre}`} onPress={() => probarPisos(true)} deshabilitado={calibrando} color="#1B7F3B" />
+              <Boton titulo={`⬇ Bajar a ${puntoBajo?.nombre}`} onPress={() => probarPisos(false)} deshabilitado={calibrando} color="#1B7F3B" />
+            </View>
+          </>
+        )}
+
         {/* Medición de tramo */}
         <Text style={[styles.seccion, { color: texto }]}>Medir un tramo</Text>
         <Text style={[styles.ayuda, { color: texto }]}>
@@ -356,6 +593,74 @@ const PruebaInteriorScreen = ({ navigation }) => {
             {tramoPasos > 0 && Number.isFinite(tramoDist) ? ` (≈ ${(tramoDist / tramoPasos).toFixed(2)} m/paso)` : ''}
           </Text>
         )}
+
+        {/* Grabar mapa nuevo */}
+        <Text style={[styles.seccion, { color: texto }]}>Grabar mapa nuevo</Text>
+        {enUso && (
+          <Text style={[styles.sub, { color: COLORS.success }]}>
+            La app usa el mapa grabado: {enUso.zona}
+          </Text>
+        )}
+        {!grab ? (
+          <>
+            <Text style={[styles.ayuda, { color: texto }]}>
+              1) Encender sensores. 2) En la entrada, Fijar. 3) Empezar. Luego camina de frente por el pasillo y guarda cada punto parada 2 segundos.
+            </Text>
+            <Boton titulo="Empezar mapa nuevo aquí" onPress={empezarMapa} deshabilitado={!fijada} color="#1B7F3B" hint="Guarda la entrada donde estás parada" />
+          </>
+        ) : (
+          <>
+            <Text style={[styles.sub, { color: texto }]}>
+              {resumen(grab).total} puntos · {resumen(grab).pasillos} de pasillo · {resumen(grab).embarques} embarques
+              {grab.control ? ` · desvío al volver: ${grab.control.derivaM?.toFixed(1)} m` : ''}
+            </Text>
+            <View style={styles.fila}>
+              <Chip activo={tipoGrab === TIPO.PASILLO} onPress={() => elegirTipo(TIPO.PASILLO)} label="Tipo: pasillo">Pasillo</Chip>
+              <Chip activo={tipoGrab === TIPO.EMBARQUE} onPress={() => elegirTipo(TIPO.EMBARQUE)} label="Tipo: embarque">Embarque</Chip>
+              <Chip activo={tipoGrab === TIPO.CONTROL} onPress={() => elegirTipo(TIPO.CONTROL)} label="Tipo: control final, de vuelta en la entrada">Control (cierre)</Chip>
+            </View>
+            {tipoGrab !== TIPO.CONTROL && (
+              <TextInput
+                value={nombreGrab}
+                onChangeText={setNombreGrab}
+                placeholder={tipoGrab === TIPO.EMBARQUE ? 'Embarque Norte 1 (Línea A)' : 'Pasillo 1'}
+                accessibilityLabel="Nombre del punto"
+                style={[styles.entrada, { color: texto, borderColor: COLORS.primary }]}
+                autoCorrect={false}
+              />
+            )}
+            <Text style={[styles.ayuda, { color: texto }]}>
+              {tipoGrab === TIPO.PASILLO && 'Se une al pasillo anterior.'}
+              {tipoGrab === TIPO.EMBARQUE && `Se une a ${grab.puntos.find((p) => p.id === grab.ultimoPasilloId)?.nombre ?? 'la entrada'}. Después vuelve a ese punto del pasillo.`}
+              {tipoGrab === TIPO.CONTROL && 'Párate justo donde empezaste. No entra al mapa: mide cuánto se desvió.'}
+            </Text>
+            <Boton
+              titulo="📍 Guardar punto aquí"
+              onPress={guardarPuntoAqui}
+              deshabilitado={!fijada}
+              color="#1B7F3B"
+              hint="Quédate quieta 2 segundos antes de tocar"
+            />
+            <View style={styles.fila}>
+              <Boton titulo="Deshacer último" onPress={deshacerPunto} deshabilitado={grab.puntos.length <= 1} color="#555" />
+              <Boton titulo="Usar este mapa en la app" onPress={usarMapa} deshabilitado={resumen(grab).embarques === 0} />
+            </View>
+            <View style={styles.fila}>
+              <Boton titulo="Exportar mapa" onPress={exportarMapa} color="#555" hint="Guarda el archivo aura_mapas en la carpeta que elijas" />
+              <Boton titulo="Descartar grabación" onPress={descartarGrabacion} color="#B3261E" />
+            </View>
+            {grab.puntos.map((p, i) => {
+              const cx = grab.conexiones.find((c) => c.puntoBId === p.id);
+              const a = cx ? grab.puntos.find((q) => q.id === cx.puntoAId) : null;
+              return (
+                <Text key={p.id} style={[styles.evento, { color: texto }]}>
+                  {i + 1}. {p.nombre} ({p.tipo}) · x {f(p.x, 1)} · y {f(p.y, 1)}{a ? ` · unido a ${a.nombre} (${f(cx.distancia, 1, ' m')})` : ''}
+                </Text>
+              );
+            })}
+          </>
+        )}
+        {enUso && <Boton titulo="Volver al mapa original" onPress={volverMapaOriginal} color="#555" />}
 
         {/* Puntos del mapa */}
         <Text style={[styles.seccion, { color: texto }]}>Puntos de la zona</Text>
@@ -416,6 +721,7 @@ const styles = StyleSheet.create({
   chipActivo: { backgroundColor: COLORS.primary },
   chipTxt: { fontSize: 16, fontWeight: 'bold', color: COLORS.primary },
   evento: { fontSize: 14 },
+  entrada: { minHeight: 52, borderWidth: 2, borderRadius: BORDER_RADIUS.md, paddingHorizontal: SPACING.sm, fontSize: 18 },
 });
 
 export default PruebaInteriorScreen;

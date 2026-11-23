@@ -2,6 +2,7 @@ package pe.pucp.aura.algoritmo.indoor
 
 import pe.pucp.aura.algoritmo.comun.AngleMath
 import pe.pucp.aura.algoritmo.comun.Vector3
+import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.hypot
 import kotlin.math.min
@@ -65,6 +66,20 @@ class HeadingFusion {
          * giroscopio de teléfono ya calibrado por el sistema.
          */
         var integralMaximo: Double = 40.0,
+        /**
+         * Compuerta de innovación del compás. (grados) Si θ_a discrepa del
+         * giroscopio más que esto, esa corrección no se aplica: un compás que
+         * salta 20° en 0.2 s mientras el giroscopio no giró es una anomalía
+         * local (columna, torniquete) que [PerturbacionMagnetica] no siempre ve,
+         * porque el módulo del campo casi no cambia. 0 = desactivada (como antes).
+         */
+        var compuertaInnovacion: Double = 20.0,
+        /**
+         * Tiempo que la discrepancia debe sostenerse para volver a creerle al
+         * compás. (s) Si dura más, el equivocado era el giroscopio (deriva
+         * acumulada) y se vuelve a corregir con normalidad.
+         */
+        var persistenciaCompuerta: Double = 3.0,
     )
 
     var config = Config()
@@ -85,6 +100,10 @@ class HeadingFusion {
     var compassIgnored: Boolean = false
         private set
 
+    /** ¿La última corrección se descartó por la compuerta de innovación? */
+    var compuertaActiva: Boolean = false
+        private set
+
     /** Tau efectivo de la última corrección, para mostrarlo en la UI. */
     var effectiveTau: Double = 1.0
         private set
@@ -95,6 +114,16 @@ class HeadingFusion {
     private var integralError: Double = 0.0
     private var lastFusionTime: Double? = null
 
+    /**
+     * La compuerta sólo actúa una vez que giroscopio y compás coincidieron:
+     * tras un reset el rumbo inicial puede estar a 180° del compás y debe
+     * converger con normalidad.
+     */
+    private var alineado = false
+
+    /** Instante en que empezó la discrepancia actual, o null si no la hay. */
+    private var fueraDesde: Double? = null
+
     fun reset(initialHeading: Double = 0.0) {
         heading = AngleMath.normalize(initialHeading)
         gyroHeading = heading
@@ -102,6 +131,9 @@ class HeadingFusion {
         integralError = 0.0
         lastFusionTime = null
         effectiveTau = config.tau
+        alineado = false
+        fueraDesde = null
+        compuertaActiva = false
     }
 
     /** Alimenta el pipeline con una nueva lectura de θ_a. Ignora lecturas degeneradas. */
@@ -161,10 +193,32 @@ class HeadingFusion {
         compassIgnored = compassInvalid
         // No se pone tau = ∞ para señalarlo: este valor viaja en el estado JSON
         // hacia el frontend, e Infinity no es JSON válido.
-        if (compassInvalid) return false
+        if (compassInvalid) {
+            fueraDesde = null
+            compuertaActiva = false
+            return false
+        }
         // Tras un hueco largo (pantalla apagada) no tiene sentido integrar el
         // error de todo el intervalo de golpe.
         val dtUtil = min(dt, 1.0)
+
+        // --- Compuerta de innovación: ¿el compás dice algo que el giroscopio
+        // no vio? Si es reciente, no se le cree; si persiste, sí.
+        val innovacion = AngleMath.difference(gyroHeading, thetaA)
+        val umbral = config.compuertaInnovacion
+        if (umbral > 0 && alineado) {
+            if (abs(innovacion) > umbral) {
+                val desde = fueraDesde ?: timestamp.also { fueraDesde = it }
+                if (timestamp - desde < config.persistenciaCompuerta) {
+                    compuertaActiva = true
+                    return false
+                }
+            } else {
+                fueraDesde = null
+            }
+        }
+        compuertaActiva = false
+        if (umbral <= 0 || abs(innovacion) <= umbral) alineado = true
 
         // --- Ponderación adaptativa (sustituto simplificado del RAKF).
         val tau = adaptiveTau(

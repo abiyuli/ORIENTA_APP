@@ -3,6 +3,8 @@ package pe.pucp.aura.algoritmo.android
 import android.Manifest
 import android.content.Context
 import android.os.Build
+import android.os.SystemClock
+import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -31,6 +33,7 @@ import pe.pucp.aura.algoritmo.navegacion.RespuestaRuta
 import pe.pucp.aura.algoritmo.navegacion.SolicitudRuta
 import pe.pucp.aura.algoritmo.outdoor.EstimadorCoordenada
 import pe.pucp.aura.algoritmo.outdoor.MonitorTrayecto
+import pe.pucp.aura.algoritmo.registro.FormatoRegistro
 import pe.pucp.aura.algoritmo.ruta.PlanificadorRuta
 
 /**
@@ -125,18 +128,46 @@ class AuraOrquestador(
     @Volatile private var interior = EstadoNavegacion()
     @Volatile private var ultimaPublicacion = 0L
 
+    // ---------- Registro de campo (T7) ----------
+
+    /**
+     * Si no es null, recibe cada línea del registro de campo (NDJSON, ver
+     * [FormatoRegistro]): las muestras de sensores **antes** de
+     * `motor.procesarMuestra`, la altitud, los pasos de hardware, los eventos y
+     * las acciones del frontend que mueven la navegación. Con eso
+     * `ReproductorRegistro` (pruebas del núcleo) repite el recorrido en la PC.
+     *
+     * Se llama en el hilo de sensores ~50 veces por segundo y con el cerrojo
+     * tomado: debe ser rápido (agregar a un búfer y escribir el archivo en otro
+     * hilo). Si lanza una excepción, la línea se pierde y la navegación sigue.
+     */
+    @Volatile var registrador: ((String) -> Unit)? = null
+
+    /** Ordena las líneas que llegan de hilos distintos (sensores, UI, GNSS). */
+    private val cerrojoRegistro = Any()
+
+    /** SHA-256 del último mapa cargado como texto, para la línea `meta`. */
+    @Volatile private var huellaMapa: String? = null
+
     init {
         sensores.onMuestra = { m ->
             synchronized(cerrojo) {
+                registrar { FormatoRegistro.muestra(m) }
                 motor.procesarMuestra(m)
                 refrescarInterior(forzar = false)
             }
         }
         sensores.onAltitud = { altitud, t ->
-            synchronized(cerrojo) { motor.procesarAltitudBarometrica(altitud, t) }
+            synchronized(cerrojo) {
+                registrar { FormatoRegistro.altitud(t, altitud) }
+                motor.procesarAltitudBarometrica(altitud, t)
+            }
         }
         sensores.onPasoHardware = { t ->
-            synchronized(cerrojo) { motor.procesarPasoHardware(t) }
+            synchronized(cerrojo) {
+                registrar { FormatoRegistro.pasoHardware(t) }
+                motor.procesarPasoHardware(t)
+            }
         }
         // Los eventos del navegador llegan dentro del cerrojo (hilo de
         // sensores): emitir y locutar no bloquean, así que se hace aquí mismo.
@@ -162,6 +193,7 @@ class AuraOrquestador(
      */
     fun cargarMapa(json: String): Boolean = try {
         cargarMapa(Mapa.desdeJson(json))
+        huellaMapa = FormatoRegistro.huella(json)
         true
     } catch (e: Exception) {
         emitir(EventoAura.SinRuta("MAPA_INVALIDO", "No se pudo leer el mapa: ${e.message}"))
@@ -206,14 +238,17 @@ class AuraOrquestador(
 
     // ---------- Interior ----------
 
-    fun seleccionarZona(centroId: String, zonaId: String): Boolean =
-        synchronized(cerrojo) { navegador.seleccionarZona(centroId, zonaId).also { refrescarInterior(true) } }
+    fun seleccionarZona(centroId: String, zonaId: String): Boolean = synchronized(cerrojo) {
+        registrar { FormatoRegistro.accion(ahora(), "seleccionarZona", "centroId" to centroId, "zonaId" to zonaId) }
+        navegador.seleccionarZona(centroId, zonaId).also { refrescarInterior(true) }
+    }
 
     /**
      * El usuario está parado sobre un punto guardado (la puerta por la que
      * entra). Arranca ahí la geolocalización indoor.
      */
     fun iniciarEn(puntoId: String): Boolean = synchronized(cerrojo) {
+        registrar { FormatoRegistro.accion(ahora(), "iniciarEn", "puntoId" to puntoId) }
         val ok = navegador.iniciarEn(puntoId)
         if (ok) {
             // La referencia barométrica se reinicia junto con el PDR: el
@@ -239,10 +274,38 @@ class AuraOrquestador(
 
     /** "Estoy aquí": corrige la posición sobre un punto guardado. */
     fun confirmarPosicion(puntoId: String): Boolean = synchronized(cerrojo) {
+        registrar { FormatoRegistro.accion(ahora(), "confirmarPosicion", "puntoId" to puntoId) }
         val yaUbicado = motor.pdr.origenFijado
         val ok = navegador.confirmarPosicion(puntoId)
         // Si todavía no había posición, esto ARRANCA el seguimiento: el desnivel
         // se mide desde aquí.
+        if (ok && !yaUbicado) {
+            sensores.reiniciarReferenciaBarometrica()
+            modo = ModoAura.INTERIOR
+        }
+        refrescarInterior(true)
+        ok
+    }
+
+    /**
+     * Un letrero del punto [puntoId] se leyó desde unos [distanciaM] metros.
+     * Corrige solo el avance y no calibra la zancada (ver
+     * [NavegadorIndoor.confirmarPosicionPorLetrero]). No habla ni recalcula.
+     *
+     * A diferencia de [confirmarPosicion] («Estoy aquí»), no pone a la persona
+     * sobre el punto: la ubica [distanciaM] metros antes, sobre el camino por
+     * el que viene.
+     *
+     * @return true si se aplicó.
+     */
+    fun confirmarPosicionPorLetrero(puntoId: String, distanciaM: Double = 3.0): Boolean = synchronized(cerrojo) {
+        registrar {
+            FormatoRegistro.accion(ahora(), "confirmarPosicionPorLetrero", "puntoId" to puntoId, "distanciaM" to distanciaM)
+        }
+        val yaUbicado = motor.pdr.origenFijado
+        val ok = navegador.confirmarPosicionPorLetrero(puntoId, distanciaM) != null
+        // Igual que en confirmarPosicion: si todavía no había posición, esto
+        // ARRANCA el seguimiento y el desnivel se mide desde aquí.
         if (ok && !yaUbicado) {
             sensores.reiniciarReferenciaBarometrica()
             modo = ModoAura.INTERIOR
@@ -258,6 +321,7 @@ class AuraOrquestador(
      * - `navegar = true`: además empieza a guiar (indicaciones por [eventos]).
      */
     fun solicitarRuta(solicitud: SolicitudRuta): PlanificadorRuta.Resultado = synchronized(cerrojo) {
+        registrar { FormatoRegistro.accionSolicitarRuta(ahora(), solicitud) }
         val resultado = navegador.resolver(solicitud)
         if (resultado is PlanificadorRuta.Resultado.Ok && solicitud.navegar) {
             modo = ModoAura.INTERIOR
@@ -286,6 +350,7 @@ class AuraOrquestador(
     }
 
     fun cancelarNavegacion() = synchronized(cerrojo) {
+        registrar { FormatoRegistro.accion(ahora(), "cancelarNavegacion") }
         navegador.cancelarNavegacion()
         refrescarInterior(true)
     }
@@ -338,7 +403,25 @@ class AuraOrquestador(
     /** Factor de zancada aprendido, para guardarlo por usuario entre sesiones. */
     fun factorZancada(): Double = synchronized(cerrojo) { motor.zancada.factor }
 
-    fun restaurarFactorZancada(factor: Double) = synchronized(cerrojo) { motor.zancada.restaurar(factor) }
+    fun restaurarFactorZancada(factor: Double) = synchronized(cerrojo) {
+        registrar { FormatoRegistro.accion(ahora(), "restaurarFactorZancada", "factor" to factor) }
+        motor.zancada.restaurar(factor)
+    }
+
+    /**
+     * «Marcar puerta» (T7): la persona que registra indica el punto real donde
+     * está. Queda en el registro con la misma hora que las muestras; no toca la
+     * navegación.
+     */
+    fun registrarMarca(puntoId: String, nota: String = "") = registrar { FormatoRegistro.marca(ahora(), puntoId, nota) }
+
+    /** Lo que hizo ColaVoz con una frase: `dicha`, `caducada`, `cortada` o `repetida`. */
+    fun registrarVoz(prioridad: Int, texto: String, resultado: String) =
+        registrar { FormatoRegistro.voz(ahora(), prioridad, texto, resultado) }
+
+    /** Cabecera del registro. El campo `mapa` es la huella del último mapa cargado con [cargarMapa]. */
+    fun registrarMeta(celular: String, zona: String?, destino: String?, perfil: String?, modoLlevar: String?) =
+        registrar { FormatoRegistro.meta(celular, huellaMapa ?: "", zona, destino, perfil, modoLlevar) }
 
     fun liberar() {
         sensores.detener()
@@ -368,10 +451,37 @@ class AuraOrquestador(
         )
     }
 
+    /** Reloj monótono de los sensores (`SensorEvent.timestamp` usa la misma base). (s) */
+    private fun ahora(): Double = SystemClock.elapsedRealtimeNanos() / 1_000_000_000.0
+
+    /** Arma la línea solo si hay registrador; un error al registrar no corta la navegación. */
+    private inline fun registrar(linea: () -> String) {
+        val r = registrador ?: return
+        try {
+            val texto = linea()
+            synchronized(cerrojoRegistro) { r(texto) }
+        } catch (e: Exception) {
+            Log.w("AuraOrquestador", "No se pudo registrar una línea: ${e.message}")
+        }
+    }
+
     private fun emitir(evento: EventoAura) {
+        registrar { FormatoRegistro.evento(ahora(), evento) }
         _eventos.tryEmit(evento)
-        if (voz != null && evento.texto.isNotBlank() && config.eventosHablados.any { it.isInstance(evento) }) {
+        if (voz != null && evento.texto.isNotBlank() && config.eventosHablados.any { it.isInstance(evento) } &&
+            !esPisoSinBarometro(evento)
+        ) {
             voz.hablar(evento.texto)
         }
     }
+
+    /**
+     * Cambio de piso estimado solo con el acelerómetro: no se locuta. En la
+     * prueba de campo del 7/10/2026 dijo "Subiste un piso" ~40 veces dentro del
+     * bus (llegó al "piso 30"), cortando los avisos de parada. El evento se
+     * sigue emitiendo para el registro.
+     */
+    private fun esPisoSinBarometro(evento: EventoAura): Boolean =
+        evento is EventoAura.CambioNivel && !evento.fuente.startsWith("barómetro") &&
+            evento.fuente != pe.pucp.aura.algoritmo.navegacion.FUENTE_MAPA
 }

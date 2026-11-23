@@ -3,6 +3,7 @@ package pe.pucp.aura.algoritmo.navegacion
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import pe.pucp.aura.algoritmo.campo.Confianza
 import pe.pucp.aura.algoritmo.indoor.EstadoInercial
 import pe.pucp.aura.algoritmo.mapa.Mapa
 import pe.pucp.aura.algoritmo.outdoor.MonitorTrayecto
@@ -169,6 +170,16 @@ data class EstadoNavegacion(
     val llegada: Boolean = false,
     /** Mensaje del último problema (sin ruta, fuera del mapa…), o null. */
     val error: String? = null,
+    /** En ruta, dudoso (se vigila, no se habla) o desviado (se avisó una vez). */
+    val confianza: Confianza = Confianza.EN_RUTA,
+    /** true si la zona se guía por campo (mapa con anchos). */
+    val campoActivo: Boolean = false,
+    /** Distancia caminable que falta, por el área caminable. (m) Sólo con campo. */
+    val distanciaCaminableM: Double? = null,
+    /** Pérdida de progreso acumulada. (m) Sólo con campo. */
+    val perdidaProgresoM: Double? = null,
+    /** Rumbo que más acerca al destino desde donde está. (grados) Sólo con campo. */
+    val rumboSugerido: Double? = null,
 )
 
 /** Estado del módulo outdoor. */

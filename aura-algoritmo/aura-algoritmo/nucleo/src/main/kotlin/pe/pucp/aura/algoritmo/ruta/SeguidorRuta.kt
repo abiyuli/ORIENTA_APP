@@ -74,6 +74,19 @@ class SeguidorRuta(val ruta: RutaCalculada, var config: Config = Config()) {
         val ventanaGiro: Double = 3.0,
         /** Tiempo que el rumbo debe quedar estable tras el giro. (s) */
         val estabilidadGiro: Double = 0.8,
+        /**
+         * Distancia a los extremos del tramo dentro de la cual el tramo no sirve
+         * de referencia de rumbo. (m) Cerca de una esquina el usuario puede
+         * estar ya girando o caminando hacia el tramo siguiente.
+         */
+        val margenReferenciaRumbo: Double = 2.0,
+        /**
+         * Exigir que el rumbo antes y después del giro coincida con el de los
+         * pasillos de la esquina, no sólo el ángulo girado. Evita reconocer como
+         * esquina la vuelta de un esquive o un gesto con el teléfono, que movía
+         * el PDR varios metros y decía "Posición corregida" sin motivo.
+         */
+        val validarRumboEsquina: Boolean = true,
     )
 
     /**
@@ -235,6 +248,30 @@ class SeguidorRuta(val ruta: RutaCalculada, var config: Config = Config()) {
         )
     }
 
+    // ---------- Referencia de rumbo ----------
+
+    /**
+     * Rumbo del pasillo por el que va el usuario, para el corrector de rumbo por
+     * tramo recto ([pe.pucp.aura.algoritmo.indoor.CorrectorRumboTramo]).
+     *
+     * null si no hay una referencia confiable: ruta terminada, usuario
+     * desviado, escalera o ascensor, más lejos del tramo que el umbral de
+     * desvío, o a menos de [Config.margenReferenciaRumbo] de una esquina.
+     */
+    fun rumboDeReferencia(p: Posicionado, nivel: Int): Double? {
+        if (llegada || desviado || ruta.tramos.isEmpty()) return null
+        val tramo = ruta.tramos[tramoActual]
+        if (tramo.vertical) return null
+        if (ruta.puntos[tramo.desde].nivel != nivel) return null
+        val pr = proyectar(tramoActual, p)
+        if (pr.distancia > config.umbralDesvio) return null
+        val largo = tramo.horizontalM
+        if (pr.t * largo < config.margenReferenciaRumbo ||
+            (1 - pr.t) * largo < config.margenReferenciaRumbo
+        ) return null
+        return tramo.rumboGrados
+    }
+
     // ---------- Emparejamiento ----------
 
     private data class Proyeccion(
@@ -326,6 +363,11 @@ class SeguidorRuta(val ruta: RutaCalculada, var config: Config = Config()) {
             .filter { sign(it.giroGrados) == sign(giroUsuario) }
             .filter { abs(it.giroGrados - giroUsuario) <= config.margenAngularReferencia }
             .filter { abs(it.enM - progresoM) <= config.ventanaReferencia }
+            // Umbral absoluto: el usuario venía con el rumbo del pasillo de
+            // entrada y salió con el del pasillo de salida. Sin esto, la vuelta
+            // de un esquive (rumbo −70° → 0°: "giro" de +70°) pasaba por la
+            // esquina siguiente y movía el PDR varios metros.
+            .filter { !config.validarRumboEsquina || rumbosDeEsquinaCoinciden(it, antes.rumbo, ahora.rumbo) }
             .minByOrNull { abs(it.enM - progresoM) }
             ?: return null
 
@@ -348,6 +390,17 @@ class SeguidorRuta(val ruta: RutaCalculada, var config: Config = Config()) {
         // Olvidar el giro ya usado para no reconocerlo dos veces.
         historial.clear()
         return Referencia(punto, punto.x - giroX, punto.y - giroY, previa.t)
+    }
+
+    /**
+     * ¿El rumbo antes y después del giro coincide con el de los pasillos de
+     * entrada y salida de la esquina, dentro de [Config.margenAngularReferencia]?
+     */
+    private fun rumbosDeEsquinaCoinciden(esquina: Indicacion, rumboAntes: Double, rumboDespues: Double): Boolean {
+        val salida = esquina.rumboGrados
+        val entrada = AngleMath.normalize(salida - esquina.giroGrados)
+        return abs(AngleMath.difference(entrada, rumboAntes)) <= config.margenAngularReferencia &&
+            abs(AngleMath.difference(salida, rumboDespues)) <= config.margenAngularReferencia
     }
 
     /**

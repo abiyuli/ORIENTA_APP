@@ -12,7 +12,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSelector, useDispatch } from 'react-redux';
-import { loadFavorites } from '../redux/slices/favoritesSlice';
+import { useFavoritos } from '../hooks/useFavoritos';
+import { useToqueDoble, fraseToque } from '../utils/toqueDoble';
 import { StorageService } from '../services/storage/StorageService';
 import { HapticsService } from '../services/haptics/HapticsService';
 import { useGPS } from '../hooks/useGPS';
@@ -43,18 +44,13 @@ const HomeScreen = ({ navigation }) => {
 
   const [pickedStation, setPickedStation] = useState(null);
   const [showPicker, setShowPicker] = useState(false);
+  const [tocadoId, setTocadoId] = useState(null);
+  const toque = useToqueDoble();
 
   const { nearestStation, loading, error, retry } = useGPS();
   useNetworkState();
   const isOffline = useSelector((s) => s.ui.isOffline);
-  const favoriteItems = useSelector((s) => s.favorites.items);
-
-  // Carga favoritos guardados
-  useEffect(() => {
-    StorageService.get(FAVORITES_KEY).then((saved) => {
-      if (saved?.length) dispatch(loadFavorites(saved));
-    });
-  }, [dispatch]);
+  const { items: favoriteItems } = useFavoritos();
 
   const bgColor = isDark ? COLORS.backgroundDark : COLORS.background;
   const textColor = isDark ? COLORS.textDark : COLORS.text;
@@ -67,10 +63,27 @@ const HomeScreen = ({ navigation }) => {
     const distancia = nearestStation.distance ? `, a ${formatDistance(nearestStation.distance)}` : '';
     const msg =
       `ORIENTA. Bienvenido. Tu estación más cercana es ${nearestStation.name}${distancia}. ` +
-      `${fraseLineas(nearestStation.id)} Toca la estación para elegir tu destino.`;
+      `${fraseLineas(nearestStation.id)} Toca dos veces la estación para elegir tu destino.` +
+      (favoriteItems.length
+        ? ` Tienes ${favoriteItems.length} ${favoriteItems.length === 1 ? 'ruta favorita' : 'rutas favoritas'} más abajo.`
+        : '');
     // Antes: voz de la app + anuncio de TalkBack → con TalkBack se oía dos veces.
     AudioFeedbackService.anunciar(msg);
   }, [loading, nearestStation]);
+
+  // Si con un GPS más preciso (o al caminar) cambia la estación más cercana,
+  // se avisa, salvo que el usuario ya haya elegido una a mano.
+  const ultimaAnunciadaRef = useRef(null);
+  useEffect(() => {
+    if (!nearestStation) return;
+    const anterior = ultimaAnunciadaRef.current;
+    ultimaAnunciadaRef.current = nearestStation.id;
+    if (!anterior || anterior === nearestStation.id || pickedStation) return;
+    const distancia = nearestStation.distance ? `, a ${formatDistance(nearestStation.distance)}` : '';
+    AudioFeedbackService.anunciar(
+      `Ahora tu estación más cercana es ${nearestStation.name}${distancia}.`
+    );
+  }, [nearestStation, pickedStation]);
 
   const activeStation = pickedStation ?? nearestStation;
   const lineasActivas = activeStation ? lineasEnEstacion(activeStation.id) : [];
@@ -83,14 +96,22 @@ const HomeScreen = ({ navigation }) => {
 
   const handleChangeStation = () => {
     setShowPicker(true);
-    AudioFeedbackService.anunciar('Selecciona una estación de la lista');
+    AudioFeedbackService.anunciar('Selecciona tu estación. Toca una vez para escuchar su nombre y dos veces para elegirla.');
   };
 
   const handlePickStation = (station) => {
-    setPickedStation(station);
     setShowPicker(false);
-    const msg = `Estación seleccionada: ${station.name}. ${fraseLineas(station.id)} Toca la estación para elegir tu destino.`;
+    setPickedStation(station);
+    const msg = `Estación seleccionada: ${station.name}. ${fraseLineas(station.id)} Toca dos veces la estación para elegir tu destino.`;
     AudioFeedbackService.anunciar(msg);
+  };
+
+  const fraseFavorito = (fav) =>
+    `${fav.route.spokenName ?? `Línea ${fav.route.line}`} desde ${fav.station.name}${fav.route.destino ? ` hasta ${fav.route.destino.name}` : ''}`;
+
+  const handleAddFavorite = async () => {
+    await HapticsService.light();
+    navigation.navigate('ElegirFavoritas', { station: activeStation ?? null });
   };
 
   const handleNavigateFavorite = async (fav) => {
@@ -148,14 +169,25 @@ const HomeScreen = ({ navigation }) => {
         {activeStation ? (
           <TouchableOpacity
             style={[styles.stationCard, { backgroundColor: isDark ? COLORS.primaryLightDark : COLORS.primaryLight }]}
-            onPress={handleSelectRoute}
+            onPress={() =>
+              toque(`est:${activeStation.id}`, {
+                leer: ({ primera }) => {
+                  setTocadoId(null);
+                  HapticsService.light();
+                  AudioFeedbackService.leerAhora(
+                    fraseToque(`Estación ${activeStation.name}`, primera, 'elegir tu destino')
+                  );
+                },
+                elegir: handleSelectRoute,
+              })
+            }
             activeOpacity={0.8}
             accessible={true}
             accessibilityRole="button"
             accessibilityLabel={`Estación ${activeStation.name}${
               activeStation.distance ? `, a ${formatDistance(activeStation.distance)} de tu ubicación` : ', seleccionada manualmente'
             }. ${fraseLineas(activeStation.id)}`}
-            accessibilityHint="Toca para elegir tu destino y ver qué líneas tomar"
+            accessibilityHint="Elige tu destino y qué líneas tomar"
           >
             <Text style={styles.stationName} accessible={false} importantForAccessibility="no">{activeStation.name}</Text>
             {activeStation.distance ? (
@@ -173,7 +205,7 @@ const HomeScreen = ({ navigation }) => {
               ))}
             </View>
             <Text style={[styles.stationCta, { color: isDark ? COLORS.primaryOnDark : COLORS.primary }]} accessible={false} importantForAccessibility="no">
-              Toca aquí para elegir tu destino ▶
+              Toca dos veces para elegir tu destino ▶
             </Text>
           </TouchableOpacity>
         ) : null}
@@ -239,51 +271,70 @@ const HomeScreen = ({ navigation }) => {
           </SafeAreaView>
         </Modal>
 
-        {/* ── Rutas preferidas ── */}
-        {favoriteItems.length > 0 && (
-          <View
-            style={styles.favSection}
-            accessible={false}
+        {/* ── Mis rutas favoritas: fila deslizable, como en Netflix ── */}
+        <View style={styles.favSection} accessible={false}>
+          <Text
+            style={[styles.favTitle, { color: textColor }]}
+            accessibilityRole="header"
+            accessible
+            accessibilityLabel={
+              favoriteItems.length
+                ? `Mis rutas favoritas. ${favoriteItems.length} guardadas. Desliza para verlas. Toca una vez para escucharla y dos veces para empezar el viaje.`
+                : 'Mis rutas favoritas. Aún no tienes ninguna. Toca Elegir favoritas para agregarlas.'
+            }
           >
-            <Text
-              style={[styles.favTitle, { color: textColor }]}
-              accessibilityRole="header"
-              accessible
-              accessibilityLabel={`Rutas preferidas. ${favoriteItems.length} guardadas.`}
-            >
-              ★ Rutas preferidas
-            </Text>
+            ★ Mis rutas favoritas
+          </Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.favFila}>
             {favoriteItems.map((fav) => (
               <TouchableOpacity
                 key={fav.id}
-                style={[styles.favCard, isDark && styles.favCardDark]}
-                onPress={() => handleNavigateFavorite(fav)}
+                style={[
+                  styles.favTile,
+                  { backgroundColor: fav.route.color ?? COLORS.primary },
+                  tocadoId === fav.id && styles.favTileTocado,
+                ]}
+                onPress={() =>
+                  toque(`fav:${fav.id}`, {
+                    leer: ({ primera }) => {
+                      setTocadoId(fav.id);
+                      HapticsService.light();
+                      AudioFeedbackService.leerAhora(fraseToque(`Ruta favorita: ${fraseFavorito(fav)}`, primera, 'empezar'));
+                    },
+                    elegir: () => handleNavigateFavorite(fav),
+                  })
+                }
                 accessible
-                accessibilityLabel={`${fav.route.spokenName ?? `Línea ${fav.route.line}: ${fav.route.name}`} desde ${fav.station.name}${fav.route.destino ? ` hasta ${fav.route.destino.name}` : ''}`}
-                accessibilityHint="Toca para iniciar navegación directamente"
+                accessibilityLabel={`Ruta favorita: ${fraseFavorito(fav)}`}
+                accessibilityHint="Empieza el viaje directamente"
                 accessibilityRole="button"
-                activeOpacity={0.75}
+                activeOpacity={0.8}
               >
-                <View
-                  style={[styles.favBadge, { backgroundColor: fav.route.color ?? COLORS.primary }]}
-                  accessible={false}
-                  importantForAccessibility="no-hide-descendants"
-                >
-                  <Text style={styles.favBadgeText} numberOfLines={1} adjustsFontSizeToFit>{fav.route.spokenName ? fav.route.line : `L${fav.route.line}`}</Text>
+                <View style={styles.favTileDentro} importantForAccessibility="no-hide-descendants">
+                  <Text style={styles.favTileEstrella}>★</Text>
+                  <Text style={styles.favTileDestino} numberOfLines={2}>{fav.route.destino?.name ?? fav.route.name}</Text>
+                  <Text style={styles.favTileTexto} numberOfLines={1}>desde {fav.station.name}</Text>
+                  <Text style={styles.favTileTexto} numberOfLines={1}>{fav.route.name}</Text>
                 </View>
-                <View style={styles.favInfo} accessible={false} importantForAccessibility="no-hide-descendants">
-                  <Text style={[styles.favRouteName, { color: textColor }]} numberOfLines={1}>
-                    {fav.route.name}
-                  </Text>
-                  <Text style={[styles.favStation, { color: isDark ? COLORS.textSecondaryDark : COLORS.textSecondary }]} numberOfLines={1}>
-                    desde {fav.station.name}
-                  </Text>
-                </View>
-                <Text style={styles.favArrow} accessible={false} importantForAccessibility="no">▶</Text>
               </TouchableOpacity>
             ))}
-          </View>
-        )}
+            <TouchableOpacity
+              style={[styles.favTile, styles.favTileAgregar, isDark && { backgroundColor: '#2A2A3E' }]}
+              onPress={handleAddFavorite}
+              accessible
+              accessibilityRole="button"
+              accessibilityLabel={favoriteItems.length ? 'Elegir o quitar rutas favoritas' : 'Elegir rutas favoritas'}
+              accessibilityHint="Abre la lista de destinos para marcar tus rutas favoritas"
+            >
+              <View style={styles.favTileDentro} importantForAccessibility="no-hide-descendants">
+                <Text style={styles.favTileMas}>＋</Text>
+                <Text style={[styles.favTileAgregarTexto, isDark && { color: COLORS.primaryOnDark }]}>
+                  {favoriteItems.length ? 'Elegir o quitar' : 'Elegir favoritas'}
+                </Text>
+              </View>
+            </TouchableOpacity>
+          </ScrollView>
+        </View>
 
         {/* ── Botones de acción ── */}
         <View style={styles.actions}>
@@ -322,9 +373,9 @@ const HomeScreen = ({ navigation }) => {
               variant="secondary"
             />
           )}
-          {__DEV__ && FEATURES.dispositivoPi && (
+          {FEATURES.pruebaBLE && (
             <AccessibleButton
-              label="Test BLE (dev)"
+              label="Prueba Bluetooth (Raspberry)"
               hint="Abre la pantalla de prueba de conexión Bluetooth con el Raspberry Pi"
               onPress={() => navigation.navigate('BLETest')}
               variant="secondary"
@@ -453,7 +504,88 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginBottom: SPACING.xs,
   },
+  favFila: {
+    gap: SPACING.sm,
+    paddingRight: SPACING.lg,
+  },
+  favTile: {
+    width: 170,
+    minHeight: 150,
+    borderRadius: BORDER_RADIUS.lg,
+    padding: SPACING.md,
+    ...SHADOW.sm,
+  },
+  favTileTocado: {
+    borderWidth: 4,
+    borderColor: '#FFD54A',
+  },
+  favTileDentro: {
+    flex: 1,
+    gap: 2,
+  },
+  favTileEstrella: {
+    fontSize: 26,
+    color: '#FFD54A',
+    alignSelf: 'flex-end',
+    lineHeight: 30,
+  },
+  favTileDestino: {
+    color: '#FFFFFF',
+    fontSize: 22,
+    fontWeight: 'bold',
+    lineHeight: 28,
+  },
+  favTileTexto: {
+    color: '#FFFFFF',
+    fontSize: 18,
+  },
+  favTileAgregar: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderColor: COLORS.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  favTileMas: {
+    fontSize: 48,
+    color: COLORS.primary,
+    textAlign: 'center',
+    lineHeight: 56,
+  },
+  favTileAgregarTexto: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+    textAlign: 'center',
+  },
+  favEmpty: {
+    fontSize: 18,
+    lineHeight: 26,
+  },
+  favRow: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: SPACING.sm,
+  },
+  favQuitar: {
+    width: 60,
+    minHeight: 60,
+    borderRadius: BORDER_RADIUS.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 2,
+    borderColor: COLORS.error,
+  },
+  favQuitarText: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: COLORS.error,
+  },
   favCard: {
+    flex: 1,
+    minHeight: 60,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FFFFFF',

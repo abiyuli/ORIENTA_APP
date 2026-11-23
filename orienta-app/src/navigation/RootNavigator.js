@@ -14,6 +14,7 @@ import OnboardingScreen  from '../screens/OnboardingScreen';
 import SelectRouteScreen from '../screens/SelectRouteScreen';
 import NavigationScreen  from '../screens/NavigationScreen';
 import HistoryScreen     from '../screens/HistoryScreen';
+import ElegirFavoritasScreen from '../screens/ElegirFavoritasScreen';
 import RegistrosScreen   from '../screens/RegistrosScreen';
 import PruebaInteriorScreen from '../screens/PruebaInteriorScreen';
 import RegistroCampo     from '../services/registro/RegistroCampo';
@@ -55,9 +56,10 @@ const Navigator = ({ initialRoute }) => (
     <Stack.Screen name="SelectRoute" component={SelectRouteScreen} />
     <Stack.Screen name="Navigation"  component={NavigationScreen} />
     <Stack.Screen name="History"     component={HistoryScreen} />
+    <Stack.Screen name="ElegirFavoritas" component={ElegirFavoritasScreen} />
     {FEATURES.registroCampo && <Stack.Screen name="Registros" component={RegistrosScreen} />}
     {FEATURES.registroCampo && <Stack.Screen name="PruebaInterior" component={PruebaInteriorScreen} />}
-    {__DEV__ && FEATURES.dispositivoPi && <Stack.Screen name="BLETest" component={BLETestScreen} />}
+    {FEATURES.pruebaBLE && <Stack.Screen name="BLETest" component={BLETestScreen} />}
   </Stack.Navigator>
 );
 

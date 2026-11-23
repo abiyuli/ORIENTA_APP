@@ -1,0 +1,29 @@
+{"t": 1794057600000, "tipo": "vision_rx", "msj": "camino", "estado": "obstruido", "causas": ["persona"]}
+{"t": 1794057600005, "tipo": "vision_decision", "msj": "camino", "fase": "caminando", "texto": "Cuidado, camino obstruido al frente: persona. Detente.", "p": 0, "confirmar": null}
+{"t": 1794057604000, "tipo": "vision_rx", "msj": "camino", "estado": "libre"}
+{"t": 1794057604005, "tipo": "vision_decision", "msj": "camino", "fase": "caminando", "texto": null, "p": 3, "confirmar": null}
+{"t": 1794057608000, "tipo": "vision_rx", "msj": "podotactil", "estado": "obstruido", "dir": "izq"}
+{"t": 1794057608005, "tipo": "vision_decision", "msj": "podotactil", "fase": "caminando", "texto": "La vía podotáctil está obstruida a tu izquierda.", "p": 0, "confirmar": null}
+{"t": 1794057612000, "tipo": "vision_rx", "msj": "letrero", "texto": "Estación UNI", "confiable": true, "dir": "frente"}
+{"t": 1794057612005, "tipo": "vision_decision", "msj": "letrero", "fase": "caminando", "texto": "Letrero al frente: Estación UNI.", "p": 2, "confirmar": null}
+{"t": 1794057616000, "tipo": "vision_rx", "msj": "letrero", "texto": "Embarque Sur 1", "confiable": true, "dir": "der", "punto": "pt_grmw0xnh5q_15", "nombre": "Embarque Sur 1 (Línea A)", "rutas": "A", "coincide": false}
+{"t": 1794057616005, "tipo": "vision_decision", "msj": "letrero", "fase": "estacion", "texto": "Este letrero dice Embarque Sur 1. Tu embarque es Embarque Norte 1.", "p": 2, "confirmar": null}
+{"t": 1794057620000, "tipo": "vision_rx", "msj": "letrero", "texto": "Embarques Norte", "confiable": true, "dir": "izq"}
+{"t": 1794057620005, "tipo": "vision_decision", "msj": "letrero", "fase": "estacion", "texto": "Letrero a tu izquierda: Embarques Norte. Vas bien, tu embarque es Embarque Norte 1.", "p": 2, "confirmar": null}
+{"t": 1794057624000, "tipo": "vision_rx", "msj": "letrero", "texto": "Embarque Norte 1", "confiable": true, "dir": "izq", "punto": "pt_grmw0xnh5q_49", "nombre": "Embarque Norte 1 (Línea A), puerta 3", "rutas": "A", "coincide": true}
+{"t": 1794057624005, "tipo": "vision_decision", "msj": "letrero", "fase": "estacion", "texto": "Veo el letrero de tu embarque a tu izquierda: Embarque Norte 1.", "p": 2, "confirmar": null}
+{"t": 1794057628000, "tipo": "vision_rx", "msj": "letrero", "texto": "Embarque Norte 1", "confiable": true, "dir": "frente", "punto": "pt_grmw0xnh5q_44", "nombre": "Embarque Norte 1 (Línea A), puerta 1", "rutas": "A", "coincide": true}
+{"t": 1794057628005, "tipo": "vision_decision", "msj": "letrero", "fase": "estacion", "texto": "Confirmado: estás en Embarque Norte 1.", "p": 2, "confirmar": "pt_grmw0xnh5q_44"}
+{"t": 1794057628006, "tipo": "vision_confirma_anden", "puntoId": "pt_grmw0xnh5q_44"}
+{"t": 1794057632000, "tipo": "vision_rx", "msj": "letrero", "texto": "Embarque Norte 1", "confiable": false, "dir": "frente"}
+{"t": 1794057632005, "tipo": "vision_decision", "msj": "letrero", "fase": "estacion", "texto": "Letrero al frente, parece decir: Embarque Norte 1. Podría ser tu embarque.", "p": 2, "confirmar": null}
+{"t": 1794057636000, "tipo": "vision_rx", "msj": "podotactil", "estado": "libre", "dir": "frente"}
+{"t": 1794057636005, "tipo": "vision_decision", "msj": "podotactil", "fase": "anden", "texto": "Vía podotáctil al frente. Es el borde del andén.", "p": 2, "confirmar": null}
+{"t": 1794057640000, "tipo": "vision_rx", "msj": "letrero", "texto": "Embarque Norte 1", "confiable": true, "dir": "frente", "punto": "pt_grmw0xnh5q_44", "nombre": "Embarque Norte 1 (Línea A), puerta 1", "coincide": true}
+{"t": 1794057644000, "tipo": "vision_rx", "msj": "personal", "dir": "der"}
+{"t": 1794057644005, "tipo": "vision_decision", "msj": "personal", "fase": "estacion", "texto": "Hay personal de la ATU a tu derecha. Puedes pedirle ayuda.", "p": 2, "confirmar": null}
+{"t": 1794057648000, "tipo": "vision_rx", "msj": "personal", "visible": false}
+{"t": 1794057648005, "tipo": "vision_decision", "msj": "personal", "fase": "estacion", "texto": "No veo personal de la ATU cerca.", "p": 2, "confirmar": null}
+{"t": 1794057652000, "tipo": "vision_rx", "msj": "letrero", "texto": ""}
+{"t": 1794057652005, "tipo": "vision_decision", "msj": "letrero", "fase": "estacion", "texto": "No veo ningún letrero.", "p": 2, "confirmar": null}
+{"t": 1794057656000, "tipo": "vision_rx", "msj": "camino", "estado": "obstruido", "causas": ["persona"]}

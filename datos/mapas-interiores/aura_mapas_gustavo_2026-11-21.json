@@ -1,0 +1,880 @@
+{
+    "generado": "2026-11-21T21:25:59.899101Z",
+    "proyecto": "AURA — geolocalización outdoor + indoor",
+    "centros": [
+        {
+            "id": "ct_7e5ac9433490",
+            "nombre": "Casa gustavo",
+            "geolocalizacion_outdoor": {
+                "lat": -12.102041666666667,
+                "lng": -77.02914000000001,
+                "accuracy_m": 66.9000015258789
+            },
+            "zonas": [
+                {
+                    "id": "zn_eda25a1fab3d",
+                    "nombre": "Entrada casa",
+                    "origen": {
+                        "lat": null,
+                        "lng": null,
+                        "accuracy_m": null
+                    },
+                    "puntos": [],
+                    "conexiones": [],
+                    "createdAt": "2026-09-17T03:50:19.399354Z"
+                },
+                {
+                    "id": "zn_28f1f6c664ec",
+                    "nombre": "baño",
+                    "origen": {
+                        "lat": null,
+                        "lng": null,
+                        "accuracy_m": null
+                    },
+                    "puntos": [],
+                    "conexiones": [],
+                    "createdAt": "2026-09-17T03:51:42.550508Z"
+                },
+                {
+                    "id": "zn_4c5e6e614b7f",
+                    "nombre": "cuarto padre",
+                    "origen": {
+                        "lat": null,
+                        "lng": null,
+                        "accuracy_m": null
+                    },
+                    "puntos": [],
+                    "conexiones": [],
+                    "createdAt": "2026-09-17T03:52:30.688165Z"
+                },
+                {
+                    "id": "zn_3aabb811a2bb",
+                    "nombre": "Mi cuarto",
+                    "origen": {
+                        "lat": -12.101701666666667,
+                        "lng": -77.02930333333333,
+                        "accuracy_m": 7.400000095367432
+                    },
+                    "puntos": [
+                        {
+                            "id": "pt_1a63d2049303",
+                            "nombre": "baño",
+                            "tipo": "servicio",
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-17T03:59:03.927962Z"
+                        },
+                        {
+                            "id": "pt_18fd2459b8a8",
+                            "nombre": "entrada",
+                            "tipo": "referencia",
+                            "x": -0.22360744077179007,
+                            "y": -3.2219468817007617,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-17T03:59:40.181486Z"
+                        },
+                        {
+                            "id": "pt_d11bff657799",
+                            "nombre": "Mi cuarto",
+                            "tipo": "entrada",
+                            "x": -3.5350138162767033,
+                            "y": -4.842477672088676,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-17T04:06:24.394592Z"
+                        }
+                    ],
+                    "conexiones": [
+                        {
+                            "id": "cx_1e6cc25ffa4d",
+                            "puntoAId": "pt_1a63d2049303",
+                            "puntoBId": "pt_18fd2459b8a8",
+                            "distancia": 3.2296968891940576,
+                            "createdAt": "2026-09-17T04:02:00.635899Z"
+                        },
+                        {
+                            "id": "cx_774c6d562613",
+                            "puntoAId": "pt_18fd2459b8a8",
+                            "puntoBId": "pt_d11bff657799",
+                            "distancia": 3.6866695303932335,
+                            "createdAt": "2026-09-17T04:06:45.928039Z"
+                        }
+                    ],
+                    "createdAt": "2026-09-17T03:52:45.675134Z"
+                }
+            ],
+            "createdAt": "2026-09-17T03:48:38.891191Z"
+        },
+        {
+            "id": "ct_2ed7426876f1",
+            "nombre": "Cayetano",
+            "geolocalizacion_outdoor": {
+                "lat": -12.023683333333334,
+                "lng": -77.05621833333333,
+                "accuracy_m": 7.400000095367432
+            },
+            "zonas": [
+                {
+                    "id": "zn_09651eab1a40",
+                    "nombre": "Mesistas",
+                    "origen": {
+                        "lat": -12.023788333333334,
+                        "lng": -77.05617833333334,
+                        "accuracy_m": 7.599999904632568
+                    },
+                    "puntos": [
+                        {
+                            "id": "pt_4b3e5d35d748",
+                            "nombre": "punto de partida",
+                            "tipo": "referencia",
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-19T18:16:39.202212Z"
+                        },
+                        {
+                            "id": "pt_850d98a86360",
+                            "nombre": "máquina de cafe",
+                            "tipo": "referencia",
+                            "x": 4.595361143021131,
+                            "y": 4.241589712034015,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-19T18:17:08.817206Z"
+                        },
+                        {
+                            "id": "pt_471b0562e634",
+                            "nombre": "Puerta",
+                            "tipo": "referencia",
+                            "x": 8.450350290617743,
+                            "y": 0.28134846810089886,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-19T18:18:31.384443Z"
+                        }
+                    ],
+                    "conexiones": [
+                        {
+                            "id": "cx_7036395ae099",
+                            "puntoAId": "pt_4b3e5d35d748",
+                            "puntoBId": "pt_850d98a86360",
+                            "distancia": 6.253673106264931,
+                            "createdAt": "2026-09-19T18:21:00.023085Z"
+                        },
+                        {
+                            "id": "cx_085640756f1e",
+                            "puntoAId": "pt_850d98a86360",
+                            "puntoBId": "pt_471b0562e634",
+                            "distancia": 5.526703541735939,
+                            "createdAt": "2026-09-19T18:21:10.883260Z"
+                        }
+                    ],
+                    "createdAt": "2026-09-19T18:12:41.371290Z"
+                }
+            ],
+            "createdAt": "2026-09-19T18:00:31.875322Z"
+        },
+        {
+            "id": "ct_c3b9d35e877a",
+            "nombre": "ESTACIÓN PARQUE DEL TRABAJO",
+            "geolocalizacion_outdoor": {
+                "lat": -12.029625,
+                "lng": -77.04428666666666,
+                "accuracy_m": 4.699999809265137
+            },
+            "zonas": [],
+            "createdAt": "2026-09-19T20:15:27.391933Z"
+        },
+        {
+            "id": "ct_44f55aff38da",
+            "nombre": "ESTACIÓN CAQUETÁ",
+            "geolocalizacion_outdoor": {
+                "lat": -12.035271666666665,
+                "lng": -77.04383666666666,
+                "accuracy_m": 5.900000095367432
+            },
+            "zonas": [],
+            "createdAt": "2026-09-19T20:16:59.923435Z"
+        },
+        {
+            "id": "ct_3ce16f646e86",
+            "nombre": "ESTACIÓN 2 DE MAYO",
+            "geolocalizacion_outdoor": {
+                "lat": -12.101647897836903,
+                "lng": -77.02928555817627,
+                "accuracy_m": 3.950000047683716
+            },
+            "zonas": [],
+            "createdAt": "2026-09-19T20:19:41.573448Z"
+        },
+        {
+            "id": "ct_0a0b3bb1e1d5",
+            "nombre": "estación españa",
+            "geolocalizacion_outdoor": {
+                "lat": -12.056185000000001,
+                "lng": -77.04234333333333,
+                "accuracy_m": 8.5
+            },
+            "zonas": [],
+            "createdAt": "2026-09-19T20:23:29.003140Z"
+        },
+        {
+            "id": "ct_de62856626b3",
+            "nombre": "Estación central",
+            "geolocalizacion_outdoor": {
+                "lat": -12.057938333333334,
+                "lng": -77.04017666666667,
+                "accuracy_m": 11.5
+            },
+            "zonas": [],
+            "createdAt": "2026-09-19T20:25:03.933957Z"
+        },
+        {
+            "id": "ct_7eb06fe7e794",
+            "nombre": "Casa con satélite",
+            "geolocalizacion_outdoor": {
+                "lat": -12.101651127929872,
+                "lng": -77.02923999996531,
+                "accuracy_m": 2.5
+            },
+            "zonas": [],
+            "createdAt": "2026-09-19T21:18:32.172902Z"
+        },
+        {
+            "id": "ct_698998b504e2",
+            "nombre": "Plaza San Miguel",
+            "geolocalizacion_outdoor": {
+                "lat": -12.0757774,
+                "lng": -77.0802916,
+                "accuracy_m": 10.333499908447266
+            },
+            "zonas": [
+                {
+                    "id": "zn_8ad2e7be208a",
+                    "nombre": "Primer piso",
+                    "origen": {
+                        "lat": -12.0763688,
+                        "lng": -77.080873,
+                        "accuracy_m": 14.675000190734863
+                    },
+                    "puntos": [
+                        {
+                            "id": "pt_c9abb90277fd",
+                            "nombre": "Origen",
+                            "tipo": "origen",
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-20T23:41:45.628830Z"
+                        },
+                        {
+                            "id": "pt_64eba891f52f",
+                            "nombre": "Entrada 1",
+                            "tipo": "referencia",
+                            "x": 17.320582761483493,
+                            "y": 14.190526802523825,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-20T23:42:05.820495Z"
+                        }
+                    ],
+                    "conexiones": [],
+                    "createdAt": "2026-09-20T23:41:30.766727Z"
+                }
+            ],
+            "createdAt": "2026-09-20T23:41:00.258893Z"
+        },
+        {
+            "id": "ct_2e327e2c5709",
+            "nombre": "Estación uni metropolitano",
+            "geolocalizacion_outdoor": {
+                "lat": -12.023762322550954,
+                "lng": -77.049559566381,
+                "accuracy_m": 2.8375752134422134
+            },
+            "zonas": [
+                {
+                    "id": "zn_be9ad4334aac",
+                    "nombre": "inicio de la estación",
+                    "origen": {
+                        "lat": -12.023733333333332,
+                        "lng": -77.04937,
+                        "accuracy_m": 4.900000095367432
+                    },
+                    "puntos": [
+                        {
+                            "id": "pt_2cd999b7a8bd",
+                            "nombre": "Origen",
+                            "tipo": "origen",
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:54:05.662420Z"
+                        },
+                        {
+                            "id": "pt_6f301ea0a1cb",
+                            "nombre": "Embarque norte 3 (línea 5 y 8)",
+                            "tipo": "referencia",
+                            "x": 9.674643412078861,
+                            "y": 5.202021758523396,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:54:55.819405Z"
+                        },
+                        {
+                            "id": "pt_4231dc5af819",
+                            "nombre": "Embarque sur 1 (Línea A)",
+                            "tipo": "referencia",
+                            "x": 15.528114957747366,
+                            "y": -8.761184099641383,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:55:41.022845Z"
+                        },
+                        {
+                            "id": "pt_92f1d1372220",
+                            "nombre": "Embarque Norte 2 (Línea B)",
+                            "tipo": "referencia",
+                            "x": 23.378466370850962,
+                            "y": -24.79020061927033,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:56:20.657985Z"
+                        },
+                        {
+                            "id": "pt_9afae4612f3c",
+                            "nombre": "Embarque Sur 2(Línea B)",
+                            "tipo": "referencia",
+                            "x": 23.838409377604982,
+                            "y": -38.15097921621389,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:57:04.413361Z"
+                        },
+                        {
+                            "id": "pt_64ba9932fc92",
+                            "nombre": "Embarque Norte 1 (Línea A)",
+                            "tipo": "referencia",
+                            "x": 37.614689362289354,
+                            "y": -42.66868473161572,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:57:43.452187Z"
+                        },
+                        {
+                            "id": "pt_d6ecdd16c3d7",
+                            "nombre": "Embarque sur 3 (5 8 9)",
+                            "tipo": "referencia",
+                            "x": 35.881923618837774,
+                            "y": -46.74815317750168,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-09-30T22:58:24.031336Z"
+                        }
+                    ],
+                    "conexiones": [],
+                    "createdAt": "2026-09-30T22:53:36.541798Z"
+                }
+            ],
+            "createdAt": "2026-09-30T22:53:05.736492Z"
+        },
+        {
+            "id": "ct_fa0c8380a549",
+            "nombre": "Estación Central",
+            "geolocalizacion_outdoor": {
+                "lat": -12.0578636,
+                "lng": -77.0359335,
+                "accuracy_m": 10.678000450134277
+            },
+            "zonas": [
+                {
+                    "id": "zn_fc7e19adba4f",
+                    "nombre": "Zona de Embarques Norte",
+                    "origen": {
+                        "lat": -12.0575251,
+                        "lng": -77.0359402,
+                        "accuracy_m": 34.94599914550781
+                    },
+                    "puntos": [
+                        {
+                            "id": "pt_a44c725b02f7",
+                            "nombre": "Origen",
+                            "tipo": "origen",
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:33:43.078062Z"
+                        },
+                        {
+                            "id": "pt_a99b99cd7531",
+                            "nombre": "Embarque norte C",
+                            "tipo": "referencia",
+                            "x": 5.267587007202686,
+                            "y": -3.276502450037649,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:34:10.053714Z"
+                        },
+                        {
+                            "id": "pt_23db40462ff2",
+                            "nombre": "Salida común",
+                            "tipo": "referencia",
+                            "x": -3.007756782941219,
+                            "y": -23.09171571374884,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:35:33.876757Z"
+                        },
+                        {
+                            "id": "pt_2683e2c13747",
+                            "nombre": "Embarque Norte 3 A",
+                            "tipo": "referencia",
+                            "x": -1.1965499765617558,
+                            "y": -43.18783130768148,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:36:20.005811Z"
+                        },
+                        {
+                            "id": "pt_331cdc90dd74",
+                            "nombre": "Embarque norte 2 D 11",
+                            "tipo": "referencia",
+                            "x": -3.337831772343915,
+                            "y": -69.8408352383567,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:37:25.054128Z"
+                        },
+                        {
+                            "id": "pt_185e69463bf3",
+                            "nombre": "Salida común 2",
+                            "tipo": "referencia",
+                            "x": -9.575278623189837,
+                            "y": -71.44651559149963,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:37:38.167895Z"
+                        },
+                        {
+                            "id": "pt_c5ccb69dce7d",
+                            "nombre": "Conexión Pasillo Norte a Sur",
+                            "tipo": "referencia",
+                            "x": -9.512411164852844,
+                            "y": -76.81472092518739,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:39:07.665240Z"
+                        },
+                        {
+                            "id": "pt_54657fff0c36",
+                            "nombre": "Embarque 1 5 SXN",
+                            "tipo": "referencia",
+                            "x": 5.687581680946312,
+                            "y": -82.01021027946956,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:39:54.698227Z"
+                        },
+                        {
+                            "id": "pt_af39628e5fc6",
+                            "nombre": "Conexión Pasillo de Sur a Norte",
+                            "tipo": "referencia",
+                            "x": -11.274020441219347,
+                            "y": -75.27561001047353,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:40:44.549649Z"
+                        },
+                        {
+                            "id": "pt_288d97388a15",
+                            "nombre": "Embarque Sur 10 B 6 7 8",
+                            "tipo": "referencia",
+                            "x": -18.80368286566431,
+                            "y": -80.52796357204114,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:41:37.042509Z"
+                        },
+                        {
+                            "id": "pt_2ac43f87001f",
+                            "nombre": "Embarque Sur 9 1 5 12",
+                            "tipo": "referencia",
+                            "x": -24.2462297357242,
+                            "y": -54.887371882188035,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:42:55.425691Z"
+                        },
+                        {
+                            "id": "pt_3fa5bff17dce",
+                            "nombre": "Salida común 3 (En sur)",
+                            "tipo": "referencia",
+                            "x": -20.810470835117215,
+                            "y": -29.70990137704668,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:43:57.969087Z"
+                        },
+                        {
+                            "id": "pt_714e94efb2fa",
+                            "nombre": "Embarque Sur 8 C",
+                            "tipo": "referencia",
+                            "x": -25.172323012871313,
+                            "y": -0.6137955046155827,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:45:00.358853Z"
+                        },
+                        {
+                            "id": "pt_8a1a6d3a1b96",
+                            "nombre": "Salida común 4 (En sur)",
+                            "tipo": "referencia",
+                            "x": -17.95479546813352,
+                            "y": 23.265793765873873,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:46:02.053974Z"
+                        },
+                        {
+                            "id": "pt_446d58621316",
+                            "nombre": "Embarque Sur 7",
+                            "tipo": "referencia",
+                            "x": -28.27471164926692,
+                            "y": 13.663305270715002,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:47:00.635312Z"
+                        },
+                        {
+                            "id": "pt_18e430559b92",
+                            "nombre": "Salida común 5 (En sur)",
+                            "tipo": "referencia",
+                            "x": -28.54230546619961,
+                            "y": 40.593399205301,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:49:07.076015Z"
+                        },
+                        {
+                            "id": "pt_7e0762ae6e78",
+                            "nombre": "Embarque Sur 6",
+                            "tipo": "referencia",
+                            "x": -39.29154534849395,
+                            "y": 47.64020586164143,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:49:35.940862Z"
+                        },
+                        {
+                            "id": "pt_5a732911035e",
+                            "nombre": "Conexión Curva de Sur a Norte",
+                            "tipo": "referencia",
+                            "x": -38.70314013447315,
+                            "y": 63.23930474901528,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:53:23.930478Z"
+                        },
+                        {
+                            "id": "pt_a6e6d6109b36",
+                            "nombre": "Conexión Curva de Norte a Sur",
+                            "tipo": "referencia",
+                            "x": -33.71657862794161,
+                            "y": 54.28655800229091,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:54:12.172984Z"
+                        },
+                        {
+                            "id": "pt_4bfba51269dd",
+                            "nombre": "Embarque Norte 5 8 9",
+                            "tipo": "referencia",
+                            "x": -21.34067754773281,
+                            "y": 33.72393986160314,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:55:26.067792Z"
+                        },
+                        {
+                            "id": "pt_079ec3936bc6",
+                            "nombre": "Salida común 6 (Norte)",
+                            "tipo": "referencia",
+                            "x": -14.712748755695566,
+                            "y": 23.177268339009117,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T17:56:23.922309Z"
+                        }
+                    ],
+                    "conexiones": [],
+                    "createdAt": "2026-11-21T17:33:10.819308Z"
+                },
+                {
+                    "id": "zn_c8da544ff9c5",
+                    "nombre": "Zona de Embarque Sur",
+                    "origen": {
+                        "lat": null,
+                        "lng": null,
+                        "accuracy_m": null
+                    },
+                    "puntos": [
+                        {
+                            "id": "pt_45794d4a6aa4",
+                            "nombre": "Embarque Sur 10 B 6 7 8",
+                            "tipo": "referencia",
+                            "x": 18.928859359810076,
+                            "y": -46.32328467213558,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:03:26.288420Z"
+                        },
+                        {
+                            "id": "pt_5293d2f595ce",
+                            "nombre": "Embarque Sur 9 1 5 12",
+                            "tipo": "referencia",
+                            "x": 14.737870972827302,
+                            "y": -16.124217100549757,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:04:48.191249Z"
+                        },
+                        {
+                            "id": "pt_8058d5e337e5",
+                            "nombre": "Pasillo Sur a Norte",
+                            "tipo": "referencia",
+                            "x": 18.316946229957335,
+                            "y": -21.638009136194444,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:05:18.666694Z"
+                        },
+                        {
+                            "id": "pt_d06263c479c1",
+                            "nombre": "Salida común 1 (En sur)",
+                            "tipo": "referencia",
+                            "x": 19.847406060469254,
+                            "y": -5.195569333874471,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:06:04.207402Z"
+                        },
+                        {
+                            "id": "pt_27d72a9b0c4c",
+                            "nombre": "Embarque Sur 8 C",
+                            "tipo": "referencia",
+                            "x": 19.598233749993053,
+                            "y": 10.392761747221856,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:06:43.658961Z"
+                        },
+                        {
+                            "id": "pt_7c5e10ac4272",
+                            "nombre": "Salida común 2 (De sur)",
+                            "tipo": "referencia",
+                            "x": 22.954703847381552,
+                            "y": 15.728809255070217,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:07:26.206530Z"
+                        },
+                        {
+                            "id": "pt_406fef98a5e8",
+                            "nombre": "Embarque Sur 7",
+                            "tipo": "referencia",
+                            "x": 16.403284139014772,
+                            "y": 28.359618989784153,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:08:10.530062Z"
+                        },
+                        {
+                            "id": "pt_c63bc281aa24",
+                            "nombre": "Salida común 3 (De sur)",
+                            "tipo": "referencia",
+                            "x": 16.824602048433615,
+                            "y": 47.340445798994004,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:08:55.746694Z"
+                        },
+                        {
+                            "id": "pt_d4d4d3c09cc3",
+                            "nombre": "Pasillo unión Sur a Norte",
+                            "tipo": "referencia",
+                            "x": 21.012416048369914,
+                            "y": -49.28383471230186,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:17:12.929571Z"
+                        }
+                    ],
+                    "conexiones": [
+                        {
+                            "id": "cx_489414aab853",
+                            "puntoAId": "pt_45794d4a6aa4",
+                            "puntoBId": "pt_5293d2f595ce",
+                            "distancia": 30.488490711300074,
+                            "createdAt": "2026-11-21T18:22:55.979081Z"
+                        },
+                        {
+                            "id": "cx_aba144dc80cd",
+                            "puntoAId": "pt_5293d2f595ce",
+                            "puntoBId": "pt_27d72a9b0c4c",
+                            "distancia": 26.95873315901223,
+                            "createdAt": "2026-11-21T18:23:05.445619Z"
+                        },
+                        {
+                            "id": "cx_22837121c9f3",
+                            "puntoAId": "pt_27d72a9b0c4c",
+                            "puntoBId": "pt_406fef98a5e8",
+                            "distancia": 18.248716727246975,
+                            "createdAt": "2026-11-21T18:23:22.741486Z"
+                        }
+                    ],
+                    "createdAt": "2026-11-21T18:02:26.118460Z"
+                },
+                {
+                    "id": "zn_f7aa171e196e",
+                    "nombre": "Zona de Embarque Norte (Solo)",
+                    "origen": {
+                        "lat": null,
+                        "lng": null,
+                        "accuracy_m": null
+                    },
+                    "puntos": [
+                        {
+                            "id": "pt_86485948098e",
+                            "nombre": "Zona de Embarque Norte 5 8 9",
+                            "tipo": "referencia",
+                            "x": 34.88419953614694,
+                            "y": 47.963481910906026,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:11:03.712156Z"
+                        },
+                        {
+                            "id": "pt_71df0c0557d6",
+                            "nombre": "Salida común 1 (De norte)",
+                            "tipo": "referencia",
+                            "x": 30.743265991595656,
+                            "y": 43.83571419453658,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:11:35.043452Z"
+                        },
+                        {
+                            "id": "pt_7154691ae1c0",
+                            "nombre": "Embarque Norte 4 C",
+                            "tipo": "referencia",
+                            "x": 33.601484305242764,
+                            "y": 31.131140986500537,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:12:19.090447Z"
+                        },
+                        {
+                            "id": "pt_b33d2f6f3e92",
+                            "nombre": "Salida común 2 (En Norte)",
+                            "tipo": "referencia",
+                            "x": 32.375672094800834,
+                            "y": 2.380061717707779,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:13:09.484048Z"
+                        },
+                        {
+                            "id": "pt_611e540c0cab",
+                            "nombre": "Embarque Norte 3 A",
+                            "tipo": "referencia",
+                            "x": 33.25567264916209,
+                            "y": -7.637375764104909,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:13:32.690735Z"
+                        },
+                        {
+                            "id": "pt_c3db9fbdf5f5",
+                            "nombre": "Salida Común 3 (En norte)",
+                            "tipo": "referencia",
+                            "x": 29.332273005857804,
+                            "y": -27.461354354155056,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:14:29.956709Z"
+                        },
+                        {
+                            "id": "pt_e6b7a3462db4",
+                            "nombre": "Embarque Norte 2 B D 11",
+                            "tipo": "referencia",
+                            "x": 33.462089475494544,
+                            "y": -33.72145444940202,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:15:02.067202Z"
+                        },
+                        {
+                            "id": "pt_62910b20d904",
+                            "nombre": "Pasillo unión de Norte a Sur",
+                            "tipo": "referencia",
+                            "x": 30.12058539575875,
+                            "y": -41.22859943772173,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:15:46.358965Z"
+                        },
+                        {
+                            "id": "pt_48bbf352d7cb",
+                            "nombre": "Embarque Norte 1 5 SXN",
+                            "tipo": "referencia",
+                            "x": 31.219928806506182,
+                            "y": -50.87325594108101,
+                            "z": 0.0,
+                            "nivel": 0,
+                            "createdAt": "2026-11-21T18:16:10.994878Z"
+                        }
+                    ],
+                    "conexiones": [
+                        {
+                            "id": "cx_a4c0fb5d0a82",
+                            "puntoAId": "pt_86485948098e",
+                            "puntoBId": "pt_7154691ae1c0",
+                            "distancia": 16.881145084354007,
+                            "createdAt": "2026-11-21T18:20:10.779330Z"
+                        },
+                        {
+                            "id": "cx_9c167c2a1037",
+                            "puntoAId": "pt_7154691ae1c0",
+                            "puntoBId": "pt_611e540c0cab",
+                            "distancia": 38.77005902424519,
+                            "createdAt": "2026-11-21T18:20:48.572547Z"
+                        },
+                        {
+                            "id": "cx_3ca735c12c4a",
+                            "puntoAId": "pt_611e540c0cab",
+                            "puntoBId": "pt_e6b7a3462db4",
+                            "distancia": 26.08489541414656,
+                            "createdAt": "2026-11-21T18:21:42.554619Z"
+                        },
+                        {
+                            "id": "cx_8e87ae805137",
+                            "puntoAId": "pt_e6b7a3462db4",
+                            "puntoBId": "pt_48bbf352d7cb",
+                            "distancia": 17.297733345022987,
+                            "createdAt": "2026-11-21T18:21:50.941426Z"
+                        }
+                    ],
+                    "createdAt": "2026-11-21T18:10:36.000727Z"
+                }
+            ],
+            "createdAt": "2026-11-21T17:32:56.168191Z"
+        }
+    ]
+}

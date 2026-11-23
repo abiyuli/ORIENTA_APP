@@ -62,3 +62,10 @@ npm-debug.*
 yarn-debug.*
 yarn-error.*
 *.orig.*
+
+# Archivos de trabajo locales (no son código)
+*.zip
+_claude_transferencia/
+entrega-2026-*/
+# Registros de prueba de campo (tienen ubicaciones reales): se comparten aparte
+orienta_20*.txt

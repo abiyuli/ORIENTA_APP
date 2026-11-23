@@ -1,0 +1,15 @@
+{"t":"camino","estado":"obstruido","causas":["persona"]}
+{"t":"camino","estado":"libre"}
+{"t":"podotactil","estado":"obstruido","dir":"izq"}
+{"t":"letrero","texto":"Estación UNI","confiable":true,"dir":"frente"}
+{"t":"letrero","texto":"Embarque Sur 1","confiable":true,"dir":"der","punto":"pt_grmw0xnh5q_15","nombre":"Embarque Sur 1 (Línea A)","rutas":"A","coincide":false}
+{"t":"letrero","texto":"Embarques Norte","confiable":true,"dir":"izq"}
+{"t":"letrero","texto":"Embarque Norte 1","confiable":true,"dir":"izq","punto":"pt_grmw0xnh5q_49","nombre":"Embarque Norte 1 (Línea A), puerta 3","rutas":"A","coincide":true}
+{"t":"letrero","texto":"Embarque Norte 1","confiable":true,"dir":"frente","punto":"pt_grmw0xnh5q_44","nombre":"Embarque Norte 1 (Línea A), puerta 1","rutas":"A","coincide":true}
+{"t":"letrero","texto":"Embarque Norte 1","confiable":false,"dir":"frente"}
+{"t":"podotactil","estado":"libre","dir":"frente"}
+{"t":"letrero","texto":"Embarque Norte 1","confiable":true,"dir":"frente","punto":"pt_grmw0xnh5q_44","nombre":"Embarque Norte 1 (Línea A), puerta 1","coincide":true}
+{"t":"personal","dir":"der"}
+{"t":"personal","visible":false}
+{"t":"letrero","texto":""}
+{"t":"camino","estado":"obstruido","causas":["persona"]}

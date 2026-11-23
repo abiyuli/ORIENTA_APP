@@ -13,6 +13,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { HapticsService } from '../services/haptics/HapticsService';
 import { BLETestService, NUS_SERVICE_UUID, NUS_RX_UUID, NUS_TX_UUID, DEVICE_NAME } from '../services/bluetooth/BLETestService';
 import { COLORS, SPACING, TYPOGRAPHY, BORDER_RADIUS } from '../utils/constants';
+import { AudioFeedbackService } from '../services/audio/AudioFeedbackService';
+import { parsearMensaje, interpretar, crearFiltroRepetidos, ORDENES } from '../services/vision/MensajesVision';
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 let _msgId = 0;
@@ -82,10 +84,23 @@ const BLETestScreen = ({ navigation }) => {
 
   const listRef      = useRef(null);
   const rssiInterval = useRef(null);
+  const filtroVision = useRef(crearFiltroRepetidos()).current;
 
   const addMsg = useCallback((text, direction) => {
     setMessages((prev) => [...prev, mkMsg(text, direction)]);
   }, []);
+
+  // Mensajes de visión del Pi (camino, letreros, personal ATU, podotáctil):
+  // se dicen en voz alta. Latidos y ecos solo quedan en el registro.
+  const alRecibir = useCallback(({ text, direction }) => {
+    addMsg(text, direction);
+    if (direction !== 'rx') return;
+    const aviso = interpretar(parsearMensaje(text));
+    if (!aviso || !filtroVision(aviso)) return;
+    AudioFeedbackService.speak(aviso.texto, { critico: aviso.critico });
+    if (aviso.vibracion) HapticsService[aviso.vibracion]?.();
+  }, [addMsg, filtroVision]);
+
 
   const handleGoBack = useCallback(async () => {
     await HapticsService.light();
@@ -124,10 +139,7 @@ const BLETestScreen = ({ navigation }) => {
       addMsg('Conectando...', 'sys');
       AccessibilityInfo.announceForAccessibility('Dispositivo encontrado. Conectando.');
 
-      await BLETestService.connect(found, ({ text, direction }) => {
-        addMsg(text, direction);
-        AccessibilityInfo.announceForAccessibility(`Recibido: ${text}`);
-      });
+      await BLETestService.connect(found, alRecibir);
 
       setPhase('connected');
       await HapticsService.heavy();
@@ -150,7 +162,20 @@ const BLETestScreen = ({ navigation }) => {
       addMsg(`Error: ${err.message}`, 'sys');
       AccessibilityInfo.announceForAccessibility(`Error de conexión: ${err.message}`);
     }
-  }, [addMsg]);
+  }, [addMsg, alRecibir]);
+
+  // ── ÓRDENES DE VISIÓN (botones) ──────────────────────────────────────────
+  const pedir = useCallback(async (orden, aviso) => {
+    if (phase !== 'connected') return;
+    await HapticsService.light();
+    AudioFeedbackService.speak(aviso);
+    addMsg(orden, 'tx');
+    try {
+      await BLETestService.send(orden);
+    } catch (err) {
+      addMsg(`Error al enviar: ${err.message}`, 'sys');
+    }
+  }, [phase, addMsg]);
 
   // ── ENVIAR MENSAJE ────────────────────────────────────────────────────────
   const handleSend = useCallback(async () => {
@@ -287,6 +312,27 @@ const BLETestScreen = ({ navigation }) => {
         }
         accessibilityLabel="Log de mensajes BLE"
       />
+
+      {/* ── ÓRDENES DE VISIÓN ─────────────────────────────────────────────── */}
+      {isConnected && (
+        <View style={[styles.inputRow, { backgroundColor: cardBg }]}>
+          {[
+            [ORDENES.LEER, 'Leer letrero', 'Leyendo letrero.'],
+            [ORDENES.PERSONAL, '¿Personal ATU?', 'Buscando personal de la ATU.'],
+            [ORDENES.ESTADO, 'Estado del camino', 'Revisando el camino.'],
+          ].map(([orden, titulo, aviso]) => (
+            <TouchableOpacity
+              key={orden}
+              style={[styles.sendBtn, { flex: 1, minHeight: 56 }]}
+              onPress={() => pedir(orden, aviso)}
+              accessibilityRole="button"
+              accessibilityLabel={titulo}
+            >
+              <Text style={[styles.sendBtnText, { textAlign: 'center' }]}>{titulo}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      )}
 
       {/* ── ENTRADA DE MENSAJE ────────────────────────────────────────────── */}
       {isConnected && (

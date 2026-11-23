@@ -10,6 +10,7 @@ try {
 }
 import { useSelector } from 'react-redux';
 import { COLORS, SPACING, TYPOGRAPHY } from '../../utils/constants';
+import { FEATURES } from '../../config/appConfig';
 
 // ── HTML de Leaflet + OpenStreetMap ─────────────────────────────────────────
 // Generado una vez por ruta. La posición del usuario se actualiza via injectJavaScript.
@@ -252,6 +253,43 @@ const RouteVisualization = ({ stops, currentStopIndex, routeColor, style }) => (
   </View>
 );
 
+// ── Progreso de la ruta (vista por defecto) ─────────────────────────────────
+// Reemplaza al mapa de calles: el mapa (Leaflet + OpenStreetMap en un WebView)
+// necesitaba internet y en el celular de prueba se veía en negro. Para quien
+// conserva la visión central, una lista grande y de alto contraste de lo que
+// viene sirve más que un mapa: próxima parada, las siguientes y el destino.
+const ProgresoRuta = ({ stops, currentStopIndex, routeColor }) => {
+  const ultima = stops.length - 1;
+  const proxima = stops[currentStopIndex];
+  const siguientes = stops.slice(currentStopIndex + 1, Math.min(currentStopIndex + 4, ultima));
+  const faltan = Math.max(ultima - currentStopIndex, 0);
+  const destino = stops[ultima];
+  const esDestino = currentStopIndex >= ultima;
+  return (
+    <View style={styles.progRoot} importantForAccessibility="no-hide-descendants">
+      <Text style={styles.progEtiqueta}>{esDestino ? 'TU DESTINO' : 'PRÓXIMA PARADA'}</Text>
+      <Text style={[styles.progProxima, { color: routeColor }]} numberOfLines={2}>
+        {proxima?.name ?? '—'}
+      </Text>
+      {!esDestino && (
+        <Text style={styles.progFaltan}>
+          {faltan === 1 ? 'Falta 1 parada' : `Faltan ${faltan} paradas`}
+        </Text>
+      )}
+      {siguientes.map((s, i) => (
+        <Text key={`${s.name}-${i}`} style={styles.progSiguiente} numberOfLines={1}>
+          ↓ {s.name}
+        </Text>
+      ))}
+      {!esDestino && destino && (
+        <Text style={styles.progDestino} numberOfLines={1}>
+          {ultima - currentStopIndex > siguientes.length + 1 ? '⋮  ' : ''}Destino: {destino.name}
+        </Text>
+      )}
+    </View>
+  );
+};
+
 // ── MapViewer principal ──────────────────────────────────────────────────────
 const MapViewer = ({
   stops = [],
@@ -280,6 +318,11 @@ const MapViewer = ({
     `;
     webViewRef.current.injectJavaScript(js);
   }, [currentPosition, webViewReady]);
+
+  // Por defecto: progreso de la ruta, sin mapa (FEATURES.mapaCalles = false).
+  if (!FEATURES.mapaCalles) {
+    return <ProgresoRuta stops={stops} currentStopIndex={currentStopIndex} routeColor={routeColor} />;
+  }
 
   // Sin internet o sin WebView (Expo Go) → visualización de lista
   if (isOffline || !WebViewNative) {
@@ -327,6 +370,43 @@ const styles = StyleSheet.create({
   webView: {
     flex: 1,
     backgroundColor: '#aad3df',
+  },
+  // Progreso de la ruta
+  progRoot: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: SPACING.xl,
+    paddingTop: 110,
+  },
+  progEtiqueta: {
+    fontSize: 16,
+    fontWeight: '700',
+    letterSpacing: 1.5,
+    color: '#333333',
+  },
+  progProxima: {
+    fontSize: 40,
+    fontWeight: '800',
+    lineHeight: 46,
+    marginTop: SPACING.xs,
+  },
+  progFaltan: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#111111',
+    marginTop: SPACING.sm,
+    marginBottom: SPACING.md,
+  },
+  progSiguiente: {
+    fontSize: 20,
+    color: '#333333',
+    paddingVertical: 4,
+  },
+  progDestino: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#B00020',
+    paddingVertical: 4,
   },
   // Offline / fallback
   vizRoot: {

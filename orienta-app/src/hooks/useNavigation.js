@@ -30,6 +30,24 @@ const getCoords = (name) => {
 };
 
 /**
+ * Punto donde para el bus en ESE sentido (medido en campo el 7/10/2026): en la
+ * Vía Expresa el bus hacia el norte para ~150 m más al norte que el bus hacia
+ * el sur. El sentido de cada parada sale de la siguiente (o de la anterior).
+ */
+export const coordenadasPorSentido = (names) => {
+  const base = names.map(getCoords);
+  return names.map((name, k) => {
+    const sigue = base[k + 1];
+    const viene = base[k - 1];
+    let sentido = null;
+    if (sigue) sentido = sigue.latitude < base[k].latitude ? 'Norte a Sur' : 'Sur a Norte';
+    else if (viene) sentido = base[k].latitude < viene.latitude ? 'Norte a Sur' : 'Sur a Norte';
+    const anden = sentido ? estacionPorNombre(name)?.andenes?.[sentido] : null;
+    return anden ? { latitude: anden.lat, longitude: anden.lng } : base[k];
+  });
+};
+
+/**
  * Enriquece los paraderos del route con coordenadas GPS
  * y expone la ubicación actual desde Redux.
  */
@@ -38,7 +56,8 @@ export const useNavigationLogic = (route) => {
 
   const stopsWithCoords = useMemo(() => {
     if (!route?.stops?.length) return [];
-    return route.stops.map((name) => ({ name, coords: getCoords(name) }));
+    const coords = coordenadasPorSentido(route.stops);
+    return route.stops.map((name, k) => ({ name, coords: coords[k] }));
   }, [route]);
 
   const destination = stopsWithCoords[stopsWithCoords.length - 1] ?? null;

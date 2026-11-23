@@ -70,22 +70,25 @@ export const planAnden = (opciones, station, sentido, ruta = null) => {
   if (!centro) return null;
   const buscado = sentido === 'Sur a Norte' ? 'norte' : 'sur';
   const linea = lineaDeRuta(ruta);
-  for (const zona of centro.zonas ?? []) {
+  const vaAl = (p) => normalizar(p.nombre).split(' ').includes(buscado);
+  const sirve = (p) => linea != null && lineasDeEmbarque(p.nombre).includes(linea);
+  // Se busca en TODAS las zonas de la estación, de la coincidencia más exacta a la menos:
+  // un mapa recién grabado con embarques sin nombre ("Embarque", "E") queda primero en la
+  // lista y antes ganaba con su primer punto, aunque otra zona tuviera el embarque de la
+  // línea y el sentido (riesgo visto el 22/11/2026: una grabación de Central guardada en la UNI).
+  const criterios = [(p) => vaAl(p) && sirve(p), sirve, vaAl, () => true];
+  const zonas = (centro.zonas ?? []).map((zona) => {
     const puntos = zona.puntos ?? [];
     const entrada =
       puntos.find((p) => p.tipo === 'origen') ??
       puntos.find((p) => p.tipo === 'entrada') ??
       puntos.find((p) => /entrada|ingreso/.test(normalizar(p.nombre)));
-    const andenes = puntos.filter(esEmbarque);
-    const vaAl = (p) => normalizar(p.nombre).split(' ').includes(buscado);
-    const sirve = (p) => linea != null && lineasDeEmbarque(p.nombre).includes(linea);
-    const anden =
-      andenes.find((p) => vaAl(p) && sirve(p)) ??
-      andenes.find(sirve) ??
-      andenes.find(vaAl) ??
-      andenes[0];
-    if (entrada && anden) {
-      return { centroId: centro.id, zonaId: zona.id, origenId: entrada.id, destinoId: anden.id, anden };
+    return { zona, entrada, andenes: puntos.filter(esEmbarque) };
+  }).filter((z) => z.entrada && z.andenes.length);
+  for (const criterio of criterios) {
+    for (const { zona, entrada, andenes } of zonas) {
+      const anden = andenes.find(criterio);
+      if (anden) return { centroId: centro.id, zonaId: zona.id, origenId: entrada.id, destinoId: anden.id, anden };
     }
   }
   return null;

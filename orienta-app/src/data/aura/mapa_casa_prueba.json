@@ -1,0 +1,81 @@
+{
+  "centros": [
+    {
+      "id": "ct_casa_prueba",
+      "nombre": "Casa (prueba de pisos)",
+      "createdAt": "2026-10-18T00:00:00Z",
+      "zonas": [
+        {
+          "id": "zn_casa_prueba",
+          "nombre": "Piso 1 y piso 2",
+          "createdAt": "2026-10-18T00:00:00Z",
+          "puntos": [
+            {
+              "id": "pt_casa_inicio",
+              "nombre": "Inicio piso 1",
+              "tipo": "origen",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-10-18T00:00:00Z"
+            },
+            {
+              "id": "pt_casa_pie",
+              "nombre": "Pie de la escalera",
+              "tipo": "referencia",
+              "x": 4.0,
+              "y": 0.0,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-10-18T00:00:00Z"
+            },
+            {
+              "id": "pt_casa_tope",
+              "nombre": "Arriba de la escalera",
+              "tipo": "referencia",
+              "x": 4.0,
+              "y": 3.0,
+              "z": 2.7,
+              "nivel": 1,
+              "createdAt": "2026-10-18T00:00:00Z"
+            },
+            {
+              "id": "pt_casa_cuarto",
+              "nombre": "Cuarto piso 2",
+              "tipo": "destino",
+              "x": 0.0,
+              "y": 3.0,
+              "z": 2.7,
+              "nivel": 1,
+              "createdAt": "2026-10-18T00:00:00Z"
+            }
+          ],
+          "conexiones": [
+            {
+              "id": "cx_casa_1",
+              "puntoAId": "pt_casa_inicio",
+              "puntoBId": "pt_casa_pie",
+              "distancia": 4.0,
+              "createdAt": "2026-10-18T00:00:00Z"
+            },
+            {
+              "id": "cx_casa_2",
+              "puntoAId": "pt_casa_pie",
+              "puntoBId": "pt_casa_tope",
+              "distancia": 4.1,
+              "createdAt": "2026-10-18T00:00:00Z"
+            },
+            {
+              "id": "cx_casa_3",
+              "puntoAId": "pt_casa_tope",
+              "puntoBId": "pt_casa_cuarto",
+              "distancia": 4.0,
+              "createdAt": "2026-10-18T00:00:00Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

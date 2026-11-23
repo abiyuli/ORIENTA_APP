@@ -1,0 +1,1434 @@
+{
+  "generado": "2026-11-22T15:27:35.088Z",
+  "proyecto": "AURA — geolocalización outdoor + indoor",
+  "centros": [
+    {
+      "id": "ct_c3b9d35e877a",
+      "nombre": "ESTACIÓN PARQUE DEL TRABAJO",
+      "geolocalizacion_outdoor": {
+        "lat": -12.029625,
+        "lng": -77.04428666666666,
+        "accuracy_m": 4.699999809265137
+      },
+      "zonas": [],
+      "createdAt": "2026-09-19T20:15:27.391933Z"
+    },
+    {
+      "id": "ct_44f55aff38da",
+      "nombre": "ESTACIÓN CAQUETÁ",
+      "geolocalizacion_outdoor": {
+        "lat": -12.035271666666665,
+        "lng": -77.04383666666666,
+        "accuracy_m": 5.900000095367432
+      },
+      "zonas": [],
+      "createdAt": "2026-09-19T20:16:59.923435Z"
+    },
+    {
+      "id": "ct_3ce16f646e86",
+      "nombre": "ESTACIÓN 2 DE MAYO",
+      "geolocalizacion_outdoor": {
+        "lat": -12.101647897836903,
+        "lng": -77.02928555817627,
+        "accuracy_m": 3.950000047683716
+      },
+      "zonas": [],
+      "createdAt": "2026-09-19T20:19:41.573448Z"
+    },
+    {
+      "id": "ct_0a0b3bb1e1d5",
+      "nombre": "estación españa",
+      "geolocalizacion_outdoor": {
+        "lat": -12.056185000000001,
+        "lng": -77.04234333333333,
+        "accuracy_m": 8.5
+      },
+      "zonas": [],
+      "createdAt": "2026-09-19T20:23:29.003140Z"
+    },
+    {
+      "id": "ct_de62856626b3",
+      "nombre": "Estación central",
+      "geolocalizacion_outdoor": {
+        "lat": -12.0578636,
+        "lng": -77.0359335,
+        "accuracy_m": 10.678
+      },
+      "zonas": [
+        {
+          "id": "zn_central_rev",
+          "nombre": "Estación Central · recorrido de Gustavo 21/11/2026 (revisado)",
+          "basadoEn": "zn_fc7e19adba4f",
+          "revision": {
+            "fecha": "2026-11-22T15:00:00.000Z",
+            "modelo": "dos andenes con pasillo recto + rama a cada puerta; pasillo que une al fondo; curva al norte",
+            "rama_m": 1.2,
+            "escala": 1,
+            "fuentes": [
+              "Gustavo 21/11: recorrido principal (posiciones y nombres)",
+              "Gustavo 21/11: recorridos norte y sur (orden de salidas)",
+              "Yuliana 18/11: confirma la curva que une los dos andenes"
+            ],
+            "herramienta": "datos/mapas-interiores/preparar_central.py"
+          },
+          "origen": {
+            "lat": -12.0575251,
+            "lng": -77.0359402,
+            "accuracy_m": 34.9
+          },
+          "puntos": [
+            {
+              "id": "pt_central_SN1_p",
+              "nombre": "Pasillo norte 1",
+              "tipo": "referencia",
+              "x": -4.997,
+              "y": 23.541,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_SN1"
+            },
+            {
+              "id": "pt_central_SN1",
+              "nombre": "Salida Norte 1",
+              "tipo": "referencia",
+              "x": -6.196,
+              "y": 23.496,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_entrada",
+              "nombre": "Inicio junto al Embarque Norte 4",
+              "tipo": "origen",
+              "x": -4.11,
+              "y": -0.154,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_N4_p",
+              "nombre": "Pasillo norte 2",
+              "tipo": "referencia",
+              "x": -3.98,
+              "y": -3.623,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_N4"
+            },
+            {
+              "id": "pt_central_N4",
+              "nombre": "Embarque Norte 4 (Línea C)",
+              "tipo": "destino",
+              "x": -2.781,
+              "y": -3.578,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_SN2_p",
+              "nombre": "Pasillo norte 3",
+              "tipo": "referencia",
+              "x": -3.25,
+              "y": -23.101,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_SN2"
+            },
+            {
+              "id": "pt_central_SN2",
+              "nombre": "Salida Norte 2",
+              "tipo": "referencia",
+              "x": -4.449,
+              "y": -23.146,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_N3_p",
+              "nombre": "Pasillo norte 4",
+              "tipo": "referencia",
+              "x": -2.496,
+              "y": -43.237,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_N3"
+            },
+            {
+              "id": "pt_central_N3",
+              "nombre": "Embarque Norte 3 (Línea A)",
+              "tipo": "destino",
+              "x": -1.297,
+              "y": -43.192,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_SN3_p",
+              "nombre": "Pasillo norte 5",
+              "tipo": "referencia",
+              "x": -1.781,
+              "y": -62.329,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_SN3"
+            },
+            {
+              "id": "pt_central_SN3",
+              "nombre": "Salida Norte 3",
+              "tipo": "referencia",
+              "x": -2.98,
+              "y": -62.374,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_N2_p",
+              "nombre": "Pasillo norte 6",
+              "tipo": "referencia",
+              "x": -1.502,
+              "y": -69.772,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_N2"
+            },
+            {
+              "id": "pt_central_N2",
+              "nombre": "Embarque Norte 2 (B, D, 11)",
+              "tipo": "destino",
+              "x": -0.303,
+              "y": -69.727,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_CXN_p",
+              "nombre": "Pasillo norte 7",
+              "tipo": "referencia",
+              "x": -1.28,
+              "y": -75.704,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_CXN"
+            },
+            {
+              "id": "pt_central_CXN",
+              "nombre": "Pasillo que une norte y sur",
+              "tipo": "referencia",
+              "x": -10.393,
+              "y": -76.045,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_N1_p",
+              "nombre": "Pasillo norte 8",
+              "tipo": "referencia",
+              "x": -1.034,
+              "y": -82.262,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_N1"
+            },
+            {
+              "id": "pt_central_N1",
+              "nombre": "Embarque Norte 1 (5, SXN)",
+              "tipo": "destino",
+              "x": 0.165,
+              "y": -82.217,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_S6_p",
+              "nombre": "Pasillo sur 1",
+              "tipo": "referencia",
+              "x": -32.903,
+              "y": 48.382,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_S6"
+            },
+            {
+              "id": "pt_central_S6",
+              "nombre": "Embarque Sur 6",
+              "tipo": "destino",
+              "x": -34.095,
+              "y": 48.244,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_SS3_p",
+              "nombre": "Pasillo sur 2",
+              "tipo": "referencia",
+              "x": -31.952,
+              "y": 40.197,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_SS3"
+            },
+            {
+              "id": "pt_central_SS3",
+              "nombre": "Salida Sur 3",
+              "tipo": "referencia",
+              "x": -30.76,
+              "y": 40.335,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_S7_p",
+              "nombre": "Pasillo sur 3",
+              "tipo": "referencia",
+              "x": -28.86,
+              "y": 13.595,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_S7"
+            },
+            {
+              "id": "pt_central_S7",
+              "nombre": "Embarque Sur 7",
+              "tipo": "destino",
+              "x": -30.052,
+              "y": 13.456,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_SS2_p",
+              "nombre": "Pasillo sur 4",
+              "tipo": "referencia",
+              "x": -27.695,
+              "y": 3.57,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_SS2"
+            },
+            {
+              "id": "pt_central_SS2",
+              "nombre": "Salida Sur 2",
+              "tipo": "referencia",
+              "x": -26.503,
+              "y": 3.709,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_S8_p",
+              "nombre": "Pasillo sur 5",
+              "tipo": "referencia",
+              "x": -27.182,
+              "y": -0.848,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_S8"
+            },
+            {
+              "id": "pt_central_S8",
+              "nombre": "Embarque Sur 8 (Línea C)",
+              "tipo": "destino",
+              "x": -28.374,
+              "y": -0.986,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_SS1_p",
+              "nombre": "Pasillo sur 6",
+              "tipo": "referencia",
+              "x": -23.788,
+              "y": -30.056,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_SS1"
+            },
+            {
+              "id": "pt_central_SS1",
+              "nombre": "Salida Sur 1",
+              "tipo": "referencia",
+              "x": -22.596,
+              "y": -29.918,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_S9_p",
+              "nombre": "Pasillo sur 7",
+              "tipo": "referencia",
+              "x": -20.947,
+              "y": -54.504,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_S9"
+            },
+            {
+              "id": "pt_central_S9",
+              "nombre": "Embarque Sur 9 (1, 5, 12)",
+              "tipo": "destino",
+              "x": -22.139,
+              "y": -54.642,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_S10_p",
+              "nombre": "Pasillo sur 8",
+              "tipo": "referencia",
+              "x": -17.935,
+              "y": -80.427,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_S10"
+            },
+            {
+              "id": "pt_central_S10",
+              "nombre": "Embarque Sur 10 (B, 6, 7, 8)",
+              "tipo": "destino",
+              "x": -19.127,
+              "y": -80.566,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_N5",
+              "nombre": "Embarque Norte 5 (8, 9)",
+              "tipo": "destino",
+              "x": -21.341,
+              "y": 33.724,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_CVS",
+              "nombre": "Curva, lado sur",
+              "tipo": "referencia",
+              "x": -38.703,
+              "y": 63.239,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_CVA",
+              "nombre": "Curva, parte de arriba",
+              "tipo": "referencia",
+              "x": -36.011,
+              "y": 64.563,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "interno": true
+            },
+            {
+              "id": "pt_central_CVN",
+              "nombre": "Curva, lado norte",
+              "tipo": "referencia",
+              "x": -33.717,
+              "y": 54.287,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            }
+          ],
+          "conexiones": [
+            {
+              "id": "cx_central_1",
+              "puntoAId": "pt_central_SN1_p",
+              "puntoBId": "pt_central_SN1",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_2",
+              "puntoAId": "pt_central_SN1_p",
+              "puntoBId": "pt_central_entrada",
+              "distancia": 23.712,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_3",
+              "puntoAId": "pt_central_N4_p",
+              "puntoBId": "pt_central_N4",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_4",
+              "puntoAId": "pt_central_entrada",
+              "puntoBId": "pt_central_N4_p",
+              "distancia": 3.471,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_5",
+              "puntoAId": "pt_central_SN2_p",
+              "puntoBId": "pt_central_SN2",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_6",
+              "puntoAId": "pt_central_N4_p",
+              "puntoBId": "pt_central_SN2_p",
+              "distancia": 19.492,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_7",
+              "puntoAId": "pt_central_N3_p",
+              "puntoBId": "pt_central_N3",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_8",
+              "puntoAId": "pt_central_SN2_p",
+              "puntoBId": "pt_central_N3_p",
+              "distancia": 20.15,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_9",
+              "puntoAId": "pt_central_SN3_p",
+              "puntoBId": "pt_central_SN3",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_10",
+              "puntoAId": "pt_central_N3_p",
+              "puntoBId": "pt_central_SN3_p",
+              "distancia": 19.105,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_11",
+              "puntoAId": "pt_central_N2_p",
+              "puntoBId": "pt_central_N2",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_12",
+              "puntoAId": "pt_central_SN3_p",
+              "puntoBId": "pt_central_N2_p",
+              "distancia": 7.448,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_13",
+              "puntoAId": "pt_central_CXN_p",
+              "puntoBId": "pt_central_CXN",
+              "distancia": 9.119,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_14",
+              "puntoAId": "pt_central_N2_p",
+              "puntoBId": "pt_central_CXN_p",
+              "distancia": 5.936,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_15",
+              "puntoAId": "pt_central_N1_p",
+              "puntoBId": "pt_central_N1",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_16",
+              "puntoAId": "pt_central_CXN_p",
+              "puntoBId": "pt_central_N1_p",
+              "distancia": 6.563,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_17",
+              "puntoAId": "pt_central_S6_p",
+              "puntoBId": "pt_central_S6",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_18",
+              "puntoAId": "pt_central_SS3_p",
+              "puntoBId": "pt_central_SS3",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_19",
+              "puntoAId": "pt_central_S6_p",
+              "puntoBId": "pt_central_SS3_p",
+              "distancia": 8.24,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_20",
+              "puntoAId": "pt_central_S7_p",
+              "puntoBId": "pt_central_S7",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_21",
+              "puntoAId": "pt_central_SS3_p",
+              "puntoBId": "pt_central_S7_p",
+              "distancia": 26.781,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_22",
+              "puntoAId": "pt_central_SS2_p",
+              "puntoBId": "pt_central_SS2",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_23",
+              "puntoAId": "pt_central_S7_p",
+              "puntoBId": "pt_central_SS2_p",
+              "distancia": 10.092,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_24",
+              "puntoAId": "pt_central_S8_p",
+              "puntoBId": "pt_central_S8",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_25",
+              "puntoAId": "pt_central_SS2_p",
+              "puntoBId": "pt_central_S8_p",
+              "distancia": 4.448,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_26",
+              "puntoAId": "pt_central_SS1_p",
+              "puntoBId": "pt_central_SS1",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_27",
+              "puntoAId": "pt_central_S8_p",
+              "puntoBId": "pt_central_SS1_p",
+              "distancia": 29.405,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_28",
+              "puntoAId": "pt_central_S9_p",
+              "puntoBId": "pt_central_S9",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_29",
+              "puntoAId": "pt_central_SS1_p",
+              "puntoBId": "pt_central_S9_p",
+              "distancia": 24.613,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_30",
+              "puntoAId": "pt_central_S10_p",
+              "puntoBId": "pt_central_S10",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_31",
+              "puntoAId": "pt_central_S9_p",
+              "puntoBId": "pt_central_S10_p",
+              "distancia": 26.097,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_32",
+              "puntoAId": "pt_central_CXN",
+              "puntoBId": "pt_central_S10_p",
+              "distancia": 8.723,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_33",
+              "puntoAId": "pt_central_S6_p",
+              "puntoBId": "pt_central_CVS",
+              "distancia": 15.949,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_34",
+              "puntoAId": "pt_central_CVS",
+              "puntoBId": "pt_central_CVA",
+              "distancia": 3.0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_35",
+              "puntoAId": "pt_central_CVA",
+              "puntoBId": "pt_central_CVN",
+              "distancia": 10.529,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_36",
+              "puntoAId": "pt_central_CVN",
+              "puntoBId": "pt_central_N5",
+              "distancia": 24.0,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "cx_central_37",
+              "puntoAId": "pt_central_N5",
+              "puntoBId": "pt_central_SN1_p",
+              "distancia": 19.257,
+              "createdAt": "2026-11-22T15:00:00.000Z"
+            }
+          ],
+          "createdAt": "2026-11-22T15:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-09-19T20:25:03.933957Z"
+    },
+    {
+      "id": "ct_2e327e2c5709",
+      "nombre": "Estación UNI",
+      "geolocalizacion_outdoor": {
+        "lat": -12.023762322550954,
+        "lng": -77.049559566381,
+        "accuracy_m": 2.8375752134422134
+      },
+      "zonas": [
+        {
+          "id": "zn_grmw0xnh5q_rev",
+          "nombre": "Estación UNI · grabado 3/11/2026 (revisado)",
+          "basadoEn": "zn_grmw0xnh5q",
+          "revision": {
+            "fecha": "2026-11-22T15:27:35.087Z",
+            "modelo": "espina recta + rama a cada puerta; entrada sobre el eje",
+            "rama_m": 1.2,
+            "escala": 0.55,
+            "herramienta": "datos/mapas-interiores/preparar_mapa.py"
+          },
+          "origen": {
+            "lat": -12.023733333333332,
+            "lng": -77.04937,
+            "accuracy_m": 4.900000095367432
+          },
+          "puntos": [
+            {
+              "id": "pt_grmw0xnh5q_1",
+              "nombre": "Entrada de la estación",
+              "tipo": "origen",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T16:59:27.518Z"
+            },
+            {
+              "id": "pt_grmw0xnh5q_2",
+              "nombre": "Inicio",
+              "tipo": "referencia",
+              "x": 3.901,
+              "y": -3.786,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:00:42.715Z",
+              "interno": true
+            },
+            {
+              "id": "pt_grmw0xnh5q_4_p",
+              "nombre": "Pasillo 1",
+              "tipo": "referencia",
+              "x": 11.879,
+              "y": -11.529,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:01:52.223Z",
+              "interno": true,
+              "frenteA": "pt_grmw0xnh5q_4"
+            },
+            {
+              "id": "pt_grmw0xnh5q_8_p",
+              "nombre": "Pasillo 2",
+              "tipo": "referencia",
+              "x": 16.986,
+              "y": -16.484,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:02:46.345Z",
+              "interno": true,
+              "frenteA": "pt_grmw0xnh5q_8"
+            },
+            {
+              "id": "pt_grmw0xnh5q_15_p",
+              "nombre": "Pasillo 3",
+              "tipo": "referencia",
+              "x": 19.496,
+              "y": -18.92,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:04:06.277Z",
+              "interno": true,
+              "frenteA": "pt_grmw0xnh5q_15"
+            },
+            {
+              "id": "pt_grmw0xnh5q_23_p",
+              "nombre": "Pasillo 4",
+              "tipo": "referencia",
+              "x": 24.287,
+              "y": -23.57,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:05:34.916Z",
+              "interno": true,
+              "frenteA": "pt_grmw0xnh5q_23"
+            },
+            {
+              "id": "pt_grmw0xnh5q_27_p",
+              "nombre": "Pasillo 5",
+              "tipo": "referencia",
+              "x": 27.251,
+              "y": -26.446,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:06:14.549Z",
+              "interno": true,
+              "frenteA": "pt_grmw0xnh5q_27"
+            },
+            {
+              "id": "pt_grmw0xnh5q_30_p",
+              "nombre": "Pasillo 6",
+              "tipo": "referencia",
+              "x": 30.54,
+              "y": -29.638,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:06:41.416Z",
+              "interno": true,
+              "frenteA": "pt_grmw0xnh5q_30"
+            },
+            {
+              "id": "pt_grmw0xnh5q_33_p",
+              "nombre": "Pasillo 7",
+              "tipo": "referencia",
+              "x": 31.358,
+              "y": -30.431,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:07:10.765Z",
+              "interno": true,
+              "frenteA": "pt_grmw0xnh5q_33"
+            },
+            {
+              "id": "pt_grmw0xnh5q_39_p",
+              "nombre": "Pasillo 8",
+              "tipo": "referencia",
+              "x": 32.749,
+              "y": -31.782,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:08:13.121Z",
+              "interno": true,
+              "frenteA": "pt_grmw0xnh5q_39"
+            },
+            {
+              "id": "pt_grmw0xnh5q_44_p",
+              "nombre": "Pasillo 9",
+              "tipo": "referencia",
+              "x": 40.18,
+              "y": -38.993,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:09:03.551Z",
+              "interno": true,
+              "frenteA": "pt_grmw0xnh5q_44"
+            },
+            {
+              "id": "pt_grmw0xnh5q_46_p",
+              "nombre": "Pasillo 10",
+              "tipo": "referencia",
+              "x": 44.642,
+              "y": -43.324,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:09:33.891Z",
+              "interno": true,
+              "frenteA": "pt_grmw0xnh5q_46"
+            },
+            {
+              "id": "pt_grmw0xnh5q_49_p",
+              "nombre": "Pasillo 11",
+              "tipo": "referencia",
+              "x": 48.734,
+              "y": -47.294,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:10:07.298Z",
+              "interno": true,
+              "frenteA": "pt_grmw0xnh5q_49"
+            },
+            {
+              "id": "pt_grmw0xnh5q_51_p",
+              "nombre": "Pasillo 12",
+              "tipo": "referencia",
+              "x": 54.96,
+              "y": -53.337,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:11:17.302Z",
+              "interno": true,
+              "frenteA": "pt_grmw0xnh5q_51"
+            },
+            {
+              "id": "pt_grmw0xnh5q_57_p",
+              "nombre": "Pasillo 13",
+              "tipo": "referencia",
+              "x": 58.755,
+              "y": -57.02,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:13:15.687Z",
+              "interno": true,
+              "frenteA": "pt_grmw0xnh5q_57"
+            },
+            {
+              "id": "pt_grmw0xnh5q_4",
+              "nombre": "Embarque Norte 3 (5, 8), puerta 1",
+              "tipo": "destino",
+              "x": 12.715,
+              "y": -10.668,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:01:52.223Z"
+            },
+            {
+              "id": "pt_grmw0xnh5q_8",
+              "nombre": "Embarque Norte 3 (5, 8), puerta 2",
+              "tipo": "destino",
+              "x": 17.822,
+              "y": -15.623,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:02:46.345Z"
+            },
+            {
+              "id": "pt_grmw0xnh5q_15",
+              "nombre": "Embarque Sur 1 (Línea A)",
+              "tipo": "destino",
+              "x": 18.66,
+              "y": -19.781,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:04:06.277Z"
+            },
+            {
+              "id": "pt_grmw0xnh5q_23",
+              "nombre": "Embarque Norte 2 (Línea B), puerta 1",
+              "tipo": "destino",
+              "x": 25.123,
+              "y": -22.709,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:05:34.916Z"
+            },
+            {
+              "id": "pt_grmw0xnh5q_27",
+              "nombre": "Embarque Norte 2 (Línea B), puerta 2",
+              "tipo": "destino",
+              "x": 28.087,
+              "y": -25.585,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:06:14.549Z"
+            },
+            {
+              "id": "pt_grmw0xnh5q_30",
+              "nombre": "Embarque Norte 2 (Línea B), puerta 3",
+              "tipo": "destino",
+              "x": 31.376,
+              "y": -28.777,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:06:41.416Z"
+            },
+            {
+              "id": "pt_grmw0xnh5q_33",
+              "nombre": "Embarque Sur 2 (Línea B), puerta 1",
+              "tipo": "destino",
+              "x": 30.522,
+              "y": -31.292,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:07:10.765Z"
+            },
+            {
+              "id": "pt_grmw0xnh5q_39",
+              "nombre": "Embarque Sur 2 (Línea B), puerta 2",
+              "tipo": "destino",
+              "x": 31.912,
+              "y": -32.642,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:08:13.121Z"
+            },
+            {
+              "id": "pt_grmw0xnh5q_44",
+              "nombre": "Embarque Norte 1 (Línea A), puerta 1",
+              "tipo": "destino",
+              "x": 41.016,
+              "y": -38.132,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:09:03.551Z"
+            },
+            {
+              "id": "pt_grmw0xnh5q_46",
+              "nombre": "Embarque Norte 1 (Línea A), puerta 2",
+              "tipo": "destino",
+              "x": 45.478,
+              "y": -42.463,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:09:33.891Z"
+            },
+            {
+              "id": "pt_grmw0xnh5q_49",
+              "nombre": "Embarque Norte 1 (Línea A), puerta 3",
+              "tipo": "destino",
+              "x": 49.571,
+              "y": -46.434,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:10:07.298Z"
+            },
+            {
+              "id": "pt_grmw0xnh5q_51",
+              "nombre": "Embarque Sur 3 (5, 8, 9), puerta 1",
+              "tipo": "destino",
+              "x": 54.123,
+              "y": -54.197,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:11:17.302Z"
+            },
+            {
+              "id": "pt_grmw0xnh5q_57",
+              "nombre": "Embarque Sur 3 (5, 8, 9), puerta 2",
+              "tipo": "destino",
+              "x": 57.92,
+              "y": -57.882,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-11-03T17:13:15.687Z"
+            }
+          ],
+          "conexiones": [
+            {
+              "id": "cx_grmw0xnh5q_rev_1",
+              "puntoAId": "pt_grmw0xnh5q_1",
+              "puntoBId": "pt_grmw0xnh5q_2",
+              "distancia": 5.436,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_2",
+              "puntoAId": "pt_grmw0xnh5q_2",
+              "puntoBId": "pt_grmw0xnh5q_4_p",
+              "distancia": 11.118,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_3",
+              "puntoAId": "pt_grmw0xnh5q_4_p",
+              "puntoBId": "pt_grmw0xnh5q_8_p",
+              "distancia": 7.116,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_4",
+              "puntoAId": "pt_grmw0xnh5q_8_p",
+              "puntoBId": "pt_grmw0xnh5q_15_p",
+              "distancia": 3.498,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_5",
+              "puntoAId": "pt_grmw0xnh5q_15_p",
+              "puntoBId": "pt_grmw0xnh5q_23_p",
+              "distancia": 6.677,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_6",
+              "puntoAId": "pt_grmw0xnh5q_23_p",
+              "puntoBId": "pt_grmw0xnh5q_27_p",
+              "distancia": 4.13,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_7",
+              "puntoAId": "pt_grmw0xnh5q_27_p",
+              "puntoBId": "pt_grmw0xnh5q_30_p",
+              "distancia": 4.583,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_8",
+              "puntoAId": "pt_grmw0xnh5q_30_p",
+              "puntoBId": "pt_grmw0xnh5q_33_p",
+              "distancia": 1.139,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_9",
+              "puntoAId": "pt_grmw0xnh5q_33_p",
+              "puntoBId": "pt_grmw0xnh5q_39_p",
+              "distancia": 1.939,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_10",
+              "puntoAId": "pt_grmw0xnh5q_39_p",
+              "puntoBId": "pt_grmw0xnh5q_44_p",
+              "distancia": 10.355,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_11",
+              "puntoAId": "pt_grmw0xnh5q_44_p",
+              "puntoBId": "pt_grmw0xnh5q_46_p",
+              "distancia": 6.218,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_12",
+              "puntoAId": "pt_grmw0xnh5q_46_p",
+              "puntoBId": "pt_grmw0xnh5q_49_p",
+              "distancia": 5.701,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_13",
+              "puntoAId": "pt_grmw0xnh5q_49_p",
+              "puntoBId": "pt_grmw0xnh5q_51_p",
+              "distancia": 8.676,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_14",
+              "puntoAId": "pt_grmw0xnh5q_51_p",
+              "puntoBId": "pt_grmw0xnh5q_57_p",
+              "distancia": 5.288,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 3.0
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_15",
+              "puntoAId": "pt_grmw0xnh5q_4_p",
+              "puntoBId": "pt_grmw0xnh5q_4",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 1.5
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_16",
+              "puntoAId": "pt_grmw0xnh5q_8_p",
+              "puntoBId": "pt_grmw0xnh5q_8",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 1.5
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_17",
+              "puntoAId": "pt_grmw0xnh5q_15_p",
+              "puntoBId": "pt_grmw0xnh5q_15",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 1.5
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_18",
+              "puntoAId": "pt_grmw0xnh5q_23_p",
+              "puntoBId": "pt_grmw0xnh5q_23",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 1.5
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_19",
+              "puntoAId": "pt_grmw0xnh5q_27_p",
+              "puntoBId": "pt_grmw0xnh5q_27",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 1.5
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_20",
+              "puntoAId": "pt_grmw0xnh5q_30_p",
+              "puntoBId": "pt_grmw0xnh5q_30",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 1.5
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_21",
+              "puntoAId": "pt_grmw0xnh5q_33_p",
+              "puntoBId": "pt_grmw0xnh5q_33",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 1.5
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_22",
+              "puntoAId": "pt_grmw0xnh5q_39_p",
+              "puntoBId": "pt_grmw0xnh5q_39",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 1.5
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_23",
+              "puntoAId": "pt_grmw0xnh5q_44_p",
+              "puntoBId": "pt_grmw0xnh5q_44",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 1.5
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_24",
+              "puntoAId": "pt_grmw0xnh5q_46_p",
+              "puntoBId": "pt_grmw0xnh5q_46",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 1.5
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_25",
+              "puntoAId": "pt_grmw0xnh5q_49_p",
+              "puntoBId": "pt_grmw0xnh5q_49",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 1.5
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_26",
+              "puntoAId": "pt_grmw0xnh5q_51_p",
+              "puntoBId": "pt_grmw0xnh5q_51",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 1.5
+            },
+            {
+              "id": "cx_grmw0xnh5q_rev_27",
+              "puntoAId": "pt_grmw0xnh5q_57_p",
+              "puntoBId": "pt_grmw0xnh5q_57",
+              "distancia": 1.2,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 1.5
+            }
+          ],
+          "createdAt": "2026-11-03T16:59:27.518Z"
+        },
+        {
+          "id": "zn_be9ad4334aac",
+          "nombre": "inicio de la estación",
+          "origen": {
+            "lat": -12.023733333333332,
+            "lng": -77.04937,
+            "accuracy_m": 4.900000095367432
+          },
+          "puntos": [
+            {
+              "id": "pt_2cd999b7a8bd",
+              "nombre": "Entrada de la estación",
+              "tipo": "origen",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:54:05.662420Z"
+            },
+            {
+              "id": "pt_6f301ea0a1cb",
+              "nombre": "Embarque norte 3 (línea 5 y 8)",
+              "tipo": "destino",
+              "x": 9.674643412078861,
+              "y": 5.202021758523396,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:54:55.819405Z"
+            },
+            {
+              "id": "pt_4231dc5af819",
+              "nombre": "Embarque sur 1 (Línea A)",
+              "tipo": "destino",
+              "x": 15.528114957747366,
+              "y": -8.761184099641383,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:55:41.022845Z"
+            },
+            {
+              "id": "pt_92f1d1372220",
+              "nombre": "Embarque Norte 2 (Línea B)",
+              "tipo": "destino",
+              "x": 23.378466370850962,
+              "y": -24.79020061927033,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:56:20.657985Z"
+            },
+            {
+              "id": "pt_9afae4612f3c",
+              "nombre": "Embarque Sur 2(Línea B)",
+              "tipo": "destino",
+              "x": 23.838409377604982,
+              "y": -38.15097921621389,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:57:04.413361Z"
+            },
+            {
+              "id": "pt_64ba9932fc92",
+              "nombre": "Embarque Norte 1 (Línea A)",
+              "tipo": "destino",
+              "x": 37.614689362289354,
+              "y": -42.66868473161572,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:57:43.452187Z"
+            },
+            {
+              "id": "pt_d6ecdd16c3d7",
+              "nombre": "Embarque sur 3 (5 8 9)",
+              "tipo": "destino",
+              "x": 35.881923618837774,
+              "y": -46.74815317750168,
+              "z": 0.0,
+              "nivel": 0,
+              "createdAt": "2026-09-30T22:58:24.031336Z"
+            }
+          ],
+          "conexiones": [
+            {
+              "id": "cx_inf_01",
+              "puntoAId": "pt_2cd999b7a8bd",
+              "puntoBId": "pt_6f301ea0a1cb",
+              "distancia": 10.985,
+              "createdAt": "2026-09-30T22:54:55.819405Z"
+            },
+            {
+              "id": "cx_inf_02",
+              "puntoAId": "pt_6f301ea0a1cb",
+              "puntoBId": "pt_4231dc5af819",
+              "distancia": 15.14,
+              "createdAt": "2026-09-30T22:55:41.022845Z"
+            },
+            {
+              "id": "cx_inf_03",
+              "puntoAId": "pt_4231dc5af819",
+              "puntoBId": "pt_92f1d1372220",
+              "distancia": 17.848,
+              "createdAt": "2026-09-30T22:56:20.657985Z"
+            },
+            {
+              "id": "cx_inf_04",
+              "puntoAId": "pt_92f1d1372220",
+              "puntoBId": "pt_9afae4612f3c",
+              "distancia": 13.369,
+              "createdAt": "2026-09-30T22:57:04.413361Z"
+            },
+            {
+              "id": "cx_inf_05",
+              "puntoAId": "pt_9afae4612f3c",
+              "puntoBId": "pt_64ba9932fc92",
+              "distancia": 14.498,
+              "createdAt": "2026-09-30T22:57:43.452187Z"
+            },
+            {
+              "id": "cx_inf_06",
+              "puntoAId": "pt_64ba9932fc92",
+              "puntoBId": "pt_d6ecdd16c3d7",
+              "distancia": 4.432,
+              "createdAt": "2026-09-30T22:58:24.031336Z"
+            }
+          ],
+          "createdAt": "2026-09-30T22:53:36.541798Z"
+        }
+      ],
+      "createdAt": "2026-09-30T22:53:05.736492Z"
+    }
+  ]
+}

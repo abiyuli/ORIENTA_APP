@@ -1,3 +1,5 @@
+import { decodificarUtf8 } from './utf8';
+
 // BleManager se importa de forma lazy dentro de BLETestServiceReal para que
 // el módulo nativo react-native-ble-plx no se cargue en Expo Go.
 // ── Nordic UART Service (NUS) — usar estos mismos UUIDs en el script del Pi ──
@@ -29,8 +31,9 @@ class BLETestServiceMock {
     return device;
   }
 
-  async connect(_device, onMessage) {
+  async connect(_device, onMessage, { onDesconexion } = {}) {
     this._onMessage = onMessage;
+    this._onDesconexion = onDesconexion;
     await delay(900);
 
     // Pi saluda al conectar
@@ -65,6 +68,10 @@ class BLETestServiceMock {
     return this._rssi;
   }
 
+  estaConectado() {
+    return !!this._onMessage;
+  }
+
   async disconnect() {
     clearInterval(this._hbInterval);
     clearInterval(this._rssiInterval);
@@ -76,6 +83,29 @@ class BLETestServiceMock {
   }
 }
 
+// ── Permisos de Bluetooth en tiempo de ejecución ──────────────────────────────
+// Android 12+ (API 31): BLUETOOTH_SCAN y BLUETOOTH_CONNECT. Antes: ubicación.
+// Sin esto el escaneo falla en silencio o con "BleError: Device is not authorized".
+export const pedirPermisosBLE = async () => {
+  const { Platform, PermissionsAndroid } = require('react-native');
+  if (Platform.OS !== 'android') return true;
+  const P = PermissionsAndroid.PERMISSIONS;
+  const lista = Platform.Version >= 31
+    ? [P.BLUETOOTH_SCAN, P.BLUETOOTH_CONNECT, P.ACCESS_FINE_LOCATION]
+    : [P.ACCESS_FINE_LOCATION];
+  const r = await PermissionsAndroid.requestMultiple(lista);
+  const faltan = lista.filter((p) => r[p] !== PermissionsAndroid.RESULTS.GRANTED);
+  if (faltan.length) {
+    throw new Error(`Faltan permisos de Bluetooth: ${faltan.map((p) => p.split('.').pop()).join(', ')}. Actívalos en Ajustes → Apps → ORIENTA Calibración → Permisos (Dispositivos cercanos).`);
+  }
+  return true;
+};
+
+const esPi = (device) =>
+  !!device &&
+  ([device.name, device.localName].some((n) => n?.toUpperCase().includes('ORIENTA')) ||
+    (device.serviceUUIDs ?? []).some((u) => u.toUpperCase() === NUS_SERVICE_UUID));
+
 // ── REAL — react-native-ble-plx con protocolo NUS ────────────────────────────
 class BLETestServiceReal {
   constructor() {
@@ -86,7 +116,12 @@ class BLETestServiceReal {
     this._subscription = null;
   }
 
-  scan(onDeviceFound) {
+  async scan(onDeviceFound) {
+    await pedirPermisosBLE();
+    const estado = await this._manager.state();
+    if (estado !== 'PoweredOn') {
+      throw new Error(`El Bluetooth del celular está ${estado === 'PoweredOff' ? 'apagado' : `en estado ${estado}`}. Enciéndelo y vuelve a intentar.`);
+    }
     return new Promise((resolve, reject) => {
       const timeout = setTimeout(() => {
         this._manager.stopDeviceScan();
@@ -95,7 +130,7 @@ class BLETestServiceReal {
 
       this._manager.startDeviceScan(null, { allowDuplicates: false }, (error, device) => {
         if (error) { clearTimeout(timeout); reject(error); return; }
-        if (device?.name?.includes('ORIENTA')) {
+        if (esPi(device)) {
           clearTimeout(timeout);
           this._manager.stopDeviceScan();
           onDeviceFound(device);
@@ -105,9 +140,24 @@ class BLETestServiceReal {
     });
   }
 
-  async connect(device, onMessage) {
-    this._device = await device.connect();
+  /**
+   * @param onMessage      ({text, direction}) por cada mensaje del Pi
+   * @param onDesconexion  () => void si se corta la conexión SIN haber llamado
+   *                       a disconnect() (Pi apagado, fuera de alcance…)
+   */
+  async connect(device, onMessage, { onDesconexion } = {}) {
+    // MTU 247: sin esto Android usa 23 bytes y corta cada mensaje del Pi a 20
+    // caracteres (p. ej. "HB:12:ts=1793025078413" o un JSON).
+    this._device = await device.connect({ requestMTU: 247 });
     await this._device.discoverAllServicesAndCharacteristics();
+    this._desconexionSub?.remove();
+    this._desconexionSub = this._device.onDisconnected(() => {
+      const pedida = this._desconectando;
+      this._subscription?.remove();
+      this._subscription = null;
+      this._device = null;
+      if (!pedida) onDesconexion?.();
+    });
 
     // Suscribirse a notificaciones TX del Pi
     this._subscription = this._device.monitorCharacteristicForService(
@@ -115,10 +165,14 @@ class BLETestServiceReal {
       NUS_TX_UUID,
       (error, characteristic) => {
         if (error || !characteristic?.value) return;
-        const text = atob(characteristic.value);
+        // UTF-8: los letreros traen tildes y ñ ("Estación", "Peña").
+        const text = decodificarUtf8(atob(characteristic.value));
         onMessage({ text, direction: 'rx' });
       }
     );
+    // El Pi saluda ("ORIENTA_READY") recién con el primer mensaje del celular.
+    await this._device.writeCharacteristicWithResponseForService(NUS_SERVICE_UUID, NUS_RX_UUID, btoa('HOLA'));
+    onMessage({ text: 'HOLA', direction: 'tx' });
     return true;
   }
 
@@ -140,9 +194,20 @@ class BLETestServiceReal {
   }
 
   async disconnect() {
-    this._subscription?.remove();
-    await this._device?.cancelConnection();
+    this._desconectando = true;
+    try {
+      this._subscription?.remove();
+      this._subscription = null;
+      await this._device?.cancelConnection();
+    } catch { /* ya estaba desconectado */ }
+    this._desconexionSub?.remove();
+    this._desconexionSub = null;
     this._device = null;
+    this._desconectando = false;
+  }
+
+  estaConectado() {
+    return !!this._device;
   }
 }
 

@@ -12,6 +12,12 @@ pluginManagement {
     }
 }
 
+// Descarga sola el JDK 21 que piden las pruebas del nucleo (jvmToolchain(21))
+// si la PC no lo tiene instalado.
+plugins {
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+}
+
 dependencyResolutionManagement {
     repositories {
         google()

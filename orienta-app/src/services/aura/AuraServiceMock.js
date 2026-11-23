@@ -49,6 +49,16 @@ export class AuraServiceMock {
   async seleccionarZona() { return true; }
   async iniciarEn() { this._estado.modo = 'INTERIOR'; this._publicar(); return true; }
   async confirmarPosicion() { return true; }
+  async confirmarPosicionPorLetrero() { return true; }
+
+  // Registro de sensores: solo existe en el módulo nativo.
+  get tieneRegistroSensores() { return false; }
+  async iniciarRegistroSensores() { return null; }
+  async detenerRegistroSensores() { return null; }
+  async marcarPuerta() {}
+  async registrarVozSensores() {}
+  async registrarMetaSensores() {}
+  async leerRegistroSensores() { return null; }
   async confirmarIngreso() { this._estado.modo = 'INTERIOR'; this._publicar(); return true; }
 
   async solicitarRuta(solicitud) {

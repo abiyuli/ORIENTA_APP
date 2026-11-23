@@ -15,7 +15,7 @@ const RouteCard = ({ route, onSelect, onToggleFavorite, isFavorite = false, isDa
         onPress={() => onSelect(route)}
         accessible={true}
         accessibilityLabel={`${route.spokenName ? `${route.spokenName}. ${route.direction}` : `Línea ${route.line}: ${route.name}`}${isFavorite ? '. Guardada en favoritos' : ''}`}
-        accessibilityHint={`${route.stops.join(', ')}. Toca para seleccionar`}
+        accessibilityHint={route.stops.join(', ')}
         accessibilityRole="button"
       >
         <View
