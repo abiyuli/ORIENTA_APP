@@ -38,6 +38,7 @@ const LECTURAS_EN_BUS = 3;
 // (paradas, semáforos). Al bajar y caminar, la visión vuelve sola.
 const BUS_SIGUE_MS = 45000;
 import MarcasDePrueba from '../components/navigation/MarcasDePrueba';
+import CamaraSimuladaPanel from '../components/navigation/CamaraSimuladaPanel';
 
 // ── Patrones hápticos ────────────────────────────────────────────────────────
 const hapticCrescendo = () => HapticsService.crescendo();
@@ -525,6 +526,16 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
                   }
                 : null,
             }}
+          />
+        )}
+
+        {/* ── CÁMARA SIMULADA (solo Calibración): probar la guía sin el Raspberry ── */}
+        {FEATURES.camaraSimulada && vision.habilitado && (
+          <CamaraSimuladaPanel
+            bottom={overlayHeight + SPACING.lg + 146}
+            puntos={puntosZonaGuia}
+            posicion={guiaInterior?.inercial ?? null}
+            objetivo={planInterior?.anden ?? null}
           />
         )}
 
