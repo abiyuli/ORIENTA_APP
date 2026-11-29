@@ -42,6 +42,11 @@ export const FEATURES = {
   // Pantalla "Prueba Bluetooth (Raspberry)": conecta el celular con el Pi
   // (rpi/orienta_pi.py) y prueba mensajes, eco y señal. Solo en calibración.
   pruebaBLE: CALIBRACION,
+  // Cámara simulada: durante el viaje, botones «🎥 Simular cámara» y «👁 Simular» para
+  // probar la geolocalización interior y exterior y todo lo que depende de la cámara
+  // (corrección por letrero, confirmación del andén, obstáculos) SIN el Raspberry.
+  // Los mensajes tienen el formato del Pi (CamaraSimulada.js). Solo en calibración.
+  camaraSimulada: CALIBRACION,
   // GPS simulado (recorre la Línea A cada 5 s).
   //   null  = automático: simulado solo en Expo Go / web; REAL en la app compilada.
   //   true  = forzar simulado (probar rutas sin moverse)
