@@ -293,6 +293,18 @@ export const useAura = ({ autoIniciar = true, hablar = true, mapa = mapaPorDefec
       if (frase) AudioFeedbackService.leerAhora(frase);
     },
     confirmarPosicion: (puntoId) => AuraService.confirmarPosicion(puntoId),
+    /**
+     * Recalcula la ruta DESDE DONDE ESTÁ la persona (posición por pasos) y sigue guiando,
+     * sin calibrar ni anunciar «ruta iniciada» (lo anuncia quien llama, p. ej. el aviso
+     * periódico). Devuelve la respuesta de AURA ({ ok, ruta, ... }).
+     */
+    recalcularDesdeAqui: async ({ centroId, zonaId, destinoId }) => {
+      silenciarProximaRuta();
+      const r = await AuraService.solicitarRuta({ centroId, zonaId, origenId: null, destinoId, navegar: true });
+      if (r?.ok && r.ruta) rutaVigente = r.ruta;
+      RegistroCampo.anotar('aura_recalculo_periodico', { ok: !!r?.ok, motivo: r?.motivo ?? null, distanciaM: r?.ruta?.distanciaTotalM ?? null });
+      return r;
+    },
     /** Igual que confirmarPosicion, pero sin anunciar la ruta recalculada (letrero en el camino). */
     corregirPosicion: (puntoId) => {
       silenciarProximaRuta();

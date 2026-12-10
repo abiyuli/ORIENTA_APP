@@ -93,7 +93,7 @@ const StationPicker = ({ onSelect, selectedId }) => {
             >
               <View style={styles.itemRow} accessible={false} importantForAccessibility="no-hide-descendants">
                 <View style={[styles.badge, isSelected && styles.badgeSelected, !isSelected && { backgroundColor: borderColor }]}>
-                  <Text style={[styles.badgeText, { color: isSelected ? '#fff' : subColor }]}>
+                  <Text style={[styles.badgeText, { color: isSelected ? '#fff' : isDark ? COLORS.textDark : COLORS.text }]}>
                     {index + 1}
                   </Text>
                 </View>

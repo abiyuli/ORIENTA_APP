@@ -1,5 +1,5 @@
 """
-orienta_vision_ble.py (v2.2) — visión de ORIENTA controlada por la app.
+orienta_vision_ble.py (v2.3) — visión de ORIENTA controlada por la app.
 
 Uso:
   sudo -E ~/orienta/venv/bin/python orienta_vision_ble.py              -> cámara web
@@ -9,9 +9,12 @@ Uso:
 Teclas:  L o Enter = anunciar letrero  |  Q o ESC = salir  |  Enter en la terminal = anunciar
          1/2/3/4 = probar modo reposo/camino/estacion/anden SIN celular (solo con ventana)
 Necesita en la misma carpeta: best.pt, ocr_senaletica.py, lexico_estaciones.txt, aura_mapas.json,
-                              mapa_puntos.py (con mismo_embarque), puente_ble.py (v2.1),
+                              mapa_puntos.py (con cargar_alias), puente_ble.py (v2.2, con tam),
                               rutas_circulos.py, lectura_rapida.py
 
+v2.3 (23/11/2026): grabación automática del equipo de visión (GrabadorVideo: archivos de
+  5 min en ~/orienta/grabaciones, en un hilo aparte, borra lo más antiguo si falta espacio)
+  + lo de v2.2 que faltaba en esa versión: ALIAS, "tam" del letrero y dirección en LEER.
 v2.2 (7/11/2026, equipo de visión + revisión):
   - ROI = corredor TRAPEZOIDAL (perspectiva del piso), umbral de invasión 0,12.
     La fracción cubierta se calcula con una imagen integral (mismo resultado, O(1) por caja).
@@ -31,6 +34,7 @@ v2.0 — LA APP MANDA (ver puente_ble.py y CONTRATO_BLE.md):
 import multiprocessing as mp
 import os
 import queue
+import shutil
 import sys
 import threading
 import time
@@ -107,8 +111,8 @@ CENTRO = None                   # id o nombre del centro (p. ej. "ct_2e327e2c570
 UMBRAL_PUNTO = 80               # similitud mínima para puntos que no son embarques
 SOLO_CONFIABLE = True           # solo lecturas CONFIABLE identifican un punto (más seguro)
 PUNTO_VIGENTE_S = 5.0           # s que se sigue enviando el punto después de la última lectura
-AGREGAR_PUNTOS_AL_LEXICO = True # agrega al léxico los nombres del mapa ("Puerta", "Entrada #"...)
 ALIAS = "aura_alias_ocr.json"   # textos reales de los letreros (opcional; si no existe, no pasa nada)
+AGREGAR_PUNTOS_AL_LEXICO = True # agrega al léxico los nombres del mapa ("Puerta", "Entrada #"...)
 
 # --- 4. Bluetooth (puente_ble.py) ---
 USAR_BLE = True
@@ -131,8 +135,15 @@ CONF_PODOTACTIL = 0.50
 # --- Pantalla / terminal ---
 MOSTRAR_VENTANA = bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
 INTERVALO_ESTADISTICAS = 10     # s entre líneas [STATS] en la terminal (0 = no mostrar)
-GUARDAR_VIDEO = False           # grabar cuesta CPU del núcleo de la cámara (baja sus FPS)
-VIDEO_SALIDA = "demo_orienta.mp4"
+
+# --- Grabación automática (cada vez que arranca el programa) ---
+GRABAR_SIEMPRE = True           # graba un video desde que arranca hasta que se cierra
+CARPETA_GRABACIONES = "grabaciones"   # carpeta dentro de ~/orienta
+GRABAR_ANOTADO = True           # True = con cajas, ROI y franjas; False = imagen limpia de la cámara
+FPS_GRABACION = 15              # cuadros por segundo del video (15 alcanza y cuesta la mitad que 30)
+ESCALA_GRABACION = 0.75         # 1280x720 -> 960x540 (menos CPU y menos espacio)
+MINUTOS_POR_ARCHIVO = 5         # archivos cortos: si se corta la luz, solo se pierde el último
+MIN_LIBRE_GB = 2.0              # si queda menos espacio, se borran las grabaciones más antiguas
 NOMBRE_VENTANA = "ORIENTA - Vision en vivo"
 # =======================================================================
 
@@ -562,6 +573,127 @@ def abrir_fuente(fuente):
     return cap, periodo
 
 
+class GrabadorVideo:
+    """
+    Graba el video en un HILO aparte (la cámara nunca espera al disco):
+      - archivos de MINUTOS_POR_ARCHIVO minutos: orienta_AAAAMMDD_HHMMSS.mp4
+      - FPS_GRABACION cuadros por segundo y ESCALA_GRABACION del tamaño original
+      - si el disco tiene menos de MIN_LIBRE_GB libres, borra las grabaciones más antiguas
+      - si el programa corre con sudo, los archivos quedan a nombre del usuario (no de root)
+    """
+
+    def __init__(self, carpeta, ancho, alto):
+        base = os.path.dirname(os.path.abspath(__file__))
+        self.carpeta = carpeta if os.path.isabs(carpeta) else os.path.join(base, carpeta)
+        os.makedirs(self.carpeta, exist_ok=True)
+        self._a_usuario(self.carpeta)
+        self.tam = (int(ancho * ESCALA_GRABACION) // 2 * 2, int(alto * ESCALA_GRABACION) // 2 * 2)
+        self.q = queue.Queue(maxsize=10)
+        self.t_sig = 0.0                 # hora en que toca el próximo cuadro del video
+        self.descartados = 0
+        self.archivos = []
+        self.writer, self.ruta, self.t_fin = None, None, 0.0
+        self.hilo = threading.Thread(target=self._bucle, daemon=True)
+        self.hilo.start()
+
+    @staticmethod
+    def _a_usuario(ruta):
+        """Con sudo los archivos serían de root: se devuelven al usuario que lanzó el programa."""
+        uid, gid = os.environ.get("SUDO_UID"), os.environ.get("SUDO_GID")
+        if uid and gid:
+            try:
+                os.chown(ruta, int(uid), int(gid))
+            except OSError:
+                pass
+
+    def agregar(self, img, ahora):
+        """
+        Llamar en cada frame. Guarda exactamente FPS_GRABACION cuadros por segundo de reloj:
+        si la cámara va más rápido se saltan cuadros; si va más lento, el cuadro se repite.
+        Así el video dura lo mismo que la grabación real. Nunca bloquea.
+        """
+        periodo = 1.0 / FPS_GRABACION
+        if self.t_sig == 0.0:
+            self.t_sig = ahora
+        if ahora < self.t_sig:
+            return
+        veces = 0
+        while self.t_sig <= ahora and veces < 2 * FPS_GRABACION:   # máx. 2 s de cuadros repetidos
+            self.t_sig += periodo
+            veces += 1
+        if self.t_sig <= ahora:                 # pausa larga (más de 2 s): se retoma desde ahora
+            self.t_sig = ahora + periodo
+        peq = cv2.resize(img, self.tam, interpolation=cv2.INTER_AREA)   # copia nueva
+        # fecha y hora arriba a la izquierda, debajo de la franja de seguridad
+        y = int(0.115 * self.tam[1])
+        cv2.rectangle(peq, (4, y - 15), (178, y + 5), NEGRO, -1)
+        cv2.putText(peq, time.strftime("%Y-%m-%d %H:%M:%S"), (8, y),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, BLANCO, 1, cv2.LINE_AA)
+        try:
+            self.q.put_nowait((peq, veces))
+        except queue.Full:
+            self.descartados += 1          # el disco va lento: se salta un cuadro, la cámara sigue
+
+    def _liberar_espacio(self):
+        """Borra las grabaciones más antiguas hasta tener MIN_LIBRE_GB libres. False si no alcanza."""
+        while shutil.disk_usage(self.carpeta).free / 1e9 < MIN_LIBRE_GB:
+            viejos = sorted(f for f in os.listdir(self.carpeta)
+                            if f.startswith("orienta_") and os.path.join(self.carpeta, f) != self.ruta)
+            if not viejos:
+                return False
+            os.remove(os.path.join(self.carpeta, viejos[0]))
+            print(f"[REC] Poco espacio: se borró la grabación antigua {viejos[0]}")
+        return True
+
+    def _cerrar_archivo(self):
+        if self.writer is not None:
+            self.writer.release()
+            self._a_usuario(self.ruta)
+            print(f"[REC] Guardado: {self.ruta}")
+            self.writer = None
+
+    def _abrir_archivo(self):
+        self._cerrar_archivo()
+        if not self._liberar_espacio():
+            print(f"[REC] Disco casi lleno (< {MIN_LIBRE_GB} GB): se deja de grabar.")
+            return False
+        nombre = time.strftime("orienta_%Y%m%d_%H%M%S")
+        for ext, codec in ((".mp4", "mp4v"), (".avi", "MJPG")):   # MJPG por si falta el codec mp4
+            ruta = os.path.join(self.carpeta, nombre + ext)
+            w = cv2.VideoWriter(ruta, cv2.VideoWriter_fourcc(*codec), FPS_GRABACION, self.tam)
+            if w.isOpened():
+                self.writer, self.ruta = w, ruta
+                self.t_fin = time.time() + MINUTOS_POR_ARCHIVO * 60
+                self.archivos.append(ruta)
+                print(f"[REC] Grabando en {ruta}")
+                return True
+        print("[REC] No se pudo crear el archivo de video: se deja de grabar.")
+        return False
+
+    def _bucle(self):
+        grabando = True
+        while True:
+            item = self.q.get()
+            if item is None:
+                break
+            img, veces = item
+            if not grabando:
+                continue
+            if self.writer is None or time.time() >= self.t_fin:
+                grabando = self._abrir_archivo()
+                if not grabando:
+                    continue
+            for _ in range(veces):
+                self.writer.write(img)
+        self._cerrar_archivo()
+
+    def cerrar(self):
+        self.q.put(None)
+        self.hilo.join(timeout=5)
+        if self.descartados:
+            print(f"[REC] Se saltaron {self.descartados} cuadros porque el disco iba lento.")
+
+
 def main():
     cap, periodo = abrir_fuente(FUENTE)
     ok, frame = cap.read()
@@ -632,10 +764,12 @@ def main():
     escala = max(0.6, width / 1280 * 0.9)
     alto_franja = int(50 * escala / 0.9)
 
-    out = None
-    if GUARDAR_VIDEO:
-        out = cv2.VideoWriter(VIDEO_SALIDA, cv2.VideoWriter_fourcc(*"mp4v"),
-                              1.0 / periodo if periodo else 30, (width, height))
+    grabador = None
+    if GRABAR_SIEMPRE:
+        try:
+            grabador = GrabadorVideo(CARPETA_GRABACIONES, width, height)
+        except Exception as e:
+            print(f"[REC] No se pudo iniciar la grabación ({e}); el programa sigue sin grabar.")
 
     pedir_anuncio = threading.Event()
     threading.Thread(target=escuchar_terminal, args=(pedir_anuncio,), daemon=True).start()
@@ -869,7 +1003,9 @@ def main():
                 print(f"[STATS] cámara {fps_cam:.1f} FPS | detección {det_s:.1f}/s{extra}")
 
             # 7) dibujar las últimas cajas sobre el frame ACTUAL y mostrar
-            if MOSTRAR_VENTANA or out is not None:
+            if grabador is not None and not GRABAR_ANOTADO:
+                grabador.agregar(frame, ahora)          # imagen limpia, antes de dibujar encima
+            if MOSTRAR_VENTANA or (grabador is not None and GRABAR_ANOTADO):
                 vista = frame
                 if det is not None:
                     for x1, y1, x2, y2, nombre, conf, tipo, invade in det["cajas"]:
@@ -912,9 +1048,13 @@ def main():
                            f"PUNTO DEL MAPA: {punto.nombre}", escala * 0.85,
                            "BLE" if ble and ble.activo() else "sin BLE")
 
-                if out is not None:
-                    out.write(vista)
+                if grabador is not None and GRABAR_ANOTADO:
+                    grabador.agregar(vista, ahora)
                 if MOSTRAR_VENTANA:
+                    if grabador is not None:            # indicador en pantalla (no sale en el video)
+                        cv2.circle(vista, (width - 30, alto_franja + 25), 9, (0, 0, 255), -1)
+                        cv2.putText(vista, "REC", (width - 80, alto_franja + 32),
+                                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
                     cv2.imshow(NOMBRE_VENTANA, vista)
                     tecla = cv2.waitKey(1) & 0xFF
                     if tecla in (ord("q"), ord("Q"), 27):
@@ -943,9 +1083,8 @@ def main():
             if p.is_alive():
                 p.terminate()
         cap.release()
-        if out is not None:
-            out.release()
-            print(f"[INFO] Video guardado como '{VIDEO_SALIDA}'")
+        if grabador is not None:
+            grabador.cerrar()
         if MOSTRAR_VENTANA:
             cv2.destroyAllWindows()
         shm.close()

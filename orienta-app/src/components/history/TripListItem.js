@@ -26,7 +26,7 @@ const TripListItem = ({ trip, isDark = false }) => {
   const lineColor = trip.color ?? ROUTE_COLORS[trip.line] ?? COLORS.primary;
   const textColor = isDark ? COLORS.textDark : COLORS.text;
   const cardBg    = isDark ? '#2A2A3E' : '#FFFFFF';
-  const subColor  = isDark ? '#8888AA' : COLORS.textSecondary;
+  const subColor  = isDark ? COLORS.textSecondaryDark : COLORS.textSecondary;
 
   const handleToggle = async () => {
     await HapticsService.light();
@@ -69,7 +69,7 @@ const TripListItem = ({ trip, isDark = false }) => {
             {trip.originStation} → {trip.destinationStation}
           </Text>
           {trip.simulado ? (
-            <Text style={[styles.metaText, { color: COLORS.warning, fontWeight: '700' }]}>SIMULADO</Text>
+            <Text style={[styles.metaText, { color: isDark ? '#FFC58A' : COLORS.warning, fontWeight: '700' }]}>SIMULADO</Text>
           ) : null}
           <View style={styles.metaRow}>
             <Text style={[styles.metaText, { color: subColor }]}>{dateLabel}</Text>

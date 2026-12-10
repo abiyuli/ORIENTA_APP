@@ -49,12 +49,12 @@
         "BLUETOOTH_ADMIN",
         "BLUETOOTH_CONNECT",
         "BLUETOOTH_SCAN",
-        "BLUETOOTH_ADVERTISE",
         "VIBRATE",
         "ACTIVITY_RECOGNITION",
         "POST_NOTIFICATIONS"
       ],
       "blockedPermissions": [
+        "android.permission.BLUETOOTH_ADVERTISE",
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE"
@@ -80,8 +80,8 @@
         "react-native-ble-plx",
         {
           "isBackgroundEnabled": true,
-          "modes": ["peripheral", "central"],
-          "bluetoothAlwaysPermission": "ORIENTA necesita acceso al Bluetooth para conectar con tu dispositivo de audio y reproducir las indicaciones de navegación."
+          "modes": ["central"],
+          "bluetoothAlwaysPermission": "ORIENTA usa el Bluetooth solo para conectarse con la cámara ORIENTA, el dispositivo opcional que se lleva en el pecho."
         }
       ],
       [

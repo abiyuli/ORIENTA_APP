@@ -2,6 +2,16 @@
 // grabó con la app de mapeo) y elige a qué andén guiar según el sentido.
 
 import { normalizar, distanciaMetros, estacionPorId } from '../routing/RoutePlanner';
+import mapaBase from '../../data/aura/aura_mapas.json';
+
+// lat/lng de las entradas, leídos del mapa que viene con la app: el núcleo (Kotlin) no
+// los devuelve en opciones() porque no son parte de su modelo de punto.
+const GEO_PUNTOS = new Map(
+  (mapaBase?.centros ?? []).flatMap((c) => (c.zonas ?? []).flatMap((z) => (z.puntos ?? [])))
+    .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng))
+    .map((p) => [p.id, { lat: p.lat, lng: p.lng }]),
+);
+const geoDe = (p) => (Number.isFinite(p?.lat) && Number.isFinite(p?.lng) ? { lat: p.lat, lng: p.lng } : GEO_PUNTOS.get(p?.id) ?? null);
 
 const RADIO_M = 300;
 const VACIAS = new Set(['estacion', 'terminal', 'metropolitano', 'ejemplo', 'de', 'del', 'la', 'el', 'y']);
@@ -63,9 +73,40 @@ const esEmbarque = (p) =>
  * ("Embarque norte" = donde se toman los buses que van hacia el norte.)
  * @param sentido 'Norte a Sur' | 'Sur a Norte'
  * @param ruta    objeto route de la navegación (para saber la línea)
- * @returns {{centroId, zonaId, origenId, destinoId, anden}|null}
+ * @param posicion GPS de la persona ({latitude, longitude, accuracy}) para elegir la entrada
+ * @returns {{centroId, zonaId, origenId, destinoId, anden, entrada, entradaPor}|null}
  */
-export const planAnden = (opciones, station, sentido, ruta = null) => {
+/**
+ * Entrada por la que empieza la guía. Si la zona tiene varias (UNI: norte y sur), se
+ * elige la más cercana a la posición GPS de la persona, siempre que el GPS sea usable
+ * y una entrada esté claramente más cerca (≥ DIF_ENTRADAS_M). Sin eso: la de tipo
+ * 'origen' (la de siempre). Cada entrada puede traer lat/lng (ver aura_mapas.json).
+ * @returns {{ entrada, por:'gps'|'unica'|'defecto' }}
+ */
+export const GPS_ENTRADA_MAX_M = 35;
+export const DIF_ENTRADAS_M = 15;
+export const elegirEntrada = (puntos = [], posicion = null) => {
+  const entradas = puntos.filter((p) => p.tipo === 'origen' || p.tipo === 'entrada');
+  const porDefecto =
+    puntos.find((p) => p.tipo === 'origen') ??
+    puntos.find((p) => p.tipo === 'entrada') ??
+    puntos.find((p) => /entrada|ingreso/.test(normalizar(p.nombre)));
+  if (entradas.length < 2) return { entrada: porDefecto, por: 'unica' };
+  const lat = posicion?.latitude ?? posicion?.lat;
+  const lng = posicion?.longitude ?? posicion?.lng;
+  const precision = posicion?.accuracy ?? 0;
+  const conGeo = entradas.map((p) => ({ p, g: geoDe(p) })).filter((x) => x.g);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || precision > GPS_ENTRADA_MAX_M || conGeo.length < 2) {
+    return { entrada: porDefecto, por: 'defecto' };
+  }
+  const orden = conGeo
+    .map(({ p, g }) => ({ p, d: distanciaMetros(lat, lng, g.lat, g.lng) }))
+    .sort((a, b) => a.d - b.d);
+  if (orden[1].d - orden[0].d < DIF_ENTRADAS_M) return { entrada: porDefecto, por: 'defecto' };
+  return { entrada: orden[0].p, por: 'gps' };
+};
+
+export const planAnden = (opciones, station, sentido, ruta = null, posicion = null) => {
   const centro = buscarCentro(opciones, station);
   if (!centro) return null;
   const buscado = sentido === 'Sur a Norte' ? 'norte' : 'sur';
@@ -79,16 +120,13 @@ export const planAnden = (opciones, station, sentido, ruta = null) => {
   const criterios = [(p) => vaAl(p) && sirve(p), sirve, vaAl, () => true];
   const zonas = (centro.zonas ?? []).map((zona) => {
     const puntos = zona.puntos ?? [];
-    const entrada =
-      puntos.find((p) => p.tipo === 'origen') ??
-      puntos.find((p) => p.tipo === 'entrada') ??
-      puntos.find((p) => /entrada|ingreso/.test(normalizar(p.nombre)));
-    return { zona, entrada, andenes: puntos.filter(esEmbarque) };
+    const { entrada, por } = elegirEntrada(puntos, posicion);
+    return { zona, entrada, por, andenes: puntos.filter(esEmbarque) };
   }).filter((z) => z.entrada && z.andenes.length);
   for (const criterio of criterios) {
-    for (const { zona, entrada, andenes } of zonas) {
+    for (const { zona, entrada, por, andenes } of zonas) {
       const anden = andenes.find(criterio);
-      if (anden) return { centroId: centro.id, zonaId: zona.id, origenId: entrada.id, destinoId: anden.id, anden };
+      if (anden) return { centroId: centro.id, zonaId: zona.id, origenId: entrada.id, destinoId: anden.id, anden, entrada: entrada.nombre, entradaPor: por };
     }
   }
   return null;

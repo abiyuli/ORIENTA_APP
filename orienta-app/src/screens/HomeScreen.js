@@ -189,7 +189,7 @@ const HomeScreen = ({ navigation }) => {
             }. ${fraseLineas(activeStation.id)}`}
             accessibilityHint="Elige tu destino y qué líneas tomar"
           >
-            <Text style={styles.stationName} accessible={false} importantForAccessibility="no">{activeStation.name}</Text>
+            <Text style={[styles.stationName, isDark && { color: COLORS.primaryOnDark }]} accessible={false} importantForAccessibility="no">{activeStation.name}</Text>
             {activeStation.distance ? (
               <Text style={[styles.stationDistance, { color: isDark ? COLORS.textSecondaryDark : COLORS.textSecondary }]} accessible={false} importantForAccessibility="no">
                 A {formatDistance(activeStation.distance)} de tu ubicación
@@ -351,10 +351,18 @@ const HomeScreen = ({ navigation }) => {
             onPress={handleChangeStation}
             variant="secondary"
           />
+          {FEATURES.historial && (
+            <AccessibleButton
+              label="Ver historial de viajes"
+              hint="Muestra tus últimos 20 viajes realizados"
+              onPress={() => navigation.navigate('History')}
+              variant="secondary"
+            />
+          )}
           <AccessibleButton
-            label="Ver historial de viajes"
-            hint="Muestra tus últimos 20 viajes realizados"
-            onPress={() => navigation.navigate('History')}
+            label="Privacidad y términos"
+            hint="Lee la política de privacidad y los términos de servicio de ORIENTA"
+            onPress={() => navigation.navigate('Legal', { soloLectura: true })}
             variant="secondary"
           />
           {FEATURES.registroCampo && (

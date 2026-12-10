@@ -69,3 +69,7 @@ _claude_transferencia/
 entrega-2026-*/
 # Registros de prueba de campo (tienen ubicaciones reales): se comparten aparte
 orienta_20*.txt
+
+# Fotos de campo con personas (mediciones y cuadros del video de la UNI): se comparten aparte
+datos/medidas-2026-*/
+datos/letreros-uni/*.jpg

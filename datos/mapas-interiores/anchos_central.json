@@ -1,0 +1,30 @@
+{
+  "_instrucciones": [
+    "Anchos de la Estación Central medidos con wincha por Yuliana el 10/12/2026 (fotos en datos/medidas-2026-12-10/).",
+    "Aplicar: python datos\\mapas-interiores\\poner_anchos.py datos\\mapas-interiores\\aura_mapas_limpio.json datos\\mapas-interiores\\anchos_central.json",
+    "PROVISIONAL: por_defecto (4,38 m) cubre lo que AÚN NO se midió: las dos curvas, el pasillo que une norte y sur y los tramos de Norte 5. Cuando se midan, ponerlos en 'conexiones' o 'por_nombre' y volver a aplicar."
+  ],
+  "_medidas": {
+    "pasillo del andén norte (zona 'Embarques Norte 1 al 3')": "4,38 m (medido)",
+    "entrada y salida (molinetes)": "5,80 m (medido)",
+    "distancia entre columnas a lo largo del andén sur (Embarque Sur 7)": "5,20 m y 5,80 m (medido; no es ancho, sirve para la escala)",
+    "andén sur (en el Embarque Sur 6)": "4,50 m (medido)",
+    "distancia entre columnas a lo largo de los andenes": "patrón 5,80 m, 5,20 m, luego las 2 puertas (entrada y salida) del embarque, y se repite (medido; sirve para la escala)",
+    "losetas del piso": "60 cm",
+    "andén norte, columnas (*) y puertas (_)": "*__*__***__***__*  (4 embarques con 2 puertas cada uno)"
+  },
+  "zona": "zn_central_rev",
+  "por_defecto": 4.38,
+  "conexiones": {
+    "pt_central_SN1_p|pt_central_SN1": 5.8,
+    "pt_central_SN2_p|pt_central_SN2": 5.8,
+    "pt_central_SN3_p|pt_central_SN3": 5.8,
+    "pt_central_SS1_p|pt_central_SS1": 5.8,
+    "pt_central_SS2_p|pt_central_SS2": 5.8,
+    "pt_central_SS3_p|pt_central_SS3": 5.8
+  },
+  "por_nombre": {
+    "Pasillo norte": 4.38,
+    "Pasillo sur": 4.5
+  }
+}

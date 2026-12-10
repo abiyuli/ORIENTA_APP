@@ -6,7 +6,6 @@ import {
   TextInput,
   TouchableOpacity,
   FlatList,
-  useColorScheme,
   AccessibilityInfo,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -43,10 +42,10 @@ const PHASE_LABEL = {
 
 const PHASE_COLOR = {
   idle:          COLORS.textSecondary,
-  scanning:      '#FFA500',
-  connecting:    '#FFA500',
+  scanning:      '#7A3C00',
+  connecting:    '#7A3C00',
   connected:     COLORS.success ?? '#22AA66',
-  disconnecting: '#FFA500',
+  disconnecting: '#7A3C00',
 };
 
 // ── Componente de mensaje ─────────────────────────────────────────────────────
@@ -71,8 +70,9 @@ const MsgRow = ({ item }) => {
 
 // ── Pantalla principal ────────────────────────────────────────────────────────
 const BLETestScreen = ({ navigation }) => {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
+  // Pantalla del equipo: siempre en modo claro (sus estilos no tienen variante oscura y en
+  // oscuro el texto gris quedaba a 1,8:1).
+  const isDark = false;
 
   const [phase,    setPhase]    = useState('idle');
   const [device,   setDevice]   = useState(null);
@@ -239,7 +239,7 @@ const BLETestScreen = ({ navigation }) => {
           accessibilityLabel={`Pantalla de prueba Bluetooth. Modo ${__DEV__ ? 'simulado' : 'real'}.`}
         >
           <Text style={[styles.title, { color: textColor }]} accessible={false} importantForAccessibility="no">Test BLE</Text>
-          <Text style={[styles.modeBadge, { color: __DEV__ ? '#FFA500' : COLORS.primary }]} accessible={false} importantForAccessibility="no">
+          <Text style={[styles.modeBadge, { color: __DEV__ ? '#7A3C00' : COLORS.primary }]} accessible={false} importantForAccessibility="no">
             {__DEV__ ? 'MOCK' : 'REAL'}
           </Text>
         </View>
@@ -435,11 +435,11 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     letterSpacing: 1,
     borderWidth: 1.5,
-    borderColor: '#FFA500',
+    borderColor: '#7A3C00',
     borderRadius: 6,
     paddingHorizontal: 6,
     paddingVertical: 2,
-    color: '#FFA500',
+    color: '#7A3C00',
   },
   headerRight: { width: 48 },
 

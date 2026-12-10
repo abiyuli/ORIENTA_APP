@@ -91,9 +91,10 @@ const RouteStepIndicator = ({ stops = [], currentIndex = 0, routeColor = COLORS.
               style={[
                 styles.label,
                 { color: isDark ? COLORS.textSecondaryDark : COLORS.text },
-                isCurrent && { color: routeColor, fontWeight: 'bold' },
+                // En oscuro el color de la línea (azul/rojo oscuro) no se lee: 2:1.
+                isCurrent && { color: isDark ? COLORS.primaryOnDark : routeColor, fontWeight: 'bold' },
                 isPast && { color: isDark ? COLORS.textSecondaryDark : COLORS.textSecondary },
-                isDestination && !isCurrent && { color: '#CC0000' },
+                isDestination && !isCurrent && { color: isDark ? '#FF9A9A' : COLORS.error },
               ]}
               numberOfLines={2}
             >

@@ -24,6 +24,7 @@ import { COLORS, SPACING, TYPOGRAPHY, BORDER_RADIUS, SHADOW } from '../utils/con
 import { formatDistance } from '../utils/formatters';
 import ROUTE_SHAPES from '../data/shapes.json';
 import { useAura } from '../hooks/useAura';
+import { useAvisoPeriodico } from '../hooks/useAvisoPeriodico';
 import { planAnden } from '../services/aura/auraEstaciones';
 import LocationService, { GPS_SIMULADO } from '../services/location/LocationService';
 import AuraService from '../services/aura/AuraService';
@@ -38,6 +39,8 @@ const LECTURAS_EN_BUS = 3;
 // (paradas, semáforos). Al bajar y caminar, la visión vuelve sola.
 const BUS_SIGUE_MS = 45000;
 import MarcasDePrueba from '../components/navigation/MarcasDePrueba';
+import CamaraSimuladaPanel from '../components/navigation/CamaraSimuladaPanel';
+import FlechaGuia from '../components/navigation/FlechaGuia';
 
 // ── Patrones hápticos ────────────────────────────────────────────────────────
 const hapticCrescendo = () => HapticsService.crescendo();
@@ -45,18 +48,26 @@ const hapticLongPulse = () => HapticsService.longPulse();
 const hapticTriple = () => HapticsService.triple();
 
 // ── Indicador de estado (BT / GPS / Offline) ────────────────────────────────
-const StatusIndicator = ({ label, active, color }) => (
+// Colores con contraste ≥ 7:1 sobre el fondo de la pantalla (#F4F6FA / #0A0A14).
+const COLOR_INDICADOR = {
+  gps: { claro: '#005A2B', oscuro: '#7FE0A0' },
+  cam: { claro: '#00566B', oscuro: '#7FD4FF' },
+};
+const StatusIndicator = ({ label, active, colores, isDark }) => {
+  const color = active ? (isDark ? colores.oscuro : colores.claro) : isDark ? COLORS.textSecondaryDark : COLORS.textSecondary;
+  return (
   <View
     style={styles.indicator}
     accessible={false}
     importantForAccessibility="no-hide-descendants"
   >
-    <View style={[styles.indicatorDot, { backgroundColor: active ? color : COLORS.textSecondary }]} />
-    <Text style={[styles.indicatorText, { color: active ? color : COLORS.textSecondary }]}>
+    <View style={[styles.indicatorDot, { backgroundColor: color }]} />
+    <Text style={[styles.indicatorText, { color }]}>
       {label}
     </Text>
   </View>
-);
+  );
+};
 
 // ── Pantalla principal ───────────────────────────────────────────────────────
 const NavigationScreen = ({ navigation, route: navRoute }) => {
@@ -75,13 +86,16 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
 
   // ── Guía interior AURA hasta el andén (solo si la estación tiene mapa) ────
   const aura = useAura();
-  const planInterior = planAnden(aura.opciones, station, selectedRoute?.sentido, selectedRoute);
+  // La entrada (UNI: norte o sur) se elige con el GPS: la persona puede entrar por cualquier extremo.
+  const planInterior = planAnden(aura.opciones, station, selectedRoute?.sentido, selectedRoute, location);
   const guiaInterior = aura.estado?.interior;
   const guiandoInterior = !!guiaInterior?.navegando;
   const puntoCercano = guiaInterior?.puntoCercano ?? null;
   // Puntos de la zona de la guía (fusión con letreros y nombres para la persona).
   const puntosZonaGuia = aura.opciones?.centros?.find((c) => c.id === planInterior?.centroId)
     ?.zonas?.find((z) => z.id === planInterior?.zonaId)?.puntos ?? null;
+  // Cada 15 m: dónde estás + ruta recalculada desde ahí (FEATURES.avisoPeriodicoM).
+  useAvisoPeriodico(aura, puntosZonaGuia);
   // "Pasillo 3" no le dice nada a la persona: "el pasillo central, frente a Embarque Sur 1".
   const lugarCercano = puntoCercano ? nombreParaPersona(puntoCercano, puntosZonaGuia) : '';
 
@@ -216,7 +230,7 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
       transbordo: selectedRoute?.transbordo ?? null,
       paradas: stopsWithCoords.map((s) => [s.name, s.coords?.latitude ?? null, s.coords?.longitude ?? null]),
       guiaInterior: planInterior
-        ? { centroId: planInterior.centroId, origenId: planInterior.origenId, destinoId: planInterior.destinoId, anden: planInterior.anden?.nombre }
+        ? { centroId: planInterior.centroId, origenId: planInterior.origenId, destinoId: planInterior.destinoId, anden: planInterior.anden?.nombre, entrada: planInterior.entrada, entradaPor: planInterior.entradaPor }
         : null,
     });
     return () => {
@@ -359,8 +373,8 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
           accessibilityLabel={`${vision.habilitado ? `Cámara ${vision.conectada ? 'conectada' : 'no conectada'}. ` : ''}GPS ${location ? 'activo' : 'inactivo'}.`}
           accessibilityHint="Sistema de navegación"
         >
-          {vision.habilitado && <StatusIndicator label="CÁM" active={vision.conectada} color="#00AAFF" />}
-          <StatusIndicator label="GPS" active={!!location} color={COLORS.success} />
+          {vision.habilitado && <StatusIndicator label="CÁM" active={vision.conectada} colores={COLOR_INDICADOR.cam} isDark={isDark} />}
+          <StatusIndicator label="GPS" active={!!location} colores={COLOR_INDICADOR.gps} isDark={isDark} />
           {vision.perdida && (
             <Text
               style={styles.btWarning}
@@ -525,6 +539,21 @@ const NavigationScreen = ({ navigation, route: navRoute }) => {
                   }
                 : null,
             }}
+          />
+        )}
+
+        {/* ── FLECHA DE GUÍA (solo Calibración): hacia dónde girar en la guía interior ── */}
+        {FEATURES.flechaGuia && guiandoInterior && (
+          <FlechaGuia bottom={overlayHeight + SPACING.lg + 196} interior={guiaInterior} />
+        )}
+
+        {/* ── CÁMARA SIMULADA (solo Calibración): probar la guía sin el Raspberry ── */}
+        {FEATURES.camaraSimulada && vision.habilitado && (
+          <CamaraSimuladaPanel
+            bottom={overlayHeight + SPACING.lg + 146}
+            puntos={puntosZonaGuia}
+            posicion={guiaInterior?.inercial ?? null}
+            objetivo={planInterior?.anden ?? null}
           />
         )}
 

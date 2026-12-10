@@ -1,0 +1,21 @@
+{
+  "_instrucciones": [
+    "Anchos de la Estación UNI medidos con wincha por Yuliana el 10/12/2026 (fotos en datos/medidas-2026-12-10/).",
+    "Aplicar: python datos\\mapas-interiores\\poner_anchos.py datos\\mapas-interiores\\aura_mapas_limpio.json datos\\mapas-interiores\\anchos_uni.json",
+    "Las ramas pasillo -> puerta conservan su ancho de 1,5 m (no se tocan)."
+  ],
+  "_medidas": {
+    "andén (entre las puertas de embarque y la reja)": "4,25 m",
+    "tramos sin techo (2): entre Embarque Sur 1 y Embarque Norte 2, y entre Embarque Sur 2 y Embarque Norte 1": "3,69 m (medido en uno; Yuliana confirma que son 2 tramos iguales)"
+  },
+  "zona": "zn_grmw0xnh5q_rev",
+  "conexiones": {
+    "pt_grmw0xnh5q_39_p|pt_grmw0xnh5q_44_p": 3.69,
+    "pt_grmw0xnh5q_1|pt_grmw0xnh5q_2": 4.25,
+    "pt_grmw0xnh5q_2|pt_grmw0xnh5q_4_p": 4.25,
+    "pt_grmw0xnh5q_15_p|pt_grmw0xnh5q_23_p": 3.69
+  },
+  "por_nombre": {
+    "Pasillo": 4.25
+  }
+}

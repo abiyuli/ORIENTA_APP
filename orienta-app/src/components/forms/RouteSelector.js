@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   starActive: {
-    color: '#F5A623',
+    color: '#7A4F00', // 7,1:1 sobre blanco (antes #F5A623, 2:1)
   },
 });
 

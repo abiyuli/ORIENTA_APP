@@ -137,7 +137,7 @@ const MiniMapaInterior = ({ puntos = [], ruta = null, rastro = [], actual = null
 
 const styles = StyleSheet.create({
   caja: { backgroundColor: '#F2F4F7', borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: '#CCC' },
-  vacio: { margin: 16, fontSize: 18, color: '#666' },
+  vacio: { margin: 16, fontSize: 18, color: '#444' },
   punto: { width: 14, height: 14, borderRadius: 7, borderWidth: 2, borderColor: '#FFF' },
   puntoResaltado: { width: 18, height: 18, borderRadius: 9, marginLeft: -2, marginTop: -2, borderColor: '#FFB000', borderWidth: 3 },
   etiqueta: { position: 'absolute', left: 16, top: -2, fontSize: 11, color: '#333', width: 90 },

@@ -492,7 +492,113 @@ class CorreccionRumboTest {
         assertTrue(detecciones.getValue(Variante.CAMPO) >= detecciones.getValue(Variante.TODAS) - 0.1 * n)
     }
 
+    /**
+     * T9: el mapa REAL de la Estación Central (zona `zn_central_rev` de
+     * `aura_mapas_limpio.json`, armada por `preparar_central.py` con el recorrido de
+     * Gustavo del 21/11/2026): dos andenes con pasillo recto y una rama a cada puerta,
+     * unidos al fondo por un pasillo y al otro extremo por una curva en U.
+     * Recorrido: «Salida Sur 1» → «Embarque Norte 3», cruzando por la curva del extremo
+     * (Norte 1 - Sur 10). S4: sale por el andén sur en sentido contrario.
+     *
+     * El mapa no trae anchos medidos: para la variante CAMPO se usa una copia con
+     * anchos SUPUESTOS (andén 4 m, cruces y ramas 3 m). Aceptación de T9
+     * (02_TAREAS.md): llegadas ≥ 80 % en S3 y desvío detectado en ≥ 95 % de los S4.
+     * Se imprime; aquí solo se exige no empeorar.
+     */
+    @Test
+    fun `recorrido con el mapa real de la Central`() {
+        val rec = CENTRAL_REAL ?: run { println("Central real: no está la zona zn_central_rev en $ARCHIVO_CENTRAL_REAL, se salta"); return }
+        val n = (System.getenv("AURA_RECORRIDOS") ?: "20").toInt()
+        val t = tabla(rec, n, listOf(Escenario.S1, Escenario.S2, Escenario.S3))
+        for (e in listOf(Escenario.S1, Escenario.S2, Escenario.S3)) {
+            val antes = t.getValue(e to Variante.ACTUAL)
+            val linea = t.getValue(e to Variante.TODAS)
+            val campo = t.getValue(e to Variante.CAMPO)
+            assertTrue(linea[5] >= antes[5] - 10.0, "$e llegadas: ${antes[5]} → ${linea[5]} %")
+            assertTrue(campo[5] >= linea[5] - 10.0, "$e llegadas con campo: ${linea[5]} → ${campo[5]} %")
+        }
+        // S4 en dos casos: (a) sale de «Salida Sur 1» por el andén sur en sentido contrario (hacia
+        // Sur 8) yendo al Embarque Norte 3; (b) sale de «Inicio junto al Embarque Norte 4» en
+        // sentido contrario (hacia la curva) yendo al Embarque Norte 2.
+        for ((caso, r) in listOf("S4 andén sur, sentido contrario" to rec, "S4 sale en sentido contrario" to CENTRAL_REAL_CONTRARIO!!)) {
+            val detecciones = mutableMapOf<Variante, Int>()
+            for (v in listOf(Variante.ACTUAL, Variante.TODAS, Variante.CAMPO)) {
+                val metros = (0 until n).map { recorrer(it.toLong(), r, Escenario.S4, v).metrosHastaDesvio }
+                val detectados = metros.filterNotNull().sorted()
+                val mediana = detectados.getOrNull(detectados.size / 2) ?: Double.NaN
+                println("%-8s %-40s %-30s detectada %3d / %d | mediana %.1f m tras la bifurcación".format("central*", caso, v.texto, detectados.size, n, mediana))
+                System.getenv("AURA_SALIDA")?.let { File(it).appendText("central_real;$caso;${v.name};${detectados.size};$n;${"%.2f".format(mediana)}\n") }
+                detecciones[v] = detectados.size
+            }
+            assertTrue(detecciones.getValue(Variante.CAMPO) >= detecciones.getValue(Variante.TODAS) - 0.1 * n, caso)
+        }
+    }
+
     companion object {
+        /** Mapa con la Estación Central real (T9). Se cambia con AURA_MAPA_CENTRAL. */
+        val ARCHIVO_CENTRAL_REAL: String =
+            System.getenv("AURA_MAPA_CENTRAL") ?: "../../../datos/mapas-interiores/aura_mapas_limpio.json"
+
+        /** Mapa de la Central real con anchos supuestos (archivo temporal), centro, zona y puntos. */
+        private val CENTRAL_REAL_MAPA: Triple<String, Pair<String, String>, Map<String, Punto>>? by lazy {
+            val archivo = File(ARCHIVO_CENTRAL_REAL)
+            if (!archivo.exists()) return@lazy null
+            val mapa = Mapa.desdeJson(archivo.readText())
+            val (centro, zona) = mapa.centros.firstNotNullOfOrNull { c ->
+                c.zonas.firstOrNull { it.id == "zn_central_rev" }?.let { c to it }
+            } ?: return@lazy null
+            val porId = zona.puntos.associateBy { it.id }
+            // Anchos SUPUESTOS solo para la simulación: andenes 4 m, cruces y ramas 3 m.
+            fun anchoSupuesto(a: Punto, b: Punto) = if (abs(b.x - a.x) > abs(b.y - a.y)) 3.0 else 4.0
+            val conAnchos = zona.copy(conexiones = zona.conexiones.map { c ->
+                c.copy(ancho = anchoSupuesto(porId.getValue(c.puntoAId), porId.getValue(c.puntoBId)))
+            })
+            val f = File.createTempFile("aura_central_real", ".json")
+            f.writeText(mapa.copy(centros = mapa.centros.map { c ->
+                if (c.id == centro.id) c.copy(zonas = c.zonas.map { z -> if (z.id == zona.id) conAnchos else z }) else c
+            }).aJson())
+            f.deleteOnExit()
+            Triple(f.path, centro.id to zona.id, porId)
+        }
+
+        /**
+         * Salida Sur 1 → Embarque Norte 3, cruzando por la curva del extremo (Norte 1 - Sur 10).
+         * S4: al salir, camina por el andén sur en sentido contrario (hacia Sur 8 y la curva de
+         * Norte 5) en vez de ir hacia Sur 9 y Sur 10. Desde el 10/12/2026 el cruce está en el
+         * extremo (video de Yuliana): «tras cruzar, hacia Norte 1» ya es el camino correcto.
+         */
+        val CENTRAL_REAL: Recorrido? by lazy {
+            val (archivo, ids, porId) = CENTRAL_REAL_MAPA ?: return@lazy null
+            val origen = porId["pt_central_SS1"] ?: return@lazy null       // Salida Sur 1
+            val destino = porId["pt_central_N3"] ?: return@lazy null       // Embarque Norte 3 (Línea A)
+            val salidaP = porId["pt_central_SS1_p"] ?: return@lazy null    // pasillo sur frente a la Salida Sur 1
+            val sur8 = porId["pt_central_S8_p"] ?: return@lazy null        // pasillo sur frente a Sur 8 (sentido contrario)
+            Recorrido(
+                "central*", archivo, ids.first, ids.second, origen.id, destino.id,
+                ancho = { _, largo -> if (largo < 2.0) 1.5 else 3.5 },
+                trazado = { puntos, esc ->
+                    if (esc != Escenario.S4) puntos
+                    else listOf(origen.x to origen.y, salidaP.x to salidaP.y, sur8.x to sur8.y)
+                },
+                trasBifurcacion = { _, y -> y > salidaP.y + 1.0 },
+            )
+        }
+
+        /** «Inicio junto al Embarque Norte 4» → Embarque Norte 2; S4: sale hacia la curva (al revés). */
+        val CENTRAL_REAL_CONTRARIO: Recorrido? by lazy {
+            val (archivo, ids, porId) = CENTRAL_REAL_MAPA ?: return@lazy null
+            val inicio = porId["pt_central_entrada"] ?: return@lazy null
+            val destino = porId["pt_central_N2"] ?: return@lazy null
+            val salidaNorte1 = porId["pt_central_SN1_p"] ?: return@lazy null
+            Recorrido(
+                "central*", archivo, ids.first, ids.second, inicio.id, destino.id,
+                ancho = { _, largo -> if (largo < 2.0) 1.5 else 3.5 },
+                trazado = { puntos, esc ->
+                    if (esc != Escenario.S4) puntos else listOf(inicio.x to inicio.y, salidaNorte1.x to salidaNorte1.y)
+                },
+                trasBifurcacion = { _, y -> y > inicio.y + 1.0 },
+            )
+        }
         /** Para barridos de parámetros desde fuera de la prueba. */
         var configCorrector: CorrectorRumboTramo.Config? = null
         /** Para aislar causas en la simulación: sin gestos con el teléfono, sin esquive. */

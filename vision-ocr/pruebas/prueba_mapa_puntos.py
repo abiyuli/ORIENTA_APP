@@ -29,4 +29,8 @@ d = {"centros": [{"id": "c", "nombre": "C", "zonas": [{"id": "z", "nombre": "z",
     {"id": "a", "nombre": "Puerta", "tipo": "referencia", "x": 0, "y": 0}, {"id": "b", "nombre": "Puerta", "tipo": "referencia", "x": 9, "y": 0}]}]}]}
 f = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False); json.dump(d, f); f.close()
 r = m.buscar_punto("Puerta", m.cargar_puntos(f.name)); ok(r is None, "dos 'Puerta' distintas -> ambiguo, nada")
+# 10/12/2026: entradas y curvas del mapa no son letreros
+nombres = {p.nombre for p in m.cargar_puntos(os.path.join(src, "aura_mapas.json"))}
+ok(not any(n.startswith("Curva") or n.startswith("Entrada") for n in nombres), "curvas y entradas del mapa no son letreros")
+ok({"Embarque Norte 5 (8, 9)", "Salida Norte 3", "Embarque Sur 10 (B, 6, 7, 8)"} <= nombres, "embarques y salidas de la Central siguen")
 print("todo bien")

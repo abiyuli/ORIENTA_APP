@@ -43,7 +43,7 @@ class GuiaCampo(val zona: Zona, val config: Config = Config()) {
          * anchos que [anchoMaximoReferencia] (halls) no dan referencia.
          */
         val rumboDelPasillo: Boolean = true,
-        val anchoMaximoReferencia: Double = 4.0,
+        val anchoMaximoReferencia: Double = 5.0,
     )
 
     data class Lectura(

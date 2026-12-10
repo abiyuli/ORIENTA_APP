@@ -11,6 +11,7 @@ import { FEATURES } from '../config/appConfig';
 
 import HomeScreen        from '../screens/HomeScreen';
 import OnboardingScreen  from '../screens/OnboardingScreen';
+import LegalScreen, { legalAceptado } from '../screens/LegalScreen';
 import SelectRouteScreen from '../screens/SelectRouteScreen';
 import NavigationScreen  from '../screens/NavigationScreen';
 import HistoryScreen     from '../screens/HistoryScreen';
@@ -51,11 +52,12 @@ const Navigator = ({ initialRoute }) => (
     initialRouteName={initialRoute}
     screenOptions={{ headerShown: false, animation: 'slide_from_right' }}
   >
+    <Stack.Screen name="Legal"      component={LegalScreen} />
     <Stack.Screen name="Onboarding" component={OnboardingScreen} />
     <Stack.Screen name="Home"        component={HomeScreen} />
     <Stack.Screen name="SelectRoute" component={SelectRouteScreen} />
     <Stack.Screen name="Navigation"  component={NavigationScreen} />
-    <Stack.Screen name="History"     component={HistoryScreen} />
+    {FEATURES.historial && <Stack.Screen name="History" component={HistoryScreen} />}
     <Stack.Screen name="ElegirFavoritas" component={ElegirFavoritasScreen} />
     {FEATURES.registroCampo && <Stack.Screen name="Registros" component={RegistrosScreen} />}
     {FEATURES.registroCampo && <Stack.Screen name="PruebaInterior" component={PruebaInteriorScreen} />}
@@ -67,8 +69,10 @@ const RootNavigator = () => {
   const [initialRoute, setInitialRoute] = useState(null); // null = cargando
 
   useEffect(() => {
-    StorageService.get(ONBOARDING_KEY).then((done) => {
-      setInitialRoute(done ? 'Home' : 'Onboarding');
+    // Primero la política de privacidad y los términos (al instalar o si cambian),
+    // luego el tutorial (la primera vez) y después Inicio.
+    Promise.all([legalAceptado(), StorageService.get(ONBOARDING_KEY)]).then(([legal, done]) => {
+      setInitialRoute(!legal ? 'Legal' : done ? 'Home' : 'Onboarding');
     });
   }, []);
 

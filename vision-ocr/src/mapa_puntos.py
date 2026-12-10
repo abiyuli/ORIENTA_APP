@@ -20,8 +20,9 @@ Reglas de emparejamiento (en este orden):
   En 2) y 4), si los dos mejores candidatos (de lugares distintos) quedan a menos de
   MARGEN_AMBIGUEDAD puntos, no se elige ninguno.
 
-  Los puntos de tipo "origen" se ignoran (no son letreros), y tampoco los del pasillo que
-  se graban para la guía ("interno": true, "Pasillo 3", "Inicio").
+  Los puntos de tipo "origen" y "entrada" se ignoran (son el inicio de la guía, no letreros),
+  y tampoco los del pasillo que se graban para la guía ("interno": true, "Pasillo 3", "Inicio")
+  ni las curvas del mapa ("Curva, lado sur", "Curva del extremo...").
   Varias PUERTAS del mismo embarque son el mismo embarque: mismo_embarque() lo dice.
 """
 
@@ -34,8 +35,9 @@ from dataclasses import dataclass, field
 import ocr_senaletica as ocs
 
 PATRON_EMBARQUE = re.compile(r"\bEMBARQUES? (NORTE|SUR) (\d{1,2})\b")
-TIPOS_EXCLUIDOS = ("origen",)
-NOMBRES_INTERNOS = re.compile(r"^(PASILLO( \d+)?|INICIO|CONTROL)$")   # puntos de la grabación, no letreros
+TIPOS_EXCLUIDOS = ("origen", "entrada")   # puntos de partida de la guía, no letreros (10/12/2026: entrada sur de la UNI)
+# Puntos de la grabación y de la geometría del mapa, no letreros (las curvas de la Central, 10/12/2026).
+NOMBRES_INTERNOS = re.compile(r"^(PASILLO( \d+)?|INICIO|CONTROL|CURVA\b.*)$")
 UMBRAL_ALIAS = 85.0          # similitud mínima con un alias
 MARGEN_AMBIGUEDAD = 5.0      # puntos de similitud: menos que esto entre los dos mejores = ambiguo
 

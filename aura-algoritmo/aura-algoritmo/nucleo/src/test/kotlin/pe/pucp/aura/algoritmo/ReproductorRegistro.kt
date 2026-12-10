@@ -246,13 +246,19 @@ class ReproductorRegistro(
         /**
          * El mapa del registro: el de `AURA_REGISTRO_MAPA` si está, si no, el de
          * [candidatos] cuya huella SHA-256 coincide con la línea `meta`.
+         *
+         * La huella se compara con el texto tal cual y también con los fines de línea
+         * pasados a LF: en Windows git deja los .json con CRLF (`core.autocrlf`), y el
+         * mismo mapa daba otra huella (las pruebas fallaban solo en Windows).
          */
         fun buscarMapa(entradas: List<Entrada>, candidatos: List<File>): File {
             System.getenv("AURA_REGISTRO_MAPA")?.takeIf { it.isNotBlank() }?.let { return File(it) }
             val huella = entradas.filterIsInstance<Entrada.Meta>().firstOrNull()?.texto("mapa")
             require(!huella.isNullOrBlank()) { "El registro no trae la huella del mapa: usar AURA_REGISTRO_MAPA=<archivo>." }
-            return candidatos.filter { it.isFile }.firstOrNull { FormatoRegistro.huella(it.readText()) == huella }
-                ?: error("Ningún mapa conocido tiene la huella $huella: usar AURA_REGISTRO_MAPA=<archivo>.")
+            return candidatos.filter { it.isFile }.firstOrNull { f ->
+                val texto = f.readText()
+                FormatoRegistro.huella(texto) == huella || FormatoRegistro.huella(texto.replace("\r\n", "\n")) == huella
+            } ?: error("Ningún mapa conocido tiene la huella $huella: usar AURA_REGISTRO_MAPA=<archivo>.")
         }
 
         /** Mapas del repositorio donde buscar por huella (rutas relativas a `nucleo/`). */

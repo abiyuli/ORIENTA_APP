@@ -1,0 +1,149 @@
+# ============================================================================
+# Léxico de señalética ORIENTA — versión unificada (Pi + app), 03/11/2026
+# Une: lexico_estaciones.txt (equipo de visión) + lexico_sugerido_app.txt (app)
+# ----------------------------------------------------------------------------
+# Reglas (las mismas de ocr_senaletica.cargar_lexico):
+#   - Una entrada por línea. '#' al inicio = comentario.
+#   - '!palabra' = palabra a IGNORAR (subtítulos en inglés, etc.).
+#   - Tildes opcionales para emparejar; se usan al mostrar/hablar.
+#   - 'Entrada #' = admite un número detrás: "Embarque Sur #" lee "Embarque Sur 2".
+#   - NO pongas "Embarque Sur 1", "Embarque Sur 2"... como entradas separadas
+#     (se confunden entre sí). Por eso NO se copian esas líneas de
+#     lexico_sugerido_app.txt: "Embarque Norte #" ya las cubre.
+#   - Los nombres de aura_mapas.json se agregan solos al arrancar
+#     (AGREGAR_PUNTOS_AL_LEXICO = True): no hace falta repetirlos aquí.
+# Criterio para NO generar sobre-voz: cada palabra extra del léxico es un
+# letrero más que puede validarse y hablarse. Solo entra lo que aparece en
+# letreros del Metropolitano. Lo demás va comentado y se activa si hace falta.
+# ============================================================================
+
+# --- Estructura de los letreros del Metropolitano ---
+Embarque Sur #
+Embarque Norte #
+Embarques Sur #
+Embarques Norte #
+Hacia
+Estación
+Salida
+Entrada
+Av.
+Jr.
+
+# --- Destinos / vías vistos en las estaciones ---
+Lima
+Barranco
+Chorrillos
+Independencia
+Túpac Amaru
+Eduardo de Habich
+
+# --- Estaciones del MVP (las dos que se prueban) ---
+Estación UNI
+UNI
+Estación Central
+
+# --- Estaciones del Metropolitano: tramo norte (ampliación) ---
+Chimpu Ocllo
+Los Incas
+Universidad
+22 de Agosto
+Andrés Belaunde
+Las Vegas
+Naranjal
+Izaguirre
+Pacífico
+Los Jazmines
+Tomás Valle
+El Milagro
+Honorio Delgado
+
+# --- Estaciones del Metropolitano: tramo centro ---
+Parque del Trabajo
+Caquetá
+Dos de Mayo
+2 de Mayo
+Quilca
+España
+Ramón Castilla
+Tacna
+Jirón de la Unión
+Colmena
+
+# --- Estaciones del Metropolitano: tramo sur ---
+Estadio Nacional
+México
+Canadá
+Javier Prado
+Canaval y Moreyra
+Aramburú
+Domingo Orué
+Angamos
+Ricardo Palma
+Benavides
+28 de Julio
+Plaza de Flores
+Balta
+Bulevar
+Estadio Unión
+Escuela Militar
+Terán
+Rosario de Villa
+Matellini
+
+# --- Otras palabras frecuentes en los letreros ---
+Dirección
+Andén
+Línea #
+Boletería
+Recarga
+Ascensor
+Escalera
+Servicios Higiénicos
+Transbordo
+Metropolitano
+
+# --- Línea 1 del Metro de Lima: DESACTIVADA ---
+# El MVP es solo Metropolitano (UNI y Central). Con umbral 75, nombres
+# parecidos ("San Juan", "San Carlos", "San Martín", "Santa Rosa", "San Borja
+# Sur") se confunden entre sí y con letreros reales -> lecturas falsas y voz de
+# más. Quitar el '#' de estas líneas solo si se prueba en la Línea 1.
+# Villa El Salvador
+# Parque Industrial
+# Pumacahua
+# Villa María
+# María Auxiliadora
+# San Juan
+# Atocongo
+# Jorge Chávez
+# Ayacucho
+# Cabitos
+# San Borja Sur
+# La Cultura
+# Arriola
+# Gamarra
+# Miguel Grau
+# El Ángel
+# Presbítero Maestro
+# Caja de Agua
+# Pirámide del Sol
+# Los Jardines
+# Los Postes
+# San Carlos
+# San Martín
+# Santa Rosa
+# Bayóvar
+
+# --- Palabras a ignorar (subtítulos en inglés de los letreros) ---
+!South
+!North
+!boarding
+!Station
+!Exit
+!Towards
+!Entrance
+!Platform
+!Line
+!Elevator
+!Stairs
+!Toilets
+!Ticket

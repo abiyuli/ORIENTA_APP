@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addTrip } from '../redux/slices/historySlice';
+import { FEATURES } from '../config/appConfig';
 import RegistroCampo from '../services/registro/RegistroCampo';
 
 import {
@@ -107,7 +108,7 @@ export const useArrivalDetection = (stopsWithCoords = []) => {
       setNavStatus(nuevo.estado);
 
       // Guardar viaje al llegar (una sola vez por trayecto)
-      if (nuevo.estado === 'arrived' && !tripSavedRef.current) {
+      if (nuevo.estado === 'arrived' && !tripSavedRef.current && FEATURES.historial) {
         tripSavedRef.current = true;
         const durationMin = Math.max(1, Math.round((Date.now() - tripStartRef.current) / 60000));
         dispatch(

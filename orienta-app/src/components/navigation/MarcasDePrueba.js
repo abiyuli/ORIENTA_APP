@@ -129,8 +129,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     ...SHADOW.lg,
   },
-  parada: { backgroundColor: '#1B7F3B' },
-  falla: { backgroundColor: '#B3261E' },
+  parada: { backgroundColor: '#005A2B' }, // blanco 8,4:1 (antes 5,1:1)
+  falla: { backgroundColor: '#9A0000' },  // blanco 8,8:1 (antes 6,5:1)
   puerta: { backgroundColor: '#5B3FA8' },
   fondo: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', padding: SPACING.md },
   hoja: { maxHeight: '85%', backgroundColor: '#FFFFFF', borderRadius: BORDER_RADIUS.lg, padding: SPACING.md, gap: SPACING.sm },

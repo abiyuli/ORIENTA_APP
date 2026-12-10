@@ -456,13 +456,13 @@ const PruebaInteriorScreen = ({ navigation }) => {
 
         {/* Estado general */}
         <View style={styles.fila}>
-          <Text style={[styles.pill, { backgroundColor: esNativo ? '#1B7F3B' : '#CC6600' }]}>
+          <Text style={[styles.pill, { backgroundColor: esNativo ? '#005A2B' : '#7A3C00' }]}>
             {esNativo ? 'Algoritmo real' : 'Simulado (mock)'}
           </Text>
-          <Text style={[styles.pill, { backgroundColor: sensores ? '#1B7F3B' : '#777' }]}>
+          <Text style={[styles.pill, { backgroundColor: sensores ? '#005A2B' : '#555555' }]}>
             Sensores {sensores ? 'ON' : 'OFF'}
           </Text>
-          <Text style={[styles.pill, { backgroundColor: fijada ? '#1B7F3B' : '#777' }]}>
+          <Text style={[styles.pill, { backgroundColor: fijada ? '#005A2B' : '#555555' }]}>
             {calibrando ? 'Calibrando…' : fijada ? 'Ubicado' : 'Sin ubicar'}
           </Text>
           {guiando && <Text style={[styles.pill, { backgroundColor: COLORS.primary }]}>Guiando</Text>}
@@ -548,7 +548,7 @@ const PruebaInteriorScreen = ({ navigation }) => {
             titulo={calibrando ? 'Calibrando…' : `Fijar en ${origen?.nombre ?? 'origen'}`}
             onPress={fijarEnOrigen}
             deshabilitado={!origen || calibrando}
-            color="#1B7F3B"
+            color="#005A2B"
             hint="Párate en ese punto. Calibra 3 segundos y arranca el seguimiento ahí."
           />
         </View>
@@ -559,7 +559,7 @@ const PruebaInteriorScreen = ({ navigation }) => {
             deshabilitado={!destino || calibrando}
             hint={fijada ? 'La ruta sale desde tu posición actual' : 'Calibra en el origen y guía'}
           />
-          {guiando && <Boton titulo="Cancelar guía" onPress={cancelarGuia} color="#B3261E" />}
+          {guiando && <Boton titulo="Cancelar guía" onPress={cancelarGuia} color="#9A0000" />}
         </View>
 
         {/* Prueba de pisos */}
@@ -572,8 +572,8 @@ const PruebaInteriorScreen = ({ navigation }) => {
                 : `Sin barómetro: el piso se detecta siguiendo la guía. Párate en ${puntoBajo?.nombre}, toca Subir, camina y sube la escalera; al terminarla debe decir "Llegaste al piso de arriba". Luego toca Bajar.`}
             </Text>
             <View style={styles.fila}>
-              <Boton titulo={`⬆ Subir a ${puntoAlto?.nombre}`} onPress={() => probarPisos(true)} deshabilitado={calibrando} color="#1B7F3B" />
-              <Boton titulo={`⬇ Bajar a ${puntoBajo?.nombre}`} onPress={() => probarPisos(false)} deshabilitado={calibrando} color="#1B7F3B" />
+              <Boton titulo={`⬆ Subir a ${puntoAlto?.nombre}`} onPress={() => probarPisos(true)} deshabilitado={calibrando} color="#005A2B" />
+              <Boton titulo={`⬇ Bajar a ${puntoBajo?.nombre}`} onPress={() => probarPisos(false)} deshabilitado={calibrando} color="#005A2B" />
             </View>
           </>
         )}
@@ -606,7 +606,7 @@ const PruebaInteriorScreen = ({ navigation }) => {
             <Text style={[styles.ayuda, { color: texto }]}>
               1) Encender sensores. 2) En la entrada, Fijar. 3) Empezar. Luego camina de frente por el pasillo y guarda cada punto parada 2 segundos.
             </Text>
-            <Boton titulo="Empezar mapa nuevo aquí" onPress={empezarMapa} deshabilitado={!fijada} color="#1B7F3B" hint="Guarda la entrada donde estás parada" />
+            <Boton titulo="Empezar mapa nuevo aquí" onPress={empezarMapa} deshabilitado={!fijada} color="#005A2B" hint="Guarda la entrada donde estás parada" />
           </>
         ) : (
           <>
@@ -638,7 +638,7 @@ const PruebaInteriorScreen = ({ navigation }) => {
               titulo="📍 Guardar punto aquí"
               onPress={guardarPuntoAqui}
               deshabilitado={!fijada}
-              color="#1B7F3B"
+              color="#005A2B"
               hint="Quédate quieta 2 segundos antes de tocar"
             />
             <View style={styles.fila}>
@@ -647,7 +647,7 @@ const PruebaInteriorScreen = ({ navigation }) => {
             </View>
             <View style={styles.fila}>
               <Boton titulo="Exportar mapa" onPress={exportarMapa} color="#555" hint="Guarda el archivo aura_mapas en la carpeta que elijas" />
-              <Boton titulo="Descartar grabación" onPress={descartarGrabacion} color="#B3261E" />
+              <Boton titulo="Descartar grabación" onPress={descartarGrabacion} color="#9A0000" />
             </View>
             {grab.puntos.map((p, i) => {
               const cx = grab.conexiones.find((c) => c.puntoBId === p.id);
@@ -667,7 +667,7 @@ const PruebaInteriorScreen = ({ navigation }) => {
         {puntos.map((p) => (
           <View key={p.id} style={[styles.punto, { backgroundColor: isDark ? COLORS.cardBgDark : '#F4F6FA' }]}>
             <Text style={[styles.puntoNombre, { color: texto }]}>{p.nombre}</Text>
-            <Text style={styles.puntoSub}>
+            <Text style={[styles.puntoSub, { color: isDark ? COLORS.textSecondaryDark : COLORS.textSecondary }]}>
               {p.tipo} · x {f(p.x, 1)} · y {f(p.y, 1)} · piso {p.nivel ?? 0}
               {fijada && Number.isFinite(n.x) ? ` · a ${Math.hypot(n.x - p.x, n.y - p.y).toFixed(1)} m` : ''}
             </Text>
@@ -712,7 +712,7 @@ const styles = StyleSheet.create({
   indicacionSub: { fontSize: 15, color: COLORS.textSecondary, marginTop: 4 },
   datos: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACING.xs },
   dato: { width: '48%', backgroundColor: '#EEF1F6', borderRadius: 8, padding: 8 },
-  datoEtq: { fontSize: 13, color: '#555' },
+  datoEtq: { fontSize: 13, color: '#444444' },
   datoVal: { fontSize: 19, fontWeight: 'bold', color: '#111' },
   punto: { borderRadius: BORDER_RADIUS.md, padding: SPACING.sm, gap: 4 },
   puntoNombre: { fontSize: 19, fontWeight: 'bold' },

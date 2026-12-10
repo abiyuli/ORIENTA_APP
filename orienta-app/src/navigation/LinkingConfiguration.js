@@ -1,3 +1,5 @@
+import { FEATURES } from '../config/appConfig';
+
 export const linking = {
   prefixes: ['orienta://'],
   config: {
@@ -5,7 +7,7 @@ export const linking = {
       Home: 'home',
       SelectRoute: 'select-route',
       Navigation: 'navigation',
-      History: 'history',
+      ...(FEATURES.historial ? { History: 'history' } : {}),
     },
   },
 };

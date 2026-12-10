@@ -79,7 +79,7 @@
           "puntos": [
             {
               "id": "pt_central_SN1_p",
-              "nombre": "Pasillo norte 1",
+              "nombre": "Pasillo norte 2",
               "tipo": "referencia",
               "x": -4.997,
               "y": 23.541,
@@ -111,7 +111,7 @@
             },
             {
               "id": "pt_central_N4_p",
-              "nombre": "Pasillo norte 2",
+              "nombre": "Pasillo norte 3",
               "tipo": "referencia",
               "x": -3.98,
               "y": -3.623,
@@ -133,7 +133,7 @@
             },
             {
               "id": "pt_central_SN2_p",
-              "nombre": "Pasillo norte 3",
+              "nombre": "Pasillo norte 4",
               "tipo": "referencia",
               "x": -3.25,
               "y": -23.101,
@@ -155,7 +155,7 @@
             },
             {
               "id": "pt_central_N3_p",
-              "nombre": "Pasillo norte 4",
+              "nombre": "Pasillo norte 5",
               "tipo": "referencia",
               "x": -2.496,
               "y": -43.237,
@@ -177,10 +177,10 @@
             },
             {
               "id": "pt_central_SN3_p",
-              "nombre": "Pasillo norte 5",
+              "nombre": "Pasillo norte 7",
               "tipo": "referencia",
-              "x": -1.781,
-              "y": -62.329,
+              "x": -1.38,
+              "y": -73.019,
               "z": 0,
               "nivel": 0,
               "createdAt": "2026-11-22T15:00:00.000Z",
@@ -191,8 +191,8 @@
               "id": "pt_central_SN3",
               "nombre": "Salida Norte 3",
               "tipo": "referencia",
-              "x": -2.98,
-              "y": -62.374,
+              "x": -2.58,
+              "y": -73.064,
               "z": 0,
               "nivel": 0,
               "createdAt": "2026-11-22T15:00:00.000Z"
@@ -221,10 +221,10 @@
             },
             {
               "id": "pt_central_CXN_p",
-              "nombre": "Pasillo norte 7",
+              "nombre": "Pasillo norte 9",
               "tipo": "referencia",
-              "x": -1.28,
-              "y": -75.704,
+              "x": -0.885,
+              "y": -86.259,
               "z": 0,
               "nivel": 0,
               "createdAt": "2026-11-22T15:00:00.000Z",
@@ -233,10 +233,10 @@
             },
             {
               "id": "pt_central_CXN",
-              "nombre": "Pasillo que une norte y sur",
+              "nombre": "Curva del extremo (Norte 1 - Sur 10)",
               "tipo": "referencia",
-              "x": -10.393,
-              "y": -76.045,
+              "x": -9.073,
+              "y": -92.347,
               "z": 0,
               "nivel": 0,
               "createdAt": "2026-11-22T15:00:00.000Z"
@@ -443,8 +443,8 @@
               "id": "pt_central_N5",
               "nombre": "Embarque Norte 5 (8, 9)",
               "tipo": "destino",
-              "x": -21.341,
-              "y": 33.724,
+              "x": -4.621,
+              "y": 45.571,
               "z": 0,
               "nivel": 0,
               "createdAt": "2026-11-22T15:00:00.000Z"
@@ -453,8 +453,8 @@
               "id": "pt_central_CVS",
               "nombre": "Curva, lado sur",
               "tipo": "referencia",
-              "x": -38.703,
-              "y": 63.239,
+              "x": -29.297,
+              "y": 57.585,
               "z": 0,
               "nivel": 0,
               "createdAt": "2026-11-22T15:00:00.000Z"
@@ -463,8 +463,8 @@
               "id": "pt_central_CVA",
               "nombre": "Curva, parte de arriba",
               "tipo": "referencia",
-              "x": -36.011,
-              "y": 64.563,
+              "x": -19.872,
+              "y": 60.561,
               "z": 0,
               "nivel": 0,
               "createdAt": "2026-11-22T15:00:00.000Z",
@@ -474,11 +474,43 @@
               "id": "pt_central_CVN",
               "nombre": "Curva, lado norte",
               "tipo": "referencia",
-              "x": -33.717,
-              "y": 54.287,
+              "x": -10.147,
+              "y": 55.566,
               "z": 0,
               "nivel": 0,
               "createdAt": "2026-11-22T15:00:00.000Z"
+            },
+            {
+              "id": "pt_central_N5_p",
+              "nombre": "Pasillo norte 1",
+              "tipo": "referencia",
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "interno": true,
+              "frenteA": "pt_central_N5",
+              "x": -5.821,
+              "y": 45.526
+            },
+            {
+              "id": "pt_central_CX1",
+              "nombre": "Curva del extremo, lado norte",
+              "tipo": "referencia",
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "x": -3.143,
+              "y": -91.772
+            },
+            {
+              "id": "pt_central_CX3",
+              "nombre": "Curva del extremo, lado sur",
+              "tipo": "referencia",
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "x": -15.2,
+              "y": -87.648
             }
           ],
           "conexiones": [
@@ -487,259 +519,320 @@
               "puntoAId": "pt_central_SN1_p",
               "puntoBId": "pt_central_SN1",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
-            },
-            {
-              "id": "cx_central_2",
-              "puntoAId": "pt_central_SN1_p",
-              "puntoBId": "pt_central_entrada",
-              "distancia": 23.712,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 5.8
             },
             {
               "id": "cx_central_3",
               "puntoAId": "pt_central_N4_p",
               "puntoBId": "pt_central_N4",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
-            },
-            {
-              "id": "cx_central_4",
-              "puntoAId": "pt_central_entrada",
-              "puntoBId": "pt_central_N4_p",
-              "distancia": 3.471,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.38
             },
             {
               "id": "cx_central_5",
               "puntoAId": "pt_central_SN2_p",
               "puntoBId": "pt_central_SN2",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
-            },
-            {
-              "id": "cx_central_6",
-              "puntoAId": "pt_central_N4_p",
-              "puntoBId": "pt_central_SN2_p",
-              "distancia": 19.492,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 5.8
             },
             {
               "id": "cx_central_7",
               "puntoAId": "pt_central_N3_p",
               "puntoBId": "pt_central_N3",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
-            },
-            {
-              "id": "cx_central_8",
-              "puntoAId": "pt_central_SN2_p",
-              "puntoBId": "pt_central_N3_p",
-              "distancia": 20.15,
-              "createdAt": "2026-11-22T15:00:00.000Z"
-            },
-            {
-              "id": "cx_central_9",
-              "puntoAId": "pt_central_SN3_p",
-              "puntoBId": "pt_central_SN3",
-              "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
-            },
-            {
-              "id": "cx_central_10",
-              "puntoAId": "pt_central_N3_p",
-              "puntoBId": "pt_central_SN3_p",
-              "distancia": 19.105,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.38
             },
             {
               "id": "cx_central_11",
               "puntoAId": "pt_central_N2_p",
               "puntoBId": "pt_central_N2",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
-            },
-            {
-              "id": "cx_central_12",
-              "puntoAId": "pt_central_SN3_p",
-              "puntoBId": "pt_central_N2_p",
-              "distancia": 7.448,
-              "createdAt": "2026-11-22T15:00:00.000Z"
-            },
-            {
-              "id": "cx_central_13",
-              "puntoAId": "pt_central_CXN_p",
-              "puntoBId": "pt_central_CXN",
-              "distancia": 9.119,
-              "createdAt": "2026-11-22T15:00:00.000Z"
-            },
-            {
-              "id": "cx_central_14",
-              "puntoAId": "pt_central_N2_p",
-              "puntoBId": "pt_central_CXN_p",
-              "distancia": 5.936,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.38
             },
             {
               "id": "cx_central_15",
               "puntoAId": "pt_central_N1_p",
               "puntoBId": "pt_central_N1",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
-            },
-            {
-              "id": "cx_central_16",
-              "puntoAId": "pt_central_CXN_p",
-              "puntoBId": "pt_central_N1_p",
-              "distancia": 6.563,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.38
             },
             {
               "id": "cx_central_17",
               "puntoAId": "pt_central_S6_p",
               "puntoBId": "pt_central_S6",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.38
             },
             {
               "id": "cx_central_18",
               "puntoAId": "pt_central_SS3_p",
               "puntoBId": "pt_central_SS3",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 5.8
             },
             {
               "id": "cx_central_19",
               "puntoAId": "pt_central_S6_p",
               "puntoBId": "pt_central_SS3_p",
               "distancia": 8.24,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.5
             },
             {
               "id": "cx_central_20",
               "puntoAId": "pt_central_S7_p",
               "puntoBId": "pt_central_S7",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.38
             },
             {
               "id": "cx_central_21",
               "puntoAId": "pt_central_SS3_p",
               "puntoBId": "pt_central_S7_p",
               "distancia": 26.781,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.5
             },
             {
               "id": "cx_central_22",
               "puntoAId": "pt_central_SS2_p",
               "puntoBId": "pt_central_SS2",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 5.8
             },
             {
               "id": "cx_central_23",
               "puntoAId": "pt_central_S7_p",
               "puntoBId": "pt_central_SS2_p",
               "distancia": 10.092,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.5
             },
             {
               "id": "cx_central_24",
               "puntoAId": "pt_central_S8_p",
               "puntoBId": "pt_central_S8",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.38
             },
             {
               "id": "cx_central_25",
               "puntoAId": "pt_central_SS2_p",
               "puntoBId": "pt_central_S8_p",
               "distancia": 4.448,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.5
             },
             {
               "id": "cx_central_26",
               "puntoAId": "pt_central_SS1_p",
               "puntoBId": "pt_central_SS1",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 5.8
             },
             {
               "id": "cx_central_27",
               "puntoAId": "pt_central_S8_p",
               "puntoBId": "pt_central_SS1_p",
               "distancia": 29.405,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.5
             },
             {
               "id": "cx_central_28",
               "puntoAId": "pt_central_S9_p",
               "puntoBId": "pt_central_S9",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.38
             },
             {
               "id": "cx_central_29",
               "puntoAId": "pt_central_SS1_p",
               "puntoBId": "pt_central_S9_p",
               "distancia": 24.613,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.5
             },
             {
               "id": "cx_central_30",
               "puntoAId": "pt_central_S10_p",
               "puntoBId": "pt_central_S10",
               "distancia": 1.2,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.38
             },
             {
               "id": "cx_central_31",
               "puntoAId": "pt_central_S9_p",
               "puntoBId": "pt_central_S10_p",
               "distancia": 26.097,
-              "createdAt": "2026-11-22T15:00:00.000Z"
-            },
-            {
-              "id": "cx_central_32",
-              "puntoAId": "pt_central_CXN",
-              "puntoBId": "pt_central_S10_p",
-              "distancia": 8.723,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.5
             },
             {
               "id": "cx_central_33",
               "puntoAId": "pt_central_S6_p",
               "puntoBId": "pt_central_CVS",
-              "distancia": 15.949,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "distancia": 9.884,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.38
             },
             {
               "id": "cx_central_34",
               "puntoAId": "pt_central_CVS",
               "puntoBId": "pt_central_CVA",
-              "distancia": 3.0,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "distancia": 9.884,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.38
             },
             {
               "id": "cx_central_35",
               "puntoAId": "pt_central_CVA",
               "puntoBId": "pt_central_CVN",
-              "distancia": 10.529,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "distancia": 10.933,
+              "createdAt": "2026-11-22T15:00:00.000Z",
+              "ancho": 4.38
             },
             {
-              "id": "cx_central_36",
-              "puntoAId": "pt_central_CVN",
-              "puntoBId": "pt_central_N5",
-              "distancia": 24.0,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "id": "cx_central_v1",
+              "puntoAId": "pt_central_CXN_p",
+              "puntoBId": "pt_central_N1_p",
+              "distancia": 4.0,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
             },
             {
-              "id": "cx_central_37",
-              "puntoAId": "pt_central_N5",
+              "id": "cx_central_v2",
+              "puntoAId": "pt_central_N1_p",
+              "puntoBId": "pt_central_SN3_p",
+              "distancia": 9.249,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
+            },
+            {
+              "id": "cx_central_v3",
+              "puntoAId": "pt_central_SN3_p",
+              "puntoBId": "pt_central_N2_p",
+              "distancia": 3.249,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
+            },
+            {
+              "id": "cx_central_v4",
+              "puntoAId": "pt_central_N2_p",
+              "puntoBId": "pt_central_N3_p",
+              "distancia": 26.554,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
+            },
+            {
+              "id": "cx_central_v5",
+              "puntoAId": "pt_central_N3_p",
+              "puntoBId": "pt_central_SN2_p",
+              "distancia": 20.15,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
+            },
+            {
+              "id": "cx_central_v6",
+              "puntoAId": "pt_central_SN2_p",
+              "puntoBId": "pt_central_N4_p",
+              "distancia": 19.492,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
+            },
+            {
+              "id": "cx_central_v7",
+              "puntoAId": "pt_central_N4_p",
+              "puntoBId": "pt_central_entrada",
+              "distancia": 3.471,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
+            },
+            {
+              "id": "cx_central_v8",
+              "puntoAId": "pt_central_entrada",
               "puntoBId": "pt_central_SN1_p",
-              "distancia": 19.257,
-              "createdAt": "2026-11-22T15:00:00.000Z"
+              "distancia": 23.712,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
+            },
+            {
+              "id": "cx_central_v9",
+              "puntoAId": "pt_central_SN1_p",
+              "puntoBId": "pt_central_N5_p",
+              "distancia": 22.0,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
+            },
+            {
+              "id": "cx_central_v10",
+              "puntoAId": "pt_central_N5_p",
+              "puntoBId": "pt_central_N5",
+              "distancia": 1.201,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
+            },
+            {
+              "id": "cx_central_v11",
+              "puntoAId": "pt_central_SN3_p",
+              "puntoBId": "pt_central_SN3",
+              "distancia": 1.201,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 5.8
+            },
+            {
+              "id": "cx_central_v12",
+              "puntoAId": "pt_central_CXN_p",
+              "puntoBId": "pt_central_CX1",
+              "distancia": 5.957,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
+            },
+            {
+              "id": "cx_central_v13",
+              "puntoAId": "pt_central_CX1",
+              "puntoBId": "pt_central_CXN",
+              "distancia": 5.958,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
+            },
+            {
+              "id": "cx_central_v14",
+              "puntoAId": "pt_central_CXN",
+              "puntoBId": "pt_central_CX3",
+              "distancia": 7.721,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
+            },
+            {
+              "id": "cx_central_v15",
+              "puntoAId": "pt_central_CX3",
+              "puntoBId": "pt_central_S10_p",
+              "distancia": 7.722,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
+            },
+            {
+              "id": "cx_central_v16",
+              "puntoAId": "pt_central_N5_p",
+              "puntoBId": "pt_central_CVN",
+              "distancia": 10.932,
+              "createdAt": "2026-12-10T19:00:00.000Z",
+              "ancho": 4.38
             }
           ],
           "createdAt": "2026-11-22T15:00:00.000Z"
@@ -775,13 +868,17 @@
           "puntos": [
             {
               "id": "pt_grmw0xnh5q_1",
-              "nombre": "Entrada de la estación",
+              "nombre": "Entrada norte de la estación",
               "tipo": "origen",
               "x": 0.0,
               "y": 0.0,
               "z": 0,
               "nivel": 0,
-              "createdAt": "2026-11-03T16:59:27.518Z"
+              "createdAt": "2026-11-03T16:59:27.518Z",
+              "lado": "norte",
+              "lat": -12.0237623,
+              "lng": -77.0495596,
+              "geoNota": "GPS del centro UNI (grabado en la entrada norte)"
             },
             {
               "id": "pt_grmw0xnh5q_2",
@@ -1079,6 +1176,20 @@
               "z": 0,
               "nivel": 0,
               "createdAt": "2026-11-03T17:13:15.687Z"
+            },
+            {
+              "x": 62.66,
+              "y": -60.81,
+              "z": 0,
+              "nivel": 0,
+              "createdAt": "2026-12-10T17:00:00Z",
+              "id": "pt_grmw0xnh5q_entrada_sur",
+              "nombre": "Entrada sur de la estación",
+              "tipo": "entrada",
+              "lado": "sur",
+              "lat": -12.02452,
+              "lng": -77.04976,
+              "geoNota": "ESTIMADO (~87 m al sur por Av. Túpac Amaru): confirmar con el GPS en la entrada sur"
             }
           ],
           "conexiones": [
@@ -1088,7 +1199,7 @@
               "puntoBId": "pt_grmw0xnh5q_2",
               "distancia": 5.436,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 4.25
             },
             {
               "id": "cx_grmw0xnh5q_rev_2",
@@ -1096,7 +1207,7 @@
               "puntoBId": "pt_grmw0xnh5q_4_p",
               "distancia": 11.118,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 4.25
             },
             {
               "id": "cx_grmw0xnh5q_rev_3",
@@ -1104,7 +1215,7 @@
               "puntoBId": "pt_grmw0xnh5q_8_p",
               "distancia": 7.116,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 4.25
             },
             {
               "id": "cx_grmw0xnh5q_rev_4",
@@ -1112,7 +1223,7 @@
               "puntoBId": "pt_grmw0xnh5q_15_p",
               "distancia": 3.498,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 4.25
             },
             {
               "id": "cx_grmw0xnh5q_rev_5",
@@ -1120,7 +1231,7 @@
               "puntoBId": "pt_grmw0xnh5q_23_p",
               "distancia": 6.677,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 3.69
             },
             {
               "id": "cx_grmw0xnh5q_rev_6",
@@ -1128,7 +1239,7 @@
               "puntoBId": "pt_grmw0xnh5q_27_p",
               "distancia": 4.13,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 4.25
             },
             {
               "id": "cx_grmw0xnh5q_rev_7",
@@ -1136,7 +1247,7 @@
               "puntoBId": "pt_grmw0xnh5q_30_p",
               "distancia": 4.583,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 4.25
             },
             {
               "id": "cx_grmw0xnh5q_rev_8",
@@ -1144,7 +1255,7 @@
               "puntoBId": "pt_grmw0xnh5q_33_p",
               "distancia": 1.139,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 4.25
             },
             {
               "id": "cx_grmw0xnh5q_rev_9",
@@ -1152,7 +1263,7 @@
               "puntoBId": "pt_grmw0xnh5q_39_p",
               "distancia": 1.939,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 4.25
             },
             {
               "id": "cx_grmw0xnh5q_rev_10",
@@ -1160,7 +1271,7 @@
               "puntoBId": "pt_grmw0xnh5q_44_p",
               "distancia": 10.355,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 3.69
             },
             {
               "id": "cx_grmw0xnh5q_rev_11",
@@ -1168,7 +1279,7 @@
               "puntoBId": "pt_grmw0xnh5q_46_p",
               "distancia": 6.218,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 4.25
             },
             {
               "id": "cx_grmw0xnh5q_rev_12",
@@ -1176,7 +1287,7 @@
               "puntoBId": "pt_grmw0xnh5q_49_p",
               "distancia": 5.701,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 4.25
             },
             {
               "id": "cx_grmw0xnh5q_rev_13",
@@ -1184,7 +1295,7 @@
               "puntoBId": "pt_grmw0xnh5q_51_p",
               "distancia": 8.676,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 4.25
             },
             {
               "id": "cx_grmw0xnh5q_rev_14",
@@ -1192,7 +1303,7 @@
               "puntoBId": "pt_grmw0xnh5q_57_p",
               "distancia": 5.288,
               "createdAt": "2026-11-22T15:27:35.087Z",
-              "ancho": 3.0
+              "ancho": 4.25
             },
             {
               "id": "cx_grmw0xnh5q_rev_15",
@@ -1297,6 +1408,14 @@
               "distancia": 1.2,
               "createdAt": "2026-11-22T15:27:35.087Z",
               "ancho": 1.5
+            },
+            {
+              "id": "cx_grmw0xnh5q_entrada_sur",
+              "puntoAId": "pt_grmw0xnh5q_57_p",
+              "puntoBId": "pt_grmw0xnh5q_entrada_sur",
+              "distancia": 5.436,
+              "createdAt": "2026-11-22T15:27:35.087Z",
+              "ancho": 4.25
             }
           ],
           "createdAt": "2026-11-03T16:59:27.518Z"

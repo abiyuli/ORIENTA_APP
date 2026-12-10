@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { Pressable, Text, StyleSheet, ActivityIndicator, useColorScheme } from 'react-native';
 import { HapticsService } from '../../services/haptics/HapticsService';
 import { useAccessibilityProps } from '../../utils/accessibility';
 import { COLORS, TYPOGRAPHY, SPACING, BUTTON_HEIGHT, BORDER_RADIUS } from '../../utils/constants';
@@ -15,6 +15,9 @@ const AccessibleButton = ({
   children,
 }) => {
   const a11yProps = useAccessibilityProps(label, hint);
+  // Modo oscuro: el botón secundario no tiene fondo, así que el texto y el borde se
+  // aclaran (antes #444 sobre fondo oscuro = 1,75:1).
+  const isDark = useColorScheme() === 'dark';
 
   const handlePress = async () => {
     if (disabled || loading) return;
@@ -31,6 +34,7 @@ const AccessibleButton = ({
       style={({ pressed }) => [
         styles.base,
         variant === 'primary' ? styles.primary : styles.secondary,
+        variant !== 'primary' && isDark && styles.secondaryDark,
         pressed && styles.pressed,
         (disabled || loading) && styles.disabled,
         style,
@@ -38,13 +42,13 @@ const AccessibleButton = ({
     >
       {loading ? (
         <ActivityIndicator
-          color={variant === 'primary' ? '#FFFFFF' : COLORS.primary}
+          color={variant === 'primary' ? '#FFFFFF' : isDark ? COLORS.primaryOnDark : COLORS.primary}
           size="small"
         />
       ) : children ? (
         children
       ) : (
-        <Text style={variant === 'primary' ? styles.labelPrimary : styles.labelSecondary}>
+        <Text style={variant === 'primary' ? styles.labelPrimary : [styles.labelSecondary, isDark && styles.labelSecondaryDark]}>
           {label}
         </Text>
       )}
@@ -68,6 +72,9 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: COLORS.secondary,
   },
+  secondaryDark: {
+    borderColor: COLORS.textSecondaryDark,
+  },
   pressed: {
     opacity: 0.75,
   },
@@ -83,6 +90,9 @@ const styles = StyleSheet.create({
   labelSecondary: {
     ...TYPOGRAPHY.subtitle,
     color: COLORS.secondary,
+  },
+  labelSecondaryDark: {
+    color: COLORS.textDark,
   },
 });
 

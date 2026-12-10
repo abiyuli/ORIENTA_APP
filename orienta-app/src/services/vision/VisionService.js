@@ -18,6 +18,10 @@
  *     desconectar.
  *
  * No habla por su cuenta: NavigationScreen decide qué decir (PoliticaVision).
+ *
+ * CÁMARA SIMULADA (pruebas sin el Pi, edición Calibración): activarSimulacion() deja de
+ * buscar el Pi, se declara CONECTADO y simular(m) entrega mensajes con el formato del Pi
+ * (CamaraSimulada.js) a los mismos oyentes. Las órdenes (MODO, LEER…) solo se registran.
  */
 import BLETestService from '../bluetooth/BLETestService';
 import { parsearMensaje, MODOS, ordenModo, ordenObjetivo } from './MensajesVision';
@@ -51,6 +55,7 @@ const crearVisionService = (ble = BLETestService) => {
   let ultimoEnvioModo = 0;
   let modoPi = null;   // lo que el Pi confirmó ({"t":"modo"})
   let cadena = Promise.resolve(); // las escrituras BLE van de una en una
+  let simulada = false;           // cámara simulada: sin BLE
 
   const cambiar = (nuevo) => {
     if (nuevo === estado) return;
@@ -62,6 +67,10 @@ const crearVisionService = (ble = BLETestService) => {
 
   /** Escribe una orden al Pi (en cola). Devuelve true si se escribió. */
   const escribir = (orden) => {
+    if (simulada) {
+      RegistroCampo.anotar('vision_tx', { orden, simulado: true });
+      return Promise.resolve(true);
+    }
     const p = cadena.then(async () => {
       try {
         await ble.send(orden);
@@ -137,14 +146,14 @@ const crearVisionService = (ble = BLETestService) => {
   }
 
   async function intentar() {
-    if (usuarios === 0 || estado === ESTADO_VISION.CONECTADO) return;
+    if (simulada || usuarios === 0 || estado === ESTADO_VISION.CONECTADO) return;
     const previo = estado;
     if (previo === ESTADO_VISION.APAGADO) cambiar(ESTADO_VISION.BUSCANDO);
     try {
       const dispositivo = await ble.scan(() => {});
-      if (usuarios === 0) return;
+      if (usuarios === 0 || simulada) return;
       await ble.connect(dispositivo, alRecibir, { onDesconexion: perdida });
-      if (usuarios === 0) { ble.disconnect().catch(() => {}); return; }
+      if (usuarios === 0 || simulada) { ble.disconnect().catch(() => {}); return; }
       estuvoConectado = true;
       objetivoEnviado = undefined;
       armarVigia();
@@ -169,7 +178,8 @@ const crearVisionService = (ble = BLETestService) => {
       usuarios += 1;
       if (usuarios === 1) {
         estuvoConectado = false;
-        intentar();
+        if (simulada) cambiar(ESTADO_VISION.CONECTADO);
+        else intentar();
       }
       let soltado = false;
       return () => {
@@ -188,9 +198,9 @@ const crearVisionService = (ble = BLETestService) => {
           modoPi = null;
           if (avisarReposo) {
             escribir(ordenModo(MODOS.REPOSO)).finally(() => {
-              if (usuarios === 0) ble.disconnect().catch(() => {});
+              if (usuarios === 0 && !simulada) ble.disconnect().catch(() => {});
             });
-          } else {
+          } else if (!simulada) {
             ble.disconnect().catch(() => {});
           }
           cambiar(ESTADO_VISION.APAGADO);
@@ -219,6 +229,49 @@ const crearVisionService = (ble = BLETestService) => {
     },
 
     alMensaje(cb) { oyentesMensaje.add(cb); return () => oyentesMensaje.delete(cb); },
+
+    // ── Cámara simulada (pruebas sin el Pi) ──────────────────────────────────
+    /** true si la cámara está simulada. */
+    simulada: () => simulada,
+
+    /** Deja de buscar el Pi y se declara conectada; los mensajes llegan con simular(). */
+    activarSimulacion() {
+      if (simulada) return;
+      simulada = true;
+      clearTimeout(reintento);
+      clearTimeout(vigia);
+      pararLatidoApp();
+      ble.disconnect().catch(() => {});
+      objetivoEnviado = undefined;
+      RegistroCampo.anotar('vision_simulada', { activa: true });
+      if (usuarios > 0) cambiar(ESTADO_VISION.CONECTADO);
+    },
+
+    /** Vuelve a la cámara real: si alguien la usa, la busca de nuevo. */
+    desactivarSimulacion() {
+      if (!simulada) return;
+      simulada = false;
+      modoPi = null;
+      RegistroCampo.anotar('vision_simulada', { activa: false });
+      if (usuarios > 0) {
+        estuvoConectado = false;
+        cambiar(ESTADO_VISION.BUSCANDO);
+        intentar();
+      }
+    },
+
+    /**
+     * Entrega un mensaje simulado ({t:'letrero',…}) como si viniera del Pi.
+     * @returns {boolean} false si la simulación no está activa o no hay quien escuche.
+     */
+    simular(m) {
+      if (!simulada || !m || typeof m.t !== 'string' || usuarios === 0) return false;
+      const { t: msj, ...resto } = m;
+      RegistroCampo.anotar('vision_rx', { msj, ...resto });
+      if (m.t === 'modo') { modoPi = m.modo ?? null; return true; }
+      oyentesMensaje.forEach((cb) => cb(m));
+      return true;
+    },
     alCambiarEstado(cb) { oyentesEstado.add(cb); return () => oyentesEstado.delete(cb); },
   };
 };

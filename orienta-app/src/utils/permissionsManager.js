@@ -59,27 +59,6 @@ export const requestBluetoothPermissions = async () => {
   }
 };
 
-// ── Micrófono — para comandos de voz durante navegación ─────────────────────
-export const requestMicrophonePermission = async () => {
-  if (Platform.OS !== 'android') return true; // iOS: controlado por info.plist
-
-  try {
-    const result = await PermissionsAndroid.request(
-      PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
-      {
-        title: 'Permiso de micrófono',
-        message: 'ORIENTA puede usar el micrófono para comandos de voz durante la navegación.',
-        buttonNegative: 'Cancelar',
-        buttonPositive: 'Aceptar',
-      }
-    );
-    return result === PermissionsAndroid.RESULTS.GRANTED;
-  } catch (error) {
-    console.error('Microphone permission error:', error);
-    return false;
-  }
-};
-
 // ── Orquestador: solicita todos los permisos al arrancar la app ──────────────
 export const requestAllPermissions = async () => {
   const location = await requestLocationPermission();
@@ -87,7 +66,6 @@ export const requestAllPermissions = async () => {
     ? await requestBackgroundLocationPermission()
     : false;
   const bluetooth = await requestBluetoothPermissions();
-  const microphone = await requestMicrophonePermission();
 
-  return { location, backgroundLocation, bluetooth, microphone };
+  return { location, backgroundLocation, bluetooth };
 };

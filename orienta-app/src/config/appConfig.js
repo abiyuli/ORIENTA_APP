@@ -42,6 +42,18 @@ export const FEATURES = {
   // Pantalla "Prueba Bluetooth (Raspberry)": conecta el celular con el Pi
   // (rpi/orienta_pi.py) y prueba mensajes, eco y señal. Solo en calibración.
   pruebaBLE: CALIBRACION,
+  // Cámara simulada: durante el viaje, botones «🎥 Simular cámara» y «👁 Simular» para
+  // probar la geolocalización interior y exterior y todo lo que depende de la cámara
+  // (corrección por letrero, confirmación del andén, obstáculos) SIN el Raspberry.
+  // Los mensajes tienen el formato del Pi (CamaraSimulada.js). Solo en calibración.
+  camaraSimulada: CALIBRACION,
+  // Flecha de guía: durante la guía interior, botón «🧭 Flecha» que muestra hacia dónde
+  // girar respecto de hacia dónde caminas (FlechaGuia.js). Solo en calibración.
+  flechaGuia: CALIBRACION,
+  // Aviso periódico en la guía interior: cada N metros caminados dice dónde estás,
+  // recalcula la ruta desde ahí y dice hacia dónde seguir (AvisoPeriodico.js).
+  // En las dos ediciones. null = apagado.
+  avisoPeriodicoM: 15,
   // GPS simulado (recorre la Línea A cada 5 s).
   //   null  = automático: simulado solo en Expo Go / web; REAL en la app compilada.
   //   true  = forzar simulado (probar rutas sin moverse)
@@ -64,7 +76,10 @@ export const FEATURES = {
   // false = en su lugar se muestra el progreso de la ruta en letras grandes
   // (no necesita internet). El mapa se veía en negro en el celular de prueba.
   mapaCalles: false,
+  // Historial de viajes (pantalla y guardado de los viajes). Solo en calibración:
+  // la app final no lo tiene (pedido del 10/12/2026: innecesario y guarda datos).
+  historial: CALIBRACION,
   // Historial: si no hay viajes reales, muestra 2 viajes SIMULADOS (marcados
-  // así) para revisar la interfaz. Poner en false antes de entregarla.
-  historialDemo: true,
+  // así) para revisar la interfaz. Solo en calibración.
+  historialDemo: CALIBRACION,
 };

@@ -41,10 +41,13 @@ test('desvío: la frase del núcleo, sin cardinales', () => {
   expect(fraseEvento({ evento: 'desvio', texto: '' })).toBeNull();
 });
 
-test('mapa: la UNI lleva anchos (guía por campo); Central todavía no', () => {
+test('mapa: UNI y Central llevan los anchos medidos con wincha (10/12/2026)', () => {
   const zona = (nombre) => mapa.centros.find((c) => c.nombre === nombre).zonas[0];
   const anchosUni = new Set(zona('Estación UNI').conexiones.map((c) => c.ancho));
-  expect([...anchosUni].sort()).toEqual([1.5, 3]);
+  // 4,25 m andén (puertas a reja), 3,69 m los 2 tramos sin techo, 1,5 m ramas a las puertas.
+  expect([...anchosUni].sort((a, b) => a - b)).toEqual([1.5, 3.69, 4.25]);
   const central = mapa.centros.find((c) => /central/i.test(c.nombre));
-  expect(central.zonas[0].conexiones.some((c) => c.ancho != null)).toBe(false);
+  const anchosCentral = new Set(central.zonas[0].conexiones.map((c) => c.ancho));
+  // 4,38 m andén norte (y provisional en curvas y pasillo que une), 4,5 m andén sur, 5,8 m salidas.
+  expect([...anchosCentral].sort((a, b) => a - b)).toEqual([4.38, 4.5, 5.8]);
 });

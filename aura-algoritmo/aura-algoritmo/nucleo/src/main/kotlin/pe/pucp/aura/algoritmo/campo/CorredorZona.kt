@@ -107,7 +107,7 @@ class CorredorZona private constructor(
      */
     fun rumboDelPasillo(
         nivel: Int, x: Double, y: Double, rumboActual: Double,
-        anchoMaximo: Double = 4.0, margen: Double = 2.0, largoMinimo: Double = 6.0,
+        anchoMaximo: Double = 5.0, margen: Double = 2.0, largoMinimo: Double = 6.0,
         radioCercania: Double = 1.5,
     ): Double? {
         val r = niveles[nivel] ?: return null

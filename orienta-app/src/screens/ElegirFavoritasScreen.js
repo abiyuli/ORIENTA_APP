@@ -115,7 +115,7 @@ const ElegirFavoritasScreen = ({ navigation, route: navRoute }) => {
             accessibilityRole="button"
             accessibilityLabel={`Cambiar estación de origen. Ahora: ${origen?.name ?? 'ninguna'}`}
           >
-            <Text style={styles.btnOrigenTexto}>Cambiar origen</Text>
+            <Text style={[styles.btnOrigenTexto, isDark && { color: COLORS.primaryOnDark }]}>Cambiar origen</Text>
           </TouchableOpacity>
         </View>
       </View>

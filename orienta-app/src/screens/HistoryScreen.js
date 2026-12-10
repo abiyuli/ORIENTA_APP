@@ -116,7 +116,7 @@ const HistoryScreen = ({ navigation }) => {
       accessibilityRole="header"
     >
       <Text
-        style={[styles.sectionLabel, { color: isDark ? '#8888AA' : COLORS.textSecondary }]}
+        style={[styles.sectionLabel, { color: isDark ? COLORS.textSecondaryDark : COLORS.textSecondary }]}
         accessible={false}
         importantForAccessibility="no"
       >
@@ -174,7 +174,7 @@ const HistoryScreen = ({ navigation }) => {
             accessibilityHint="Elimina todos los viajes guardados"
             accessibilityRole="button"
           >
-            <Text style={styles.clearText}>Borrar</Text>
+            <Text style={[styles.clearText, isDark && { color: '#FF9A9A' }]}>Borrar</Text>
           </TouchableOpacity>
         ) : (
           <View style={styles.clearBtn} />
